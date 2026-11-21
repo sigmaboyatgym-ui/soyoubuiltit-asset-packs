@@ -1,0 +1,27 @@
+[
+ {
+  "name": "Cat_Tabby",
+  "category": "character",
+  "note": "brown tabby, rig + poses + walk cycle, ~0.42 m tall at ears"
+ },
+ {
+  "name": "Cat_Orange",
+  "category": "character",
+  "note": "orange tabby, same rig as Cat_Tabby"
+ },
+ {
+  "name": "Woman",
+  "category": "character",
+  "note": "black tank top, beige leggings, black socks, dark ponytail; 1.65 m"
+ },
+ {
+  "name": "Man",
+  "category": "character",
+  "note": "red-brown messy hair, dark tank top, navy shorts, barefoot; 1.8 m"
+ },
+ {
+  "name": "POV_Legs",
+  "category": "character",
+  "note": "first-person viewer's legs (dark pants, grey socks) lying flat, feet toward -Y, hips at y=+0.53; origin = base centre. Camera ~0.5 m behind the hip end, ~0.5 m up"
+ }
+]

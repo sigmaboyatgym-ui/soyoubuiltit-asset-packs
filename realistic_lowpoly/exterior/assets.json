@@ -1,0 +1,82 @@
+[
+ {
+  "name": "House_Suburban",
+  "category": "building",
+  "note": "single-story grey-siding ranch house 12x8 m, gable roof (ridge 4.7 m), front (-Y): 2 shuttered windows, red door at x=0.2, garage x=3.4 (ref c)"
+ },
+ {
+  "name": "Lawn_Tile",
+  "category": "ground",
+  "note": "8x8 m grass at z=0"
+ },
+ {
+  "name": "Sidewalk",
+  "category": "ground",
+  "note": "8x1.5 m concrete sidewalk, top z=0.02"
+ },
+ {
+  "name": "Driveway",
+  "category": "ground",
+  "note": "3.6x6 m concrete driveway, top z=0.02"
+ },
+ {
+  "name": "Mulch_Bed",
+  "category": "ground",
+  "note": "3x1.2 m mulch flower bed, top z=0.03"
+ },
+ {
+  "name": "Street",
+  "category": "ground",
+  "note": "8 m long x 7 m wide asphalt street sunk 0.15 m, with curbs both sides (curb tops z=0.02)"
+ },
+ {
+  "name": "Tree_Maple",
+  "category": "plant",
+  "note": "broadleaf tree 6.5 m, faceted leaf crown"
+ },
+ {
+  "name": "Tree_Small",
+  "category": "plant",
+  "note": "young street tree 3.6 m"
+ },
+ {
+  "name": "Tree_Pine",
+  "category": "plant",
+  "note": "conifer 5.5 m"
+ },
+ {
+  "name": "Bush_Round",
+  "category": "plant",
+  "note": "round shrub ~0.9 m"
+ },
+ {
+  "name": "Bush_Row",
+  "category": "plant",
+  "note": "row of 3 shrubs, 2.4 m wide (foundation planting)"
+ },
+ {
+  "name": "Hedge",
+  "category": "plant",
+  "note": "boxy hedge 2.4x0.6x1 m"
+ },
+ {
+  "name": "Porch_Step",
+  "category": "building",
+  "note": "2-step concrete stoop 1.6 m wide, top z=0.34; back edge (+Y) goes against the house at the door"
+ },
+ {
+  "name": "Mailbox",
+  "category": "prop",
+  "note": "curbside mailbox on a wooden post"
+ },
+ {
+  "name": "Fence_Wood",
+  "category": "building",
+  "note": "2.4 m privacy fence panel, 1.8 m tall"
+ },
+ {
+  "name": "Sky_Backdrop",
+  "category": "sky",
+  "note": "curved emissive sky card (radius 40 m, 28 m tall) - the camera sits at its centre (origin), looking +Y"
+ }
+]

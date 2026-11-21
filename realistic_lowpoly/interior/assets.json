@@ -1,0 +1,112 @@
+[
+ {
+  "name": "Floor_Wood_Light",
+  "category": "floor",
+  "note": "4x4 m light oak planks (ref e)"
+ },
+ {
+  "name": "Floor_Wood_Dark",
+  "category": "floor",
+  "note": "4x4 m dark wood planks (ref b dark floor)"
+ },
+ {
+  "name": "Floor_Grey",
+  "category": "floor",
+  "note": "4x4 m grey concrete/vinyl (ref a)"
+ },
+ {
+  "name": "Floor_Carpet",
+  "category": "floor",
+  "note": "4x4 m beige carpet"
+ },
+ {
+  "name": "Wall_Purple",
+  "category": "wall",
+  "note": "purple stucco (refs d, e). 4 m x 2.7 m x 0.1 m, front face at y=-0.05"
+ },
+ {
+  "name": "Wall_Purple_Window",
+  "category": "wall",
+  "note": "purple stucco, 1.2x1.2 window hole (sill 0.9 m) for Window_Curtains. 4 m x 2.7 m x 0.1 m, front face at y=-0.05"
+ },
+ {
+  "name": "Wall_Purple_Door",
+  "category": "wall",
+  "note": "purple stucco, 0.9x2.05 door hole for Door_Wood. 4 m x 2.7 m x 0.1 m, front face at y=-0.05"
+ },
+ {
+  "name": "Wall_Beige",
+  "category": "wall",
+  "note": "beige painted wall. 4 m x 2.7 m x 0.1 m, front face at y=-0.05"
+ },
+ {
+  "name": "Wall_Beige_Window",
+  "category": "wall",
+  "note": "beige, 1.2x1.2 window hole for Window_Curtains. 4 m x 2.7 m x 0.1 m, front face at y=-0.05"
+ },
+ {
+  "name": "Wall_Brick",
+  "category": "wall",
+  "note": "red brick wall. 4 m x 2.7 m x 0.1 m, front face at y=-0.05"
+ },
+ {
+  "name": "Door_Wood",
+  "category": "door",
+  "note": "wooden 6-panel door in casing; child Door_Wood_Leaf pivots on hinge (rotation_euler.z, + opens into -Y room). Fits Wall_Purple_Door hole."
+ },
+ {
+  "name": "Door_Wood_Open",
+  "category": "door",
+  "note": "wooden 6-panel door in casing; child Door_Wood_Open_Leaf pivots on hinge (rotation_euler.z, + opens into -Y room). Fits Wall_Purple_Door hole. Opened 70 deg."
+ },
+ {
+  "name": "Window_Curtains",
+  "category": "window",
+  "note": "white window (fits 1.2x1.2 hole, sill 0.9 m) + see-through glass + cream pleated curtains on a rod. Origin at floor level: place at the same spot as the wall."
+ },
+ {
+  "name": "Window_Plain",
+  "category": "window",
+  "note": "white window (fits 1.2x1.2 hole, sill 0.9 m) + see-through glass. Origin at floor level: place at the same spot as the wall."
+ },
+ {
+  "name": "Bed_Queen_Beige",
+  "category": "furniture",
+  "note": "queen bed 1.74x2.17 m, brown wooden headboard at +Y, mattress top z=0.55, beige sheets/duvet (ref d)"
+ },
+ {
+  "name": "Bed_Queen_Tiger",
+  "category": "furniture",
+  "note": "queen bed 1.74x2.17 m, brown wooden headboard at +Y, mattress top z=0.55, tiger-print blanket (ref e)"
+ },
+ {
+  "name": "Couch_Grey",
+  "category": "furniture",
+  "note": "3-seat grey fabric couch, 2.5 m wide, seat top z=0.515 (ref b)"
+ },
+ {
+  "name": "Table_Coffee",
+  "category": "furniture",
+  "note": "wooden coffee table, top z=0.42"
+ },
+ {
+  "name": "Table_Dining",
+  "category": "furniture",
+  "note": "wooden dining table, top z=0.75"
+ },
+ {
+  "name": "Nightstand",
+  "category": "furniture",
+  "note": "dark wood nightstand, top z=0.55"
+ },
+ {
+  "name": "Kitchen_Counter",
+  "category": "furniture",
+  "note": "2.4 m base cabinets, granite top z=0.94, sink, brick backsplash wall behind (ref a)"
+ },
+ {
+  "name": "Rug_Grey",
+  "category": "floor",
+  "note": "2x1.4 m grey rug, 8 mm thick"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "name": "Brother",
+  "category": "character",
+  "note": "hero: red hoodie, messy hair (matches brother_bunker4_3d)"
+ },
+ {
+  "name": "Zombie_A",
+  "category": "character",
+  "note": "generic zombie, torn office shirt"
+ },
+ {
+  "name": "Zombie_B",
+  "category": "character",
+  "note": "generic zombie, bald, t-shirt"
+ },
+ {
+  "name": "Neighbor_Old",
+  "category": "character",
+  "note": "older neighbor, cap, mustache, garden gloves"
+ },
+ {
+  "name": "Neighbor_Woman",
+  "category": "character",
+  "note": "civilian, purple jacket, ponytail"
+ },
+ {
+  "name": "Robot",
+  "category": "character",
+  "note": "yellow construction robot w/ hard hat; Robot_SteamPuff child mesh = optional steam (hide/show)"
+ }
+]

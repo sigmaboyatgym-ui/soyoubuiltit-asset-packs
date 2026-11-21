@@ -1,0 +1,281 @@
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Info: Total files 22 | Changed 22 | Failed 0
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: part
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Extracting primitive: part.001
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Extracting primitive: part.002
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Extracting primitive: part.003
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Extracting primitive: Wall_Purple
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Extracting primitive: Wall_Purple_Window
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Extracting primitive: Wall_Purple_Door
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Extracting primitive: Wall_Beige
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Extracting primitive: Wall_Beige_Window
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Extracting primitive: Wall_Brick
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Extracting primitive: Door_Wood
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Extracting primitive: Door_Wood_Leaf
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Extracting primitive: Door_Wood_Open
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Extracting primitive: Door_Wood_Open_Leaf
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Extracting primitive: Window_Curtains
+12:46:13 | INFO: Primitives created: 4
+12:46:13 | INFO: Extracting primitive: Window_Plain
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Extracting primitive: Bed_Queen_Beige
+12:46:13 | INFO: Primitives created: 4
+12:46:13 | INFO: Extracting primitive: Bed_Queen_Tiger
+12:46:13 | INFO: Primitives created: 4
+12:46:13 | INFO: Extracting primitive: Couch_Grey
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Extracting primitive: Table_Coffee
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Extracting primitive: Table_Dining
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Extracting primitive: Nightstand
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Extracting primitive: Kitchen_Counter
+12:46:13 | INFO: Primitives created: 6
+12:46:13 | INFO: Extracting primitive: part.004
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Finished glTF 2.0 export in 0.09947443008422852 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: part
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Finished glTF 2.0 export in 0.0046498775482177734 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: part.001
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Finished glTF 2.0 export in 0.0040645599365234375 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: part.002
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Finished glTF 2.0 export in 0.0036945343017578125 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: part.003
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Finished glTF 2.0 export in 0.0037012100219726562 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Wall_Purple
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Finished glTF 2.0 export in 0.0061206817626953125 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Wall_Purple_Window
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Finished glTF 2.0 export in 0.0057027339935302734 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Wall_Purple_Door
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Finished glTF 2.0 export in 0.006220817565917969 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Wall_Beige
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Finished glTF 2.0 export in 0.00603485107421875 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Wall_Beige_Window
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Finished glTF 2.0 export in 0.006288290023803711 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Wall_Brick
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Finished glTF 2.0 export in 0.006837606430053711 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Door_Wood
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Extracting primitive: Door_Wood_Leaf
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Finished glTF 2.0 export in 0.02722930908203125 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Door_Wood_Open
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Extracting primitive: Door_Wood_Open_Leaf
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Finished glTF 2.0 export in 0.009693622589111328 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Window_Curtains
+12:46:13 | INFO: Primitives created: 4
+12:46:13 | INFO: Finished glTF 2.0 export in 0.010261058807373047 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Window_Plain
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Finished glTF 2.0 export in 0.0056574344635009766 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Bed_Queen_Beige
+12:46:13 | INFO: Primitives created: 4
+12:46:13 | INFO: Finished glTF 2.0 export in 0.012006044387817383 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Bed_Queen_Tiger
+12:46:13 | INFO: Primitives created: 4
+12:46:13 | INFO: Finished glTF 2.0 export in 0.011735916137695312 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Couch_Grey
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Finished glTF 2.0 export in 0.0073680877685546875 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Table_Coffee
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Finished glTF 2.0 export in 0.004185199737548828 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Table_Dining
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Finished glTF 2.0 export in 0.00384521484375 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Nightstand
+12:46:13 | INFO: Primitives created: 2
+12:46:13 | INFO: Finished glTF 2.0 export in 0.006422281265258789 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: Kitchen_Counter
+12:46:13 | INFO: Primitives created: 6
+12:46:13 | INFO: Finished glTF 2.0 export in 0.016641855239868164 s
+12:46:13 | INFO: Starting glTF 2.0 export
+12:46:13 | INFO: Extracting primitive: part.004
+12:46:13 | INFO: Primitives created: 1
+12:46:13 | INFO: Finished glTF 2.0 export in 0.003790140151977539 s
+Fra:1 Mem:58.56M (Peak 59.42M) | Time:00:02.36 | Rendering 1 / 12 samples
+Fra:1 Mem:58.56M (Peak 59.42M) | Time:00:05.24 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/00.png'
+Time: 00:05.48 (Saving: 00:00.23)
+
+Fra:1 Mem:58.56M (Peak 58.56M) | Time:00:01.33 | Rendering 1 / 12 samples
+Fra:1 Mem:58.56M (Peak 58.56M) | Time:00:03.00 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/01.png'
+Time: 00:03.06 (Saving: 00:00.05)
+
+Fra:1 Mem:58.56M (Peak 58.56M) | Time:00:01.55 | Rendering 1 / 12 samples
+Fra:1 Mem:58.56M (Peak 58.56M) | Time:00:04.19 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/02.png'
+Time: 00:04.23 (Saving: 00:00.03)
+
+Fra:1 Mem:58.56M (Peak 58.56M) | Time:00:01.23 | Rendering 1 / 12 samples
+Fra:1 Mem:58.56M (Peak 58.56M) | Time:00:03.60 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/03.png'
+Time: 00:03.73 (Saving: 00:00.12)
+
+Fra:1 Mem:58.62M (Peak 58.62M) | Time:00:01.55 | Rendering 1 / 12 samples
+Fra:1 Mem:58.62M (Peak 58.62M) | Time:00:04.58 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/04.png'
+Time: 00:04.62 (Saving: 00:00.03)
+
+Fra:1 Mem:58.62M (Peak 58.62M) | Time:00:01.33 | Rendering 1 / 12 samples
+Fra:1 Mem:58.62M (Peak 58.62M) | Time:00:05.19 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/05.png'
+Time: 00:05.26 (Saving: 00:00.06)
+
+Fra:1 Mem:58.62M (Peak 58.62M) | Time:00:01.46 | Rendering 1 / 12 samples
+Fra:1 Mem:58.62M (Peak 58.62M) | Time:00:04.21 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/06.png'
+Time: 00:04.32 (Saving: 00:00.10)
+
+Fra:1 Mem:58.62M (Peak 58.62M) | Time:00:01.55 | Rendering 1 / 12 samples
+Fra:1 Mem:58.62M (Peak 58.62M) | Time:00:04.61 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/07.png'
+Time: 00:04.65 (Saving: 00:00.03)
+
+Fra:1 Mem:58.62M (Peak 58.62M) | Time:00:01.39 | Rendering 1 / 12 samples
+Fra:1 Mem:58.62M (Peak 58.62M) | Time:00:05.02 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/08.png'
+Time: 00:05.06 (Saving: 00:00.03)
+
+Fra:1 Mem:58.62M (Peak 58.62M) | Time:00:01.57 | Rendering 1 / 12 samples
+Fra:1 Mem:58.62M (Peak 58.62M) | Time:00:04.01 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/09.png'
+Time: 00:04.08 (Saving: 00:00.06)
+
+Fra:1 Mem:58.74M (Peak 58.74M) | Time:00:01.49 | Rendering 1 / 12 samples
+Fra:1 Mem:58.74M (Peak 58.74M) | Time:00:04.54 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/10.png'
+Time: 00:04.62 (Saving: 00:00.06)
+
+Fra:1 Mem:58.74M (Peak 58.74M) | Time:00:00.78 | Rendering 1 / 12 samples
+Fra:1 Mem:58.74M (Peak 58.74M) | Time:00:03.78 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/11.png'
+Time: 00:03.87 (Saving: 00:00.08)
+
+Fra:1 Mem:58.75M (Peak 58.75M) | Time:00:01.75 | Rendering 1 / 12 samples
+Fra:1 Mem:58.75M (Peak 58.75M) | Time:00:07.19 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/12.png'
+Time: 00:07.29 (Saving: 00:00.09)
+
+Fra:1 Mem:58.63M (Peak 58.63M) | Time:00:01.87 | Rendering 1 / 12 samples
+Fra:1 Mem:58.63M (Peak 58.63M) | Time:00:07.66 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/13.png'
+Time: 00:07.70 (Saving: 00:00.03)
+
+Fra:1 Mem:58.79M (Peak 58.79M) | Time:00:01.77 | Rendering 1 / 12 samples
+Fra:1 Mem:58.79M (Peak 58.79M) | Time:00:03.84 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/14.png'
+Time: 00:03.91 (Saving: 00:00.06)
+
+Fra:1 Mem:58.78M (Peak 58.78M) | Time:00:02.10 | Rendering 1 / 12 samples
+Fra:1 Mem:58.78M (Peak 58.78M) | Time:00:05.57 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/15.png'
+Time: 00:05.66 (Saving: 00:00.07)
+
+Fra:1 Mem:58.68M (Peak 58.68M) | Time:00:00.72 | Rendering 1 / 12 samples
+Fra:1 Mem:58.68M (Peak 58.68M) | Time:00:03.41 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/16.png'
+Time: 00:03.46 (Saving: 00:00.03)
+
+Fra:1 Mem:58.60M (Peak 58.60M) | Time:00:01.38 | Rendering 1 / 12 samples
+Fra:1 Mem:58.60M (Peak 58.60M) | Time:00:04.27 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/17.png'
+Time: 00:04.31 (Saving: 00:00.02)
+
+Fra:1 Mem:58.60M (Peak 58.60M) | Time:00:01.37 | Rendering 1 / 12 samples
+Fra:1 Mem:58.60M (Peak 58.60M) | Time:00:04.49 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/18.png'
+Time: 00:04.55 (Saving: 00:00.05)
+
+Fra:1 Mem:58.65M (Peak 58.65M) | Time:00:01.49 | Rendering 1 / 12 samples
+Fra:1 Mem:58.65M (Peak 58.65M) | Time:00:04.49 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/19.png'
+Time: 00:04.74 (Saving: 00:00.24)
+
+Fra:1 Mem:58.89M (Peak 58.89M) | Time:00:01.67 | Rendering 1 / 12 samples
+Fra:1 Mem:58.89M (Peak 58.89M) | Time:00:05.03 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/20.png'
+Time: 00:05.08 (Saving: 00:00.04)
+
+Fra:1 Mem:58.60M (Peak 58.60M) | Time:00:01.42 | Rendering 1 / 12 samples
+Fra:1 Mem:58.60M (Peak 58.60M) | Time:00:04.57 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/interior/_tiles/21.png'
+Time: 00:04.63 (Saving: 00:00.04)
+
+Info: Saved "interior.blend"
+INFO Draco mesh compression is available, use library at /home/box/apps/blender-4.2.3-linux-x64/4.2/python/lib/python3.11/site-packages/libextern_draco.so
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Blender quit

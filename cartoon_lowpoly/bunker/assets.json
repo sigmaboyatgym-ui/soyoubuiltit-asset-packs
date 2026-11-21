@@ -1,0 +1,137 @@
+[
+ {
+  "name": "Bunker_Wall",
+  "category": "modular",
+  "note": "2.0 x 0.2 x 2.5 m wall, centered on X, inner face -Y"
+ },
+ {
+  "name": "Bunker_Wall_Pipes",
+  "category": "modular",
+  "note": "2.0 x 0.2 x 2.5 m wall, centered on X, inner face -Y"
+ },
+ {
+  "name": "Bunker_Wall_Corner",
+  "category": "modular",
+  "note": "0.3 m corner pillar"
+ },
+ {
+  "name": "Bunker_Floor_2x2",
+  "category": "modular",
+  "note": "2x2 m tile, 0.1 thick (top at z=0.1)"
+ },
+ {
+  "name": "Bunker_Ceiling_2x2",
+  "category": "modular",
+  "note": "2x2 m ceiling tile 0.12 thick, place at z=2.5"
+ },
+ {
+  "name": "Bunker_Ceiling_Hatch",
+  "category": "modular",
+  "note": "2x2 m ceiling tile with 0.8 m hatch opening + collar"
+ },
+ {
+  "name": "Bunker_Hatch",
+  "category": "modular",
+  "note": "origin on hinge axis: rotate X to open (-110 deg = open)"
+ },
+ {
+  "name": "Bunker_Ladder",
+  "category": "modular",
+  "note": "2.8 m steel ladder"
+ },
+ {
+  "name": "Bunker_BlastDoor",
+  "category": "modular",
+  "note": "1.2 x 2.1 m blast door, set into wall"
+ },
+ {
+  "name": "Bunker_Bunk",
+  "category": "prop",
+  "note": "two-tier bunk bed 0.95 x 2.0 x 1.6 m"
+ },
+ {
+  "name": "Bunker_Cot",
+  "category": "prop",
+  "note": "folding cot"
+ },
+ {
+  "name": "Bunker_Shelf",
+  "category": "prop",
+  "note": "steel shelving 1.2 x 0.45 x 1.8 m, shelf tops z=0.12/0.62/1.12/1.62"
+ },
+ {
+  "name": "Can_Red",
+  "category": "prop",
+  "note": "food can 10 cm"
+ },
+ {
+  "name": "Can_Blue",
+  "category": "prop",
+  "note": ""
+ },
+ {
+  "name": "Can_Green",
+  "category": "prop",
+  "note": ""
+ },
+ {
+  "name": "Can_Stack",
+  "category": "prop",
+  "note": "pyramid of 6 cans"
+ },
+ {
+  "name": "WaterJug",
+  "category": "prop",
+  "note": "5 gal water jug (translucent blue)"
+ },
+ {
+  "name": "WaterJug_Empty",
+  "category": "prop",
+  "note": ""
+ },
+ {
+  "name": "Radio",
+  "category": "prop",
+  "note": "emergency radio w/ antenna, glowing dial"
+ },
+ {
+  "name": "Lantern",
+  "category": "prop",
+  "note": "camping lantern, emissive glass (add a warm point light ~60 W at z=0.15)"
+ },
+ {
+  "name": "Generator",
+  "category": "prop",
+  "note": "portable gas generator"
+ },
+ {
+  "name": "Phone",
+  "category": "prop",
+  "note": "smartphone 7.5 x 15.5 cm, upright, emissive screen faces -Y"
+ },
+ {
+  "name": "Crate",
+  "category": "prop",
+  "note": "wood supply crate"
+ },
+ {
+  "name": "Shovel",
+  "category": "prop",
+  "note": ""
+ },
+ {
+  "name": "Air_Filter",
+  "category": "prop",
+  "note": "wall air filter + crank + pipe"
+ },
+ {
+  "name": "Hanging_Bulb",
+  "category": "prop",
+  "note": "bare bulb on cord (hang from ceiling; origin at bulb bottom)"
+ },
+ {
+  "name": "First_Aid_Kit",
+  "category": "prop",
+  "note": ""
+ }
+]

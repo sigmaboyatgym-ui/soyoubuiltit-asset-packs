@@ -1,0 +1,189 @@
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Info: Total files 22 | Changed 22 | Failed 0
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: Cardboard_Box_Open
+12:56:48 | INFO: Primitives created: 3
+12:56:48 | INFO: Extracting primitive: Food_Bowl
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Extracting primitive: Water_Bowl
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Extracting primitive: Notebook_Paper
+12:56:48 | INFO: Primitives created: 3
+12:56:48 | INFO: Extracting primitive: Money_Pile
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Extracting primitive: stack
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Extracting primitive: Phone
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Extracting primitive: Table_Lamp
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Extracting primitive: Floor_Lamp
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Extracting primitive: Cat_Toy_Mouse
+12:56:48 | INFO: Primitives created: 3
+12:56:48 | INFO: Extracting primitive: Cat_Toy_Wand
+12:56:48 | INFO: Primitives created: 3
+12:56:48 | INFO: Extracting primitive: part.035
+12:56:48 | INFO: Primitives created: 1
+12:56:48 | INFO: Extracting primitive: Litter_Box
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Extracting primitive: Mug
+12:56:48 | INFO: Primitives created: 1
+12:56:48 | INFO: Extracting primitive: part.052
+12:56:48 | INFO: Primitives created: 1
+12:56:48 | INFO: Finished glTF 2.0 export in 0.07831096649169922 s
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: Cardboard_Box_Open
+12:56:48 | INFO: Primitives created: 3
+12:56:48 | INFO: Finished glTF 2.0 export in 0.016734600067138672 s
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: Food_Bowl
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Finished glTF 2.0 export in 0.006605386734008789 s
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: Water_Bowl
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Finished glTF 2.0 export in 0.007157325744628906 s
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: Notebook_Paper
+12:56:48 | INFO: Primitives created: 3
+12:56:48 | INFO: Finished glTF 2.0 export in 0.009017229080200195 s
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: Money_Pile
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Finished glTF 2.0 export in 0.008165359497070312 s
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: stack
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Finished glTF 2.0 export in 0.008669137954711914 s
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: Phone
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Finished glTF 2.0 export in 0.008619308471679688 s
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: Table_Lamp
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Finished glTF 2.0 export in 0.007958650588989258 s
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: Floor_Lamp
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Finished glTF 2.0 export in 0.03242683410644531 s
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: Cat_Toy_Mouse
+12:56:48 | INFO: Primitives created: 3
+12:56:48 | INFO: Finished glTF 2.0 export in 0.01117396354675293 s
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: Cat_Toy_Wand
+12:56:48 | INFO: Primitives created: 3
+12:56:48 | INFO: Finished glTF 2.0 export in 0.01156306266784668 s
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: part.035
+12:56:48 | INFO: Primitives created: 1
+12:56:48 | INFO: Finished glTF 2.0 export in 0.00493621826171875 s
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: Litter_Box
+12:56:48 | INFO: Primitives created: 2
+12:56:48 | INFO: Finished glTF 2.0 export in 0.008152008056640625 s
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: Mug
+12:56:48 | INFO: Primitives created: 1
+12:56:48 | INFO: Finished glTF 2.0 export in 0.004964113235473633 s
+12:56:48 | INFO: Starting glTF 2.0 export
+12:56:48 | INFO: Extracting primitive: part.052
+12:56:48 | INFO: Primitives created: 1
+12:56:48 | INFO: Finished glTF 2.0 export in 0.005283355712890625 s
+Fra:1 Mem:50.16M (Peak 50.16M) | Time:00:17.74 | Rendering 1 / 12 samples
+Fra:1 Mem:50.16M (Peak 50.16M) | Time:00:18.64 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/props/_tiles/00.png'
+Time: 00:18.75 (Saving: 00:00.10)
+
+Fra:1 Mem:50.11M (Peak 50.11M) | Time:00:00.53 | Rendering 1 / 12 samples
+Fra:1 Mem:50.11M (Peak 50.11M) | Time:00:01.06 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/props/_tiles/01.png'
+Time: 00:01.08 (Saving: 00:00.02)
+
+Fra:1 Mem:50.13M (Peak 50.13M) | Time:00:01.05 | Rendering 1 / 12 samples
+Fra:1 Mem:50.13M (Peak 50.13M) | Time:00:01.53 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/props/_tiles/02.png'
+Time: 00:01.55 (Saving: 00:00.02)
+
+Fra:1 Mem:50.17M (Peak 50.17M) | Time:00:00.49 | Rendering 1 / 12 samples
+Fra:1 Mem:50.17M (Peak 50.17M) | Time:00:01.01 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/props/_tiles/03.png'
+Time: 00:01.04 (Saving: 00:00.02)
+
+Fra:1 Mem:50.13M (Peak 50.13M) | Time:00:00.73 | Rendering 1 / 12 samples
+Fra:1 Mem:50.13M (Peak 50.13M) | Time:00:01.24 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/props/_tiles/04.png'
+Time: 00:01.26 (Saving: 00:00.02)
+
+Fra:1 Mem:50.13M (Peak 50.13M) | Time:00:00.50 | Rendering 1 / 12 samples
+Fra:1 Mem:50.13M (Peak 50.13M) | Time:00:00.97 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/props/_tiles/05.png'
+Time: 00:01.00 (Saving: 00:00.02)
+
+Fra:1 Mem:50.12M (Peak 50.12M) | Time:00:01.01 | Rendering 1 / 12 samples
+Fra:1 Mem:50.12M (Peak 50.12M) | Time:00:01.52 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/props/_tiles/06.png'
+Time: 00:01.54 (Saving: 00:00.02)
+
+Fra:1 Mem:50.12M (Peak 50.12M) | Time:00:00.54 | Rendering 1 / 12 samples
+Fra:1 Mem:50.12M (Peak 50.12M) | Time:00:01.07 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/props/_tiles/07.png'
+Time: 00:01.09 (Saving: 00:00.02)
+
+Fra:1 Mem:50.12M (Peak 50.12M) | Time:00:00.43 | Rendering 1 / 12 samples
+Fra:1 Mem:50.12M (Peak 50.12M) | Time:00:00.94 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/props/_tiles/08.png'
+Time: 00:00.97 (Saving: 00:00.02)
+
+Fra:1 Mem:50.19M (Peak 50.19M) | Time:00:00.46 | Rendering 1 / 12 samples
+Fra:1 Mem:50.19M (Peak 50.19M) | Time:00:00.97 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/props/_tiles/09.png'
+Time: 00:01.00 (Saving: 00:00.02)
+
+Fra:1 Mem:50.18M (Peak 50.18M) | Time:00:00.45 | Rendering 1 / 12 samples
+Fra:1 Mem:50.18M (Peak 50.18M) | Time:00:00.92 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/props/_tiles/10.png'
+Time: 00:00.94 (Saving: 00:00.02)
+
+Fra:1 Mem:50.07M (Peak 50.07M) | Time:00:00.51 | Rendering 1 / 12 samples
+Fra:1 Mem:50.07M (Peak 50.07M) | Time:00:01.04 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/props/_tiles/11.png'
+Time: 00:01.06 (Saving: 00:00.02)
+
+Fra:1 Mem:50.13M (Peak 50.13M) | Time:00:00.44 | Rendering 1 / 12 samples
+Fra:1 Mem:50.13M (Peak 50.13M) | Time:00:00.93 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/props/_tiles/12.png'
+Time: 00:00.95 (Saving: 00:00.02)
+
+Fra:1 Mem:50.07M (Peak 50.07M) | Time:00:00.49 | Rendering 1 / 12 samples
+Fra:1 Mem:50.07M (Peak 50.07M) | Time:00:01.07 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/props/_tiles/13.png'
+Time: 00:01.10 (Saving: 00:00.02)
+
+Fra:1 Mem:50.09M (Peak 50.09M) | Time:00:00.46 | Rendering 1 / 12 samples
+Fra:1 Mem:50.09M (Peak 50.09M) | Time:00:01.00 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/props/_tiles/14.png'
+Time: 00:01.02 (Saving: 00:00.02)
+
+Info: Saved "props.blend"
+INFO Draco mesh compression is available, use library at /home/box/apps/blender-4.2.3-linux-x64/4.2/python/lib/python3.11/site-packages/libextern_draco.so
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Blender quit

@@ -1,0 +1,77 @@
+[
+ {
+  "name": "Smoke_Card_Light",
+  "category": "fx_card",
+  "note": "2x2 m alpha card (faces -Y). Scatter/billboard several, animate scale+alpha"
+ },
+ {
+  "name": "Smoke_Card_Dark",
+  "category": "fx_card",
+  "note": "dark smoke card for fires/explosions"
+ },
+ {
+  "name": "Dust_Card",
+  "category": "fx_card",
+  "note": "floating dust specks card (glows faintly in light shafts)"
+ },
+ {
+  "name": "Fire_Card",
+  "category": "fx_card",
+  "note": "crossed flame cards, emissive"
+ },
+ {
+  "name": "Rain_Sheet",
+  "category": "fx_card",
+  "note": "3x6 m rain streak card; put 2-3 layers in front of camera and scroll down"
+ },
+ {
+  "name": "SmokePuff_LowPoly",
+  "category": "fx",
+  "note": "stylized low-poly smoke cluster ~1.2 m"
+ },
+ {
+  "name": "SmokeColumn_LowPoly",
+  "category": "fx",
+  "note": "rising smoke column ~3 m"
+ },
+ {
+  "name": "Dust_Motes",
+  "category": "fx",
+  "note": "120 glowing motes in a 2x2x2 m volume"
+ },
+ {
+  "name": "Fire_LowPoly",
+  "category": "fx",
+  "note": "campfire: logs + stylized emissive flame cones + flickering point light child"
+ },
+ {
+  "name": "Sparks_Burst",
+  "category": "fx",
+  "note": "static spark burst (radial emissive streaks), ~1.2 m wide"
+ },
+ {
+  "name": "Sparks_Emitter",
+  "category": "fx_particles",
+  "note": "Blender-only particle spark shower (400 sparks over 240 f). Move/rotate emitter; edit settings.frame_start/end"
+ },
+ {
+  "name": "Rain_Emitter",
+  "category": "fx_particles",
+  "note": "Blender-only rain: 12x12 m emitter at 8 m height, prerolled from frame -40"
+ },
+ {
+  "name": "Rain_Splash_Rings",
+  "category": "fx",
+  "note": ""
+ },
+ {
+  "name": "Light_Flicker_Bulb",
+  "category": "fx_light",
+  "note": "hanging bulb + point light w/ noisy energy (frames 1-240) + emissive bulb flicker"
+ },
+ {
+  "name": "Light_Flicker_Fluoro",
+  "category": "fx_light",
+  "note": "cold fluorescent fixture + area light with stuttering on/off flicker"
+ }
+]

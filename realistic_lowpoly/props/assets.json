@@ -1,0 +1,77 @@
+[
+ {
+  "name": "Cardboard_Box_Open",
+  "category": "prop",
+  "note": "0.55x0.42x0.36 m open box, flaps out; a cat fits inside (floor at z=0.008) (ref a)"
+ },
+ {
+  "name": "Food_Bowl",
+  "category": "prop",
+  "note": "blue cat food bowl with kibble, 20 cm"
+ },
+ {
+  "name": "Water_Bowl",
+  "category": "prop",
+  "note": "white ceramic water bowl, 20 cm"
+ },
+ {
+  "name": "Notebook_Paper",
+  "category": "prop",
+  "note": "red-brown notebook (A4) with a loose lined white sheet on it (ref b)"
+ },
+ {
+  "name": "Money_Pile",
+  "category": "prop",
+  "note": "pile of generic banknotes: 3 banded stacks + loose bills, no clipping (ref b)"
+ },
+ {
+  "name": "Money_Stack",
+  "category": "prop",
+  "note": "one banded stack of generic banknotes"
+ },
+ {
+  "name": "Phone",
+  "category": "prop",
+  "note": "smartphone lying flat, lock screen glows"
+ },
+ {
+  "name": "Table_Lamp",
+  "category": "prop",
+  "note": "brass table lamp with glowing fabric shade, 0.53 m"
+ },
+ {
+  "name": "Floor_Lamp",
+  "category": "prop",
+  "note": "brass floor lamp with glowing shade, 1.65 m"
+ },
+ {
+  "name": "Cat_Toy_Mouse",
+  "category": "prop",
+  "note": "grey felt toy mouse"
+ },
+ {
+  "name": "Cat_Toy_Wand",
+  "category": "prop",
+  "note": "feather wand toy lying on the floor"
+ },
+ {
+  "name": "Yarn_Ball",
+  "category": "prop",
+  "note": "red yarn ball"
+ },
+ {
+  "name": "Litter_Box",
+  "category": "prop",
+  "note": "teal litter tray with litter + scoop"
+ },
+ {
+  "name": "Mug",
+  "category": "prop",
+  "note": "white coffee mug"
+ },
+ {
+  "name": "Throw_Pillow",
+  "category": "prop",
+  "note": "throw pillow (standing)"
+ }
+]

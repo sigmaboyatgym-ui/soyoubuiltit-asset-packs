@@ -1,0 +1,201 @@
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Info: Total files 20 | Changed 20 | Failed 0
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: House_Suburban
+12:35:14 | INFO: Primitives created: 11
+12:35:14 | INFO: Extracting primitive: part
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Extracting primitive: part.062
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Extracting primitive: part.063
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Extracting primitive: part.064
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Extracting primitive: Street
+12:35:14 | INFO: Primitives created: 2
+12:35:14 | INFO: Extracting primitive: Tree_Maple
+12:35:14 | INFO: Primitives created: 2
+12:35:14 | INFO: Extracting primitive: Tree_Small
+12:35:14 | INFO: Primitives created: 2
+12:35:14 | INFO: Extracting primitive: Tree_Pine
+12:35:14 | INFO: Primitives created: 2
+12:35:14 | INFO: Extracting primitive: Bush_Round
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Extracting primitive: Bush_Row
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Extracting primitive: part.065
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Extracting primitive: Porch_Step
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Extracting primitive: Mailbox
+12:35:14 | INFO: Primitives created: 3
+12:35:14 | INFO: Extracting primitive: Fence_Wood
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Extracting primitive: part.092
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Finished glTF 2.0 export in 0.14937567710876465 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: House_Suburban
+12:35:14 | INFO: Primitives created: 11
+12:35:14 | INFO: Finished glTF 2.0 export in 0.09208941459655762 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: part
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Finished glTF 2.0 export in 0.003978729248046875 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: part.062
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Finished glTF 2.0 export in 0.0038306713104248047 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: part.063
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Finished glTF 2.0 export in 0.0038368701934814453 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: part.064
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Finished glTF 2.0 export in 0.003971576690673828 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: Street
+12:35:14 | INFO: Primitives created: 2
+12:35:14 | INFO: Finished glTF 2.0 export in 0.006711006164550781 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: Tree_Maple
+12:35:14 | INFO: Primitives created: 2
+12:35:14 | INFO: Finished glTF 2.0 export in 0.00670313835144043 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: Tree_Small
+12:35:14 | INFO: Primitives created: 2
+12:35:14 | INFO: Finished glTF 2.0 export in 0.0067751407623291016 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: Tree_Pine
+12:35:14 | INFO: Primitives created: 2
+12:35:14 | INFO: Finished glTF 2.0 export in 0.0066144466400146484 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: Bush_Round
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Finished glTF 2.0 export in 0.003870248794555664 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: Bush_Row
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Finished glTF 2.0 export in 0.00360107421875 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: part.065
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Finished glTF 2.0 export in 0.0043184757232666016 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: Porch_Step
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Finished glTF 2.0 export in 0.020986557006835938 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: Mailbox
+12:35:14 | INFO: Primitives created: 3
+12:35:14 | INFO: Finished glTF 2.0 export in 0.008518218994140625 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: Fence_Wood
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Finished glTF 2.0 export in 0.0038652420043945312 s
+12:35:14 | INFO: Starting glTF 2.0 export
+12:35:14 | INFO: Extracting primitive: part.092
+12:35:14 | INFO: Primitives created: 1
+12:35:14 | INFO: Finished glTF 2.0 export in 0.0038399696350097656 s
+Fra:1 Mem:51.94M (Peak 51.94M) | Time:00:01.88 | Rendering 1 / 12 samples
+Fra:1 Mem:51.94M (Peak 51.94M) | Time:00:04.50 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/00.png'
+Time: 00:04.63 (Saving: 00:00.13)
+
+Fra:1 Mem:51.32M (Peak 51.32M) | Time:00:01.41 | Rendering 1 / 12 samples
+Fra:1 Mem:51.32M (Peak 51.32M) | Time:00:03.90 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/01.png'
+Time: 00:03.94 (Saving: 00:00.02)
+
+Fra:1 Mem:51.32M (Peak 51.32M) | Time:00:00.70 | Rendering 1 / 12 samples
+Fra:1 Mem:51.32M (Peak 51.32M) | Time:00:03.70 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/02.png'
+Time: 00:03.74 (Saving: 00:00.02)
+
+Fra:1 Mem:51.32M (Peak 51.32M) | Time:00:01.26 | Rendering 1 / 12 samples
+Fra:1 Mem:51.32M (Peak 51.32M) | Time:00:03.42 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/03.png'
+Time: 00:03.44 (Saving: 00:00.02)
+
+Fra:1 Mem:51.32M (Peak 51.32M) | Time:00:00.72 | Rendering 1 / 12 samples
+Fra:1 Mem:51.32M (Peak 51.32M) | Time:00:03.87 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/04.png'
+Time: 00:03.91 (Saving: 00:00.03)
+
+Fra:1 Mem:51.38M (Peak 51.38M) | Time:00:01.53 | Rendering 1 / 12 samples
+Fra:1 Mem:51.38M (Peak 51.38M) | Time:00:03.49 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/05.png'
+Time: 00:03.52 (Saving: 00:00.02)
+
+Fra:1 Mem:51.39M (Peak 51.39M) | Time:00:01.56 | Rendering 1 / 12 samples
+Fra:1 Mem:51.39M (Peak 51.39M) | Time:00:04.31 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/06.png'
+Time: 00:04.50 (Saving: 00:00.18)
+
+Fra:1 Mem:51.39M (Peak 51.39M) | Time:00:01.33 | Rendering 1 / 12 samples
+Fra:1 Mem:51.39M (Peak 51.39M) | Time:00:03.50 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/07.png'
+Time: 00:03.54 (Saving: 00:00.03)
+
+Fra:1 Mem:51.39M (Peak 51.39M) | Time:00:01.62 | Rendering 1 / 12 samples
+Fra:1 Mem:51.39M (Peak 51.39M) | Time:00:04.09 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/08.png'
+Time: 00:04.19 (Saving: 00:00.08)
+
+Fra:1 Mem:51.33M (Peak 51.33M) | Time:00:01.04 | Rendering 1 / 12 samples
+Fra:1 Mem:51.33M (Peak 51.33M) | Time:00:04.14 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/09.png'
+Time: 00:04.18 (Saving: 00:00.03)
+
+Fra:1 Mem:51.33M (Peak 51.33M) | Time:00:01.09 | Rendering 1 / 12 samples
+Fra:1 Mem:51.33M (Peak 51.33M) | Time:00:03.25 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/10.png'
+Time: 00:03.28 (Saving: 00:00.02)
+
+Fra:1 Mem:51.33M (Peak 51.33M) | Time:00:01.47 | Rendering 1 / 12 samples
+Fra:1 Mem:51.33M (Peak 51.33M) | Time:00:04.30 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/11.png'
+Time: 00:04.37 (Saving: 00:00.05)
+
+Fra:1 Mem:51.33M (Peak 51.33M) | Time:00:01.19 | Rendering 1 / 12 samples
+Fra:1 Mem:51.33M (Peak 51.33M) | Time:00:03.50 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/12.png'
+Time: 00:03.54 (Saving: 00:00.03)
+
+Fra:1 Mem:51.44M (Peak 51.44M) | Time:00:01.27 | Rendering 1 / 12 samples
+Fra:1 Mem:51.44M (Peak 51.44M) | Time:00:03.99 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/13.png'
+Time: 00:04.03 (Saving: 00:00.02)
+
+Fra:1 Mem:51.34M (Peak 51.34M) | Time:00:01.06 | Rendering 1 / 12 samples
+Fra:1 Mem:51.34M (Peak 51.34M) | Time:00:03.94 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/14.png'
+Time: 00:03.98 (Saving: 00:00.03)
+
+Fra:1 Mem:51.33M (Peak 51.33M) | Time:00:01.56 | Rendering 1 / 12 samples
+Fra:1 Mem:51.33M (Peak 51.33M) | Time:00:04.17 | Rendering 12 / 12 samples
+Saved: '/workspace/assets_realpoly/exterior/_tiles/15.png'
+Time: 00:04.22 (Saving: 00:00.03)
+
+Info: Saved "exterior.blend"
+INFO Draco mesh compression is available, use library at /home/box/apps/blender-4.2.3-linux-x64/4.2/python/lib/python3.11/site-packages/libextern_draco.so
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Blender quit

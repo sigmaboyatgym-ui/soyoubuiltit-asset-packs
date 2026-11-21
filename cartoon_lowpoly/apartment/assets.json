@@ -1,0 +1,117 @@
+[
+ {
+  "name": "Apt_Wall",
+  "category": "modular",
+  "note": "2.0 x 0.15 x 2.7 m wall, centered on X"
+ },
+ {
+  "name": "Apt_Wall_Teal",
+  "category": "modular",
+  "note": "2.0 x 0.15 x 2.7 m wall, centered on X"
+ },
+ {
+  "name": "Apt_Wall_Door",
+  "category": "modular",
+  "note": "2 m wall with 0.9 x 2.1 m door opening (use Apt_Door)"
+ },
+ {
+  "name": "Apt_Wall_Window",
+  "category": "modular",
+  "note": "2 m wall with 1.2 x 1.2 m window opening at 0.9 m (use Apt_Window_Blinds)"
+ },
+ {
+  "name": "Apt_Wall_Corner",
+  "category": "modular",
+  "note": "0.2 m corner post"
+ },
+ {
+  "name": "Apt_Floor_2x2",
+  "category": "modular",
+  "note": "2x2 m wood plank tile 0.1 thick"
+ },
+ {
+  "name": "Apt_Ceiling_2x2",
+  "category": "modular",
+  "note": ""
+ },
+ {
+  "name": "Apt_Door",
+  "category": "modular",
+  "note": "origin on hinge edge, rotate Z to open"
+ },
+ {
+  "name": "Apt_Window_Blinds",
+  "category": "modular",
+  "note": "1.2 x 1.2 m window w/ half-drawn blinds; place in wall opening (base at 0.9 m)"
+ },
+ {
+  "name": "Couch",
+  "category": "prop",
+  "note": "3-seat couch 2.0 m"
+ },
+ {
+  "name": "Fridge",
+  "category": "prop",
+  "note": "fridge 0.75 x 0.7 x 1.8 m, front -Y"
+ },
+ {
+  "name": "Table",
+  "category": "prop",
+  "note": "kitchen table 1.2 x 0.8 x 0.75 m"
+ },
+ {
+  "name": "Chair",
+  "category": "prop",
+  "note": ""
+ },
+ {
+  "name": "TV",
+  "category": "prop",
+  "note": "42in flat TV on stand"
+ },
+ {
+  "name": "Barricade_Boards",
+  "category": "prop",
+  "note": "nailed-board barricade 1.3 m wide; place against door/window (faces -Y)"
+ },
+ {
+  "name": "Barricade_X",
+  "category": "prop",
+  "note": "X-boards for windows"
+ },
+ {
+  "name": "Board_Single",
+  "category": "prop",
+  "note": "single plywood board 1.3 m"
+ },
+ {
+  "name": "Flashlight",
+  "category": "prop",
+  "note": "upright flashlight, lens emissive at top (+Z); pair with a spot light"
+ },
+ {
+  "name": "Candle",
+  "category": "prop",
+  "note": "lit candle (emissive flame; add warm point light ~10 W)"
+ },
+ {
+  "name": "Candle_Cluster",
+  "category": "prop",
+  "note": ""
+ },
+ {
+  "name": "Box_Cardboard",
+  "category": "prop",
+  "note": ""
+ },
+ {
+  "name": "Floor_Lamp",
+  "category": "prop",
+  "note": "floor lamp with glowing shade"
+ },
+ {
+  "name": "Mattress",
+  "category": "prop",
+  "note": "floor mattress (can stand on edge as barricade)"
+ }
+]
