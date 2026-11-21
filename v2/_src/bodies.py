@@ -26,7 +26,7 @@ HUMAN_EXPR = {
 HUMAN_POSES = {
     'stand': {},
     'stand_relaxed': {'upperarm.L': (0, -4, 0), 'upperarm.R': (0, 4, 0), 'forearm.L': (-8, 0, 0), 'forearm.R': (-8, 0, 0), 'hips': (0, 2, 0), 'head': (2, -3, 0)},
-    'sit': {'root': {'loc': (0, 0, None)}, 'thigh.L': (-88, 0, -4), 'thigh.R': (-88, 0, 4), 'shin.L': (88, 0, 0), 'shin.R': (88, 0, 0),
+    'sit': {'root': {'loc': (0, 0, None)}, 'hips': (6, 0, 0), 'thigh.L': (-90, 0, -4), 'thigh.R': (-90, 0, 4), 'shin.L': (88, 0, 0), 'shin.R': (88, 0, 0),
             'upperarm.L': (-14, -4, 0), 'upperarm.R': (-14, 4, 0), 'forearm.L': (-62, 0, 6), 'forearm.R': (-62, 0, -6), 'spine': (3, 0, 0)},
     'sit_floor': {'thigh.L': (-80, 0, -28), 'thigh.R': (-80, 0, 28), 'shin.L': (100, 0, 45), 'shin.R': (100, 0, -45),
                   'upperarm.L': (-20, -10, 0), 'upperarm.R': (-20, 10, 0), 'forearm.L': (-40, 0, 0), 'forearm.R': (-40, 0, 0), 'spine': (10, 0, 0)},
@@ -35,7 +35,7 @@ HUMAN_POSES = {
                   'thigh.R': (-28, 0, 0), 'shin.R': (40, 0, 0), 'head': (0, 0, 18)},
     'hold_phone': {'upperarm.R': (-30, 6, -8), 'forearm.R': (-95, 0, 18), 'hand.R': (0, 0, 0), 'head': (16, 0, 0), 'neck': (8, 0, 0)},
     'point': {'upperarm.R': (-85, 0, 4), 'forearm.R': (-6, 0, 0), 'head': (0, 0, -6)},
-    'wave': {'upperarm.R': (0, 143, 0), 'forearm.R': (0, 22, 0), 'hand.R': (0, 8, 0), 'head': (0, 0, -4)},
+    'wave': {'upperarm.R': (0, 128, 0), 'forearm.R': (0, 32, 0), 'hand.R': (0, 8, 0), 'chest': (0, 4, 0), 'head': (0, 0, -4)},
     'arms_crossed': {'upperarm.L': (-30, -6, 16), 'upperarm.R': (-26, 6, -16), 'forearm.L': (-96, 0, -88), 'forearm.R': (-100, 0, 84)},
     'hands_on_hips': {'upperarm.L': (8, -42, 0), 'upperarm.R': (8, 42, 0), 'forearm.L': (8, 78, 0), 'forearm.R': (8, -78, 0)},
     'facepalm': {'upperarm.R': (-60, 0, -25), 'forearm.R': (-110, 0, 40), 'head': (22, 0, 0), 'neck': (10, 0, 0)},
@@ -202,7 +202,7 @@ def human(name, P):
             if z < 0: x *= 1 - 0.1 * (-z) ** 1.5
             return Vector((x, y, z))
         if z < 0:
-            x *= 1 - 0.24 * (-z) ** 1.25
+            x *= 1 - 0.24 * (1 - 0.55 * P.get('child', 0)) * (-z) ** 1.25 * P.get('jaw_k', 1.0)
             if y < 0: y *= 1 - 0.12 * (-z) ** 1.5
         if y > 0: y *= 1.0 + 0.07 * max(0, z + 0.4)
         if z > 0.6: x *= 1 - 0.08 * (z - 0.6)
@@ -239,7 +239,7 @@ def human(name, P):
         else:
             A(ball(1, ec, M.get('skin_head', skin), 8, 6, (axes.x * 0.17, axes.y * 0.24, axes.z * 0.27), rot=(0, 0, s * R(-12)), vg='head'))
     # eyes (rigid on eye bones) + lids (rigid on lid bones)
-    er = P.get('eye_r', 0.0126 if not toonish else 0.118 * Hh) * (1 if toonish else Hh / 0.233)
+    er = P.get('eye_r', 0.0126 if not toonish else 0.118 * Hh) * (1 if toonish else Hh / 0.233) * (1 + 0.12 * P.get('child', 0))
     ex = axes.x * (0.385 if not toonish else 0.38); ez = head_c.z + axes.z * (0.03 if not toonish else 0.06)
     eye_ctrs = {}
     for s, k in ((1, 'L'), (-1, 'R')):
@@ -257,7 +257,7 @@ def human(name, P):
         # lids: upper shell lat 18..80 (front half), lower shell lat -80..-28
         lr = er * 1.1
         lidm = [M.get('lid', M.get('skin_head', skin)), M.get('lash', mat('Lash', (0.05, 0.04, 0.035)))]
-        for kind, la0, la1, bone in (('up', 31, 84, f'lid.{k}'), ('lo', -80, -42, 'head')):
+        for kind, la0, la1, bone in (('up', P.get('lid_up', 25), 84, f'lid.{k}'), ('lo', -80, -38, 'head')):
             bm = bmesh.new(); rows = []
             las = [la0 + (la1 - la0) * i / 4 for i in range(5)]
             lons = [-110 + 220 * j / 10 for j in range(11)]
@@ -290,7 +290,7 @@ def human(name, P):
         u_bot = [hz(-0.548) for t in xs]
         ul_ = strip_on(surf, [hx(t) for t in xs], u_top, u_bot, 0.0018, lip_m, vg='head', name='lip_u', thick=0.0012)
         G = ul_.vertex_groups.new(name='F_ulip'); G.add(list(range(len(ul_.data.vertices))), 1.0, 'REPLACE'); A(ul_)
-        l_top = [hz(-0.552) for t in xs]; l_bot = [hz(-0.552 - 0.075 * (1 - (abs(t) / mw_) ** 2) ** 0.8) for t in xs]
+        l_top = [hz(-0.552) for t in xs]; l_bot = [hz(-0.552 - P.get('lip_l', 0.06) * (1 - (abs(t) / mw_) ** 2) ** 0.8) for t in xs]
         ll_ = strip_on(surf, [hx(t) for t in xs], l_top, l_bot, 0.0018, lip_m, vg='head', name='lip_l', thick=0.0012)
         G = ll_.vertex_groups.new(name='F_llip'); G.add(list(range(len(ll_.data.vertices))), 1.0, 'REPLACE'); A(ll_)
         mxs = [t * 0.9 for t in xs]
@@ -326,9 +326,9 @@ def human(name, P):
         for p_ in body.data.polygons: p_.use_smooth = True
     for g in list(body.vertex_groups):
         if g.name.startswith('F_'): body.vertex_groups.remove(g)
-    widths = {'spine': 0.06 * w, 'chest': 0.07 * w, 'neck': 0.035 * w, 'head': 0.04 * w, 'thigh.L': 0.07 * w, 'thigh.R': 0.07 * w,
-              'shin.L': 0.05 * w, 'shin.R': 0.05 * w, 'foot.L': 0.03 * w, 'foot.R': 0.03 * w, 'upperarm.L': 0.05 * w, 'upperarm.R': 0.05 * w,
-              'forearm.L': 0.035 * w, 'forearm.R': 0.035 * w, 'hand.L': 0.022 * w, 'hand.R': 0.022 * w}
+    widths = {'spine': 0.06 * w, 'chest': 0.07 * w, 'neck': 0.035 * w, 'head': 0.04 * w, 'thigh.L': P.get('thigh_w', 0.1) * w, 'thigh.R': P.get('thigh_w', 0.1) * w,
+              'shin.L': 0.05 * w, 'shin.R': 0.05 * w, 'foot.L': 0.03 * w, 'foot.R': 0.03 * w, 'upperarm.L': 0.055 * w, 'upperarm.R': 0.055 * w,
+              'forearm.L': 0.04 * w, 'forearm.R': 0.04 * w, 'hand.L': 0.022 * w, 'hand.R': 0.022 * w}
     smooth_weights(body, arm, widths, rigid=('root', 'eye.L', 'eye.R', 'lid.L', 'lid.R'))
     bind(body, arm)
     arm['rp_kind'] = 'human'; arm['face_mesh'] = body.name
@@ -349,15 +349,23 @@ def _hair(hc, axes, hshape, lats, style, hm, toonish, P):
     th = P.get('hair_th', 0.07 if not toonish else 0.1)
     def hairline(n):
         lon_f = -n.y / max(1e-6, math.sqrt(n.x ** 2 + n.y ** 2))   # 1 front, -1 back
-        if style in ('long', 'bob', 'ponytail'):
+        if style in ('long', 'bob', 'ponytail', 'layered', 'bun', 'afro', 'curly'):
             zmin = (0.1 + 0.37 * max(0, lon_f) ** 1.6) if lon_f > 0 else (0.1 - 0.8 * (-lon_f) ** 0.8)
-            if lon_f < 0.55 and style in ('long', 'bob'): zmin = min(zmin, -0.15 - 0.6 * max(0, -lon_f))
+            if lon_f < 0.55 and style in ('long', 'bob', 'layered'): zmin = min(zmin, -0.15 - 0.6 * max(0, -lon_f))
+            if style == 'layered' and lon_f > 0: zmin = max(zmin, 0.1 + 0.5 * lon_f ** 1.3)
+            if style in ('afro', 'curly'): zmin = (0.18 + 0.3 * max(0, lon_f) ** 1.5) if lon_f > 0 else (0.18 - 0.85 * (-lon_f) ** 0.9)
+        elif style == 'bald_sides':
+            if n.z > 0.5 or lon_f > 0.25: return False
+            zmin = (0.05 - 0.7 * (-lon_f) ** 0.9) if lon_f < 0 else 0.05
+        elif style == 'buzz':
+            zmin = (0.3 + 0.28 * max(0, lon_f) ** 1.4) if lon_f > 0 else (0.3 - 0.85 * (-lon_f) ** 0.9)
         else:
             zmin = (0.27 + 0.3 * max(0, lon_f) ** 1.4) if lon_f > 0 else (0.27 - 0.85 * (-lon_f) ** 0.9)
         return n.z > zmin
     def capshape(n):
         q = hshape(n); L = Vector((q.x, q.y * axes.y / axes.x, q.z * axes.z / axes.x)).length
-        k = 1 + th * (1 + (0.6 if style == 'quiff' and n.z > 0.5 and n.y < 0 else 0) + (0.35 if style in ('long', 'bob', 'ponytail') and n.y > 0 else 0))
+        k = 1 + th * ((0.35 if style == 'buzz' else (0.6 if style == 'bald_sides' else 1)) + (0.6 if style == 'quiff' and n.z > 0.5 and n.y < 0 else 0)
+                      + (0.35 if style in ('long', 'bob', 'ponytail', 'layered', 'bun') and n.y > 0 else 0) + (0.25 if style == 'layered' and n.z > 0.3 else 0))
         if style in ('messy', 'quiff', 'short', 'kid'):
             k += 0.03 * math.sin(n.x * 23 + n.y * 17) * math.sin(n.z * 19) * (1 if n.z > 0.3 else 0)
         return q * k
@@ -370,6 +378,27 @@ def _hair(hc, axes, hshape, lats, style, hm, toonish, P):
     bmesh.ops.solidify(bm, geom=list(bm.faces), thickness=-axes.x * 0.06)
     bm.to_mesh(cap.data); bm.free()
     parts = [cap]
+    if style == 'layered':
+        parts += _layered(hc, axes, hm, P)
+    if style == 'bun':
+        bc = hc + Vector((0, axes.y * 0.62, axes.z * 0.78))
+        parts.append(ico(1, bc, hm, 2, (axes.x * 0.42, axes.y * 0.4, axes.z * 0.34), vg='head'))
+    if style in ('afro', 'curly'):
+        rr = random.Random(P.get('seed', 9)); big = 1.32 if style == 'afro' else 1.1
+        af = ico(1, hc + Vector((0, axes.y * (0.3 if style == 'afro' else 0.08), axes.z * (0.42 if style == 'afro' else 0.14))), hm, 2,
+                 (axes.x * big, axes.y * big * (0.95 if style == 'afro' else 1.02), axes.z * (big * 0.8 if style == 'afro' else 0.98)), vg='head')
+        if style == 'afro':   # open the face: drop the puff's front-lower faces
+            bm = bmesh.new(); bm.from_mesh(af.data)
+            kill = [f for f in bm.faces if (f.calc_center_median().y < hc.y - axes.y * 0.35 and f.calc_center_median().z < hc.z + axes.z * 0.62)]
+            bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(af.data); bm.free()
+        parts.append(af)
+        for i in range(30 if style == 'afro' else 40):
+            a = rr.uniform(0, 2 * math.pi); el = rr.uniform(R(10), R(85))
+            d = Vector((math.cos(a) * math.cos(el), math.sin(a) * math.cos(el), math.sin(el)))
+            if d.y < -0.45 and el < R(50): continue
+            if style == 'afro' and d.y < -0.2 and el < R(60): continue
+            ctr = hc + Vector((d.x * axes.x * big, d.y * axes.y * big * 0.95 + (axes.y * 0.3 if style == 'afro' else 0), d.z * axes.z * big * 0.8 + axes.z * (0.42 if style == 'afro' else 0.12)))
+            parts.append(ico(axes.x * (0.2 if style == 'afro' else 0.13), ctr, hm, 1, vg='head'))
     if style in ('long', 'bob'):
         L = P.get('hair_len', 0.9 if style == 'long' else 0.55)   # in head-heights below centre
         bm = bmesh.new(); rows = []
@@ -411,6 +440,50 @@ def _hair(hc, axes, hshape, lats, style, hm, toonish, P):
             parts.append(tube([p + Vector((0, 0.012, 0.004)), p, tip], [axes.x * 0.11, axes.x * 0.09, axes.x * 0.015], [hm], sides=5, up=(0, 0, 1),
                               vg='head', cap=('flat', 'flat'), uv_tile=0.1))
     return join(parts, 'hair', origin=None)
+
+def _layered(hc, axes, hm, P):
+    """Shoulder-length layered cut: a back/side sheet whose ends are stepped and tapered (no blunt edge), face-framing
+    front pieces that are shorter, and a soft side-swept fringe (eyes stay clear)."""
+    out = []; L = P.get('hair_len', 0.72); rr = random.Random(P.get('seed', 4))
+    nrow = 8; ncol = 18
+    bm = bmesh.new(); rows = []
+    lons = [58 + (302 - 58) * j / ncol for j in range(ncol + 1)]
+    for i in range(nrow + 1):
+        t = i / nrow; row = []
+        for j, lo in enumerate(lons):
+            fr = abs(lo - 180) / 122                      # 0 back centre .. 1 at the face sides
+            ln = L * (1.0 - 0.32 * fr ** 1.5) * (1 - 0.1 * (0.5 + 0.5 * math.sin(j * 2.1)))
+            z = 0.32 - (0.32 + ln) * t
+            n = Vector((math.sin(R(lo)), -math.cos(R(lo)), 0))
+            flare = 1.12 + 0.22 * math.sin(math.pi * min(1, t * 1.15)) * (1 - 0.35 * fr)
+            tuck = 1 - 0.1 * max(0, t - 0.8) / 0.2          # ends turn in a little
+            rx = axes.x * flare * tuck; ry = axes.y * (1.06 + 0.14 * math.sin(math.pi * min(1, t * 1.1))) * tuck
+            row.append(bm.verts.new(Vector((hc.x + n.x * rx, hc.y + n.y * ry, hc.z + z * axes.z))))
+        rows.append(row)
+    for i in range(nrow):
+        for j in range(ncol): bm.faces.new((rows[i][j], rows[i][j + 1], rows[i + 1][j + 1], rows[i + 1][j]))
+    # point the ends: every other bottom vertex pulled up -> tapered, layered tips
+    for j, v in enumerate(rows[-1]):
+        if j % 2: v.co.z += axes.z * 0.16 * (0.7 + 0.6 * rr.random())
+    bmesh.ops.solidify(bm, geom=list(bm.faces), thickness=axes.x * 0.1)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    out.append(_obj(bm, hm, False, 'head', name='hairsheet', uv='side'))
+    # loose layered chunks over the sheet at different lengths (break up the silhouette)
+    for k in range(9):
+        lo = R(80 + 200 * k / 8 + rr.uniform(-8, 8)); fr = abs(math.degrees(lo) - 180) / 122
+        n = Vector((math.sin(lo), -math.cos(lo), 0)); ln = L * (0.7 + 0.25 * rr.random()) * (1 - 0.3 * fr)
+        p0 = hc + Vector((n.x * axes.x * 1.2, n.y * axes.y * 1.12, axes.z * 0.1))
+        p1 = hc + Vector((n.x * axes.x * 1.36, n.y * axes.y * 1.22, -axes.z * ln * 0.55))
+        p2 = hc + Vector((n.x * axes.x * 1.3, n.y * axes.y * 1.16, -axes.z * ln))
+        out.append(tube([p0, p1, p2], [(axes.x * 0.05, axes.x * 0.2), (axes.x * 0.06, axes.x * 0.18), (axes.x * 0.02, axes.x * 0.03)], [hm], sides=6,
+                        up=(n.x, n.y, 0), vg='head', cap=('flat', 'flat'), uv_tile=0.1))
+    # face-framing front pieces (shorter, angled forward)
+    for sx in (1, -1):
+        p0 = hc + Vector((sx * axes.x * 1.1, -axes.y * 0.22, axes.z * 0.4)); p1 = hc + Vector((sx * axes.x * 1.2, -axes.y * 0.24, -axes.z * 0.35))
+        p2 = hc + Vector((sx * axes.x * 1.14, -axes.y * 0.2, -axes.z * (0.85 if sx > 0 else 0.78)))
+        out.append(tube([p0, p1, p2], [(axes.x * 0.06, axes.x * 0.16), (axes.x * 0.06, axes.x * 0.15), (axes.x * 0.02, axes.x * 0.04)], [hm], sides=6,
+                        up=(sx, 0, 0), vg='head', cap=('flat', 'flat'), uv_tile=0.1))
+    return out
 
 def _human_shapes(body, hc, axes, toonish):
     me = body.data
@@ -495,10 +568,10 @@ CAT_POSES = {
             'leg.FL': (-84, 0, 0), 'leg.FR': (-84, 0, 0), 'lower.FL': (6, 0, 0), 'lower.FR': (6, 0, 0), 'paw.FL': (38, 0, 0), 'paw.FR': (38, 0, 0),
             'leg.BL': (-59, 0, -10), 'leg.BR': (-59, 0, 10), 'lower.BL': (94, 0, 0), 'lower.BR': (94, 0, 0), 'paw.BL': (-101, 0, 0), 'paw.BR': (-101, 0, 0),
             'tail1': (50, 0, 30), 'tail2': (0, 0, 35), 'tail3': (0, 0, 30), 'tail4': (0, 0, 25)},
-    'lie_side': {'root': {'rot': (0, -85, 0)}, 'neck': (-4, 10, 0), 'head': (4, 12, 0),
-                 'leg.FL': (-48, 4, 0), 'lower.FL': (22, 0, 0), 'paw.FL': (-10, 0, 0), 'leg.FR': (-58, -24, 0), 'lower.FR': (28, 0, 0), 'paw.FR': (-10, 0, 0),
-                 'leg.BL': (8, 4, 0), 'lower.BL': (24, 0, 0), 'paw.BL': (-20, 0, 0), 'leg.BR': (-4, -24, 0), 'lower.BR': (34, 0, 0), 'paw.BR': (-20, 0, 0),
-                 'tail1': (30, 0, 0), 'tail2': (16, 0, 0), 'tail3': (10, 0, 0), 'tail4': (8, 0, 0)},
+    'lie_side': {'root': {'rot': (0, -85, 0)}, 'hips': (-16, 0, 0), 'spine': (6, 0, 0), 'chest': (12, 0, 0), 'neck': (-6, 18, 0), 'head': (-4, 14, 0),
+                 'leg.FL': (-55, 0, 0), 'lower.FL': (55, 0, 0), 'paw.FL': (25, 0, 0), 'leg.FR': (-35, 0, 0), 'lower.FR': (40, 0, 0), 'paw.FR': (20, 0, 0),
+                 'leg.BL': (-50, 0, 0), 'lower.BL': (70, 0, 0), 'paw.BL': (-40, 0, 0), 'leg.BR': (-30, 0, 0), 'lower.BR': (55, 0, 0), 'paw.BR': (-35, 0, 0),
+                 'tail1': (30, 0, -25), 'tail2': (10, 0, -25), 'tail3': (5, 0, -20), 'tail4': (5, 0, -15)},
     'stretch': {'root': {'loc': (0, 0.02, 0)}, 'hips': (12, 0, 0), 'spine': (6, 0, 0), 'chest': (6, 0, 0), 'neck': (-16, 0, 0), 'head': (-12, 0, 0),
                 'leg.FL': (-62, 0, 0), 'leg.FR': (-58, 0, 0), 'lower.FL': (-6, 0, 0), 'lower.FR': (-6, 0, 0), 'paw.FL': (20, 0, 0), 'paw.FR': (20, 0, 0),
                 'leg.BL': (-10, 0, 0), 'leg.BR': (-10, 0, 0), 'lower.BL': (4, 0, 0), 'tail1': (-40, 0, 0), 'tail2': (-12, 0, 0), 'tail3': (8, 0, 0)},
@@ -537,13 +610,16 @@ def quadruped(name, Q):
            up=(0, 0, 1), vg=lambda c: 'neck' if c.y > -0.215 * s or c.z < LZ(0.275) * s else 'head', cap=('flat', 'flat'), uv_tile=0.25 * s))
     # head
     ha = Q.get('head_ax', (0.046, 0.043, 0.04)); axes = Vector(ha) * s
+    SN = Q.get('snout'); brow_k = Q.get('brow', 0.0); skw = Q.get('skull_w', 1.0); cheek_k = Q.get('cheek', 0.12)
     def cshape(n):
         x, y, z = n.x, n.y, n.z
-        if z < 0.25: x *= 1 + 0.12 * sstep(0.25, -0.3, z) * (1 if not dog else 0.3)
+        if z < 0.25: x *= 1 + cheek_k * sstep(0.25, -0.3, z) * (1 if not dog else 0.3)
         if z > 0.3: x *= 1 - 0.1 * (z - 0.3)
+        if z > -0.1: x *= 1 + (skw - 1) * sstep(-0.1, 0.3, z)
         if y < 0:
             f = sstep(-0.2, -0.9, y)
-            y -= f * 0.24 * gauss(x, 0.38) * gauss(z + 0.42, 0.28)             # muzzle
+            y -= f * brow_k * gauss(abs(x) - 0.36, 0.2) * gauss(z - 0.3, 0.13)  # brow ridge / stop
+            y -= f * 0.24 * (0.45 if SN else 1) * gauss(x, 0.38) * gauss(z + 0.42, 0.28)             # muzzle
             for sx in (-1, 1): y -= f * 0.12 * gauss(x - sx * 0.2, 0.18) * gauss(z + 0.5, 0.18)   # whisker pads
             for sx in (-1, 1): y += f * 0.06 * gauss(x - sx * 0.42, 0.18) * gauss(z - 0.12, 0.16) # eye sockets
             y += f * 0.06 * gauss(z - 0.05, 0.1) * gauss(x, 0.15)                 # stop between eyes
@@ -553,39 +629,73 @@ def quadruped(name, Q):
     headm = latlong(hc, axes, lats, 28, cshape, [M['face'], M.get('head_fur', M['body'])], vg='head', mat_fn=lambda n: 0 if n.y < -0.35 else 1, name='head')
     uv_front_faces(headm, 0, ((hc.x - axes.x, hc.z - axes.z), (hc.x + axes.x, hc.z + axes.z)))
     surf = Surface(headm); A(headm)
-    if dog:   # snout
-        mz = hc.z - axes.z * 0.35; my = surf.hit(0, mz).y
-        sn = [Vector((0, my + 0.02 * s, mz)), Vector((0, my - 0.03 * s, mz - 0.004 * s)), Vector((0, my - 0.07 * s, mz - 0.01 * s)), Vector((0, my - 0.085 * s, mz - 0.012 * s))]
-        A(tube(sn, [(0.03 * s, 0.03 * s), (0.028 * s, 0.027 * s), (0.022 * s, 0.022 * s), (0.016 * s, 0.017 * s)], [M['face']], sides=10, up=(0, 0, 1), vg='head',
+    if dog or SN:   # snout
+        SN = SN or dict(len=0.085, r0=(0.03, 0.03), r1=(0.016, 0.017), drop=0.35)
+        mz = hc.z - axes.z * SN.get('drop', 0.35); my = surf.hit(0, mz).y; Ls = SN['len']
+        r0 = SN['r0']; r1 = SN['r1']; rm = ((r0[0] + r1[0]) / 2, (r0[1] + r1[1]) / 2)
+        sn = [Vector((0, my + 0.02 * s, mz)), Vector((0, my - 0.35 * Ls * s, mz - 0.004 * s)), Vector((0, my - 0.82 * Ls * s, mz - 0.008 * s)), Vector((0, my - Ls * s, mz - 0.01 * s))]
+        A(tube(sn, [(r0[0] * s, r0[1] * s), (r0[0] * 0.97 * s, r0[1] * 0.96 * s), (rm[0] * s, rm[1] * s), (r1[0] * s, r1[1] * s)], [M['face']], sides=10, up=(0, 0, 1), vg='head',
                cap=('flat', 'dome'), uv_tile=0.1 * s, uv_mode='front'))
-        A(ball(1, sn[-1] + Vector((0, -0.012 * s, 0.006 * s)), M['nose'], 8, 6, (0.013 * s, 0.009 * s, 0.009 * s), vg='head'))
+        if SN.get('jaw'):   # lower jaw / flews: deepens the muzzle
+            jz = mz - r0[0] * s * 0.55
+            A(tube([Vector((0, my + 0.03 * s, jz + 0.004 * s)), Vector((0, my - 0.45 * Ls * s, jz)), Vector((0, my - 0.85 * Ls * s, jz + 0.003 * s))],
+                   [(r0[0] * 0.55 * s, r0[1] * 0.9 * s), (r0[0] * 0.5 * s, r0[1] * 0.85 * s), (r1[0] * 0.45 * s, r1[1] * 0.75 * s)], [M['face']], sides=8,
+                   up=(0, 0, 1), vg='head', cap=('flat', 'dome'), uv_tile=0.1 * s, uv_mode='front'))
+        nk = SN.get('nose', (0.013, 0.009, 0.009))
+        A(ball(1, sn[-1] + Vector((0, -r1[1] * 0.55 * s, r1[0] * 0.45 * s)), M['nose'], 8, 6, (nk[0] * s, nk[1] * s, nk[2] * s), vg='head'))
         nose_p = sn[-1]
     else:
         np_ = surf.hit(0, hc.z - axes.z * 0.3)
         A(cube((0.011 * s, 0.006 * s, 0.008 * s), np_ + Vector((0, 0.0005 * s, 0)), m=M['nose'], taper=(1.6, 0.8), rot=(R(10), 0, 0), vg='head'))
         nose_p = np_
     # ears
+    ear_style = Q.get('ear', 'drop' if dog else 'cat'); ek = Q.get('ear_k', 1.0)
     for sx in (1, -1):
-        if dog:
+        eb = f'ear.{"L" if sx > 0 else "R"}'
+        if ear_style in ('flap', 'fold'):
+            # flat hanging flap (retriever) / small folded-forward flap (pug): strip that follows the head side
+            fold = ear_style == 'fold'
+            e0 = hc + Vector((sx * axes.x * (0.8 if not fold else 0.72), axes.y * (0.05 if not fold else -0.05), axes.z * (0.62 if not fold else 0.7)))
+            Le = (0.075 if not fold else 0.034) * s * ek; We = (0.05 if not fold else 0.036) * s * ek
+            bm = bmesh.new(); rows = []
+            for i in range(6):
+                t = i / 5
+                if not fold:
+                    c = e0 + Vector((sx * (0.008 * math.sin(math.pi * min(1, t * 1.6)) * s * ek + 0.014 * s * t ** 0.5 + 0.004 * s), -0.016 * t * s, -Le * t))
+                else:
+                    c = e0 + Vector((sx * 0.016 * t * s * ek, -0.022 * t * s * ek, 0.006 * s * math.sin(math.pi * t) - Le * 0.55 * t))
+                w = We * (0.62 + 0.38 * math.sin(math.pi * min(1, 0.25 + t * 0.85))) * (1 - 0.55 * t ** 3)
+                wd = Vector((sx * (0.0 if fold else 0.28), 1, 0)).normalized()
+                rows.append([bm.verts.new(c - wd * w / 2), bm.verts.new(c + wd * w / 2)])
+            for i in range(5): bm.faces.new((rows[i][0], rows[i][1], rows[i + 1][1], rows[i + 1][0]))
+            bmesh.ops.solidify(bm, geom=list(bm.faces), thickness=0.011 * s * (0.7 if fold else 1)); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            A(_obj(bm, M.get('ear', M['body']), False, eb, name='ear', uv='side'))
+            continue
+        if ear_style == 'round':
+            ec_ = hc + Vector((sx * axes.x * 0.6, axes.y * 0.1, axes.z * 0.78))
+            A(ball(1, ec_, M.get('ear', M.get('head_fur', M['body'])), 8, 5, (0.02 * s * ek, 0.007 * s * ek, 0.019 * s * ek), rot=(0, sx * R(-25), 0), vg=eb))
+            A(ball(1, ec_ + Vector((0, -0.004 * s * ek, 0)), M['inner_ear'], 8, 5, (0.013 * s * ek, 0.004 * s * ek, 0.012 * s * ek), rot=(0, sx * R(-25), 0), vg=eb))
+            continue
+        if dog and ear_style == 'drop':
             e0 = hc + Vector((sx * axes.x * 0.78, axes.y * 0.1, axes.z * 0.55))
             pts = [e0, e0 + Vector((sx * 0.018, 0.004, -0.02)) * s, e0 + Vector((sx * 0.026, 0.004, -0.055)) * s, e0 + Vector((sx * 0.024, 0.0, -0.085)) * s]
             A(tube(pts, [(0.02 * s, 0.006 * s), (0.028 * s, 0.008 * s), (0.026 * s, 0.007 * s), (0.014 * s, 0.005 * s)], [M.get('ear', M['body'])], sides=8,
                    up=(0, -1, 0), vg=f'ear.{"L" if sx > 0 else "R"}', cap=('flat', 'dome'), uv_tile=0.1 * s))
         else:
-            base = hc + Vector((sx * axes.x * 0.55, axes.y * 0.05, axes.z * 0.72))
-            tip = base + Vector((sx * 0.012, -0.004, 0.036)) * s
+            base = hc + Vector((sx * axes.x * Q.get('ear_x', 0.55), axes.y * 0.05, axes.z * 0.72))
+            tip = base + Vector((sx * 0.012, -0.004, 0.036)) * s * ek
             bm = bmesh.new()
             ring = []
             for k in range(6):
                 a = 2 * math.pi * k / 6
-                ring.append(bm.verts.new(base + Vector((math.cos(a) * 0.02 * s, math.sin(a) * 0.009 * s, 0))))
+                ring.append(bm.verts.new(base + Vector((math.cos(a) * 0.02 * s * ek, math.sin(a) * 0.009 * s * ek, 0))))
             t = bm.verts.new(tip)
             for k in range(6): bm.faces.new((ring[k], ring[(k + 1) % 6], t))
             bm.faces.new(ring[::-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
             A(_obj(bm, M.get('head_fur', M['body']), False, f'ear.{"L" if sx > 0 else "R"}', name='ear'))
             # inner ear (pink) slightly in front of the ear's front faces
-            ib = base + Vector((sx * 0.001, -0.0075 * s, 0.003 * s)); it = tip + Vector((0, -0.0028 * s, -0.007 * s))
-            A(poly([ib + Vector((sx * -0.011 * s, 0, 0)), ib + Vector((sx * 0.012 * s, 0, 0)), it], [(0, 1, 2)], M['inner_ear'], solidify=0.0012 * s,
+            ib = base + Vector((sx * 0.001, -0.0075 * s * ek, 0.003 * s)); it = tip + Vector((0, -0.0028 * s * ek, -0.007 * s * ek))
+            A(poly([ib + Vector((sx * -0.011 * s * ek, 0, 0)), ib + Vector((sx * 0.012 * s * ek, 0, 0)), it], [(0, 1, 2)], M['inner_ear'], solidify=0.0012 * s,
                    vg=f'ear.{"L" if sx > 0 else "R"}'))
     # eyes + lids
     er = Q.get('eye_r', 0.0098) * s; eye_ctrs = {}
@@ -611,7 +721,7 @@ def quadruped(name, Q):
             bmesh.ops.solidify(bm, geom=list(bm.faces), thickness=er * 0.1); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
             A(_obj(bm, [M.get('head_fur', M['body']), M.get('lid_edge', mat('CatLidEdge', (0.04, 0.035, 0.03)))], False, bone, name='lid'))
     # whiskers (cats)
-    if not dog:
+    if Q.get('whiskers', not dog):
         wm = mat('Whisker', (0.92, 0.9, 0.86))
         for sx in (1, -1):
             o = surf.hit(sx * axes.x * 0.2, hc.z - axes.z * 0.45, -0.003 * s)
@@ -626,22 +736,22 @@ def quadruped(name, Q):
     legs = {}
     for sx, k in ((1, 'L'), (-1, 'R')):
         x = sx * 0.042 * bw
-        F = [V(x * 0.9 / s * s if False else x, -0.115, LZ(0.205)), V(x, -0.118, LZ(0.17)), V(x, -0.102, LZ(0.115)), V(x, -0.11, 0.075 * lk), V(x, -0.118, 0.04 * lk), V(x, -0.12, 0.028 * lk)]
+        F = [V(x * 0.6, -0.106, LZ(0.192)), V(x, -0.118, LZ(0.17)), V(x, -0.102, LZ(0.115)), V(x, -0.11, 0.075 * lk), V(x, -0.118, 0.04 * lk), V(x, -0.12, 0.028), V(x, -0.128, Q.get('paw_z', 0.0125) * 1.1)]
         F = [V(x, p.y / s, p.z / s) for p in F]
-        fr = [0.034, 0.03, 0.021, 0.018, 0.0155, 0.0145]
+        fr = [0.024, 0.03, 0.021, 0.018, 0.0155, 0.0145, 0.0125]
         legs['F' + k] = F
-        A(tube(F, [(r * s * Q.get('limb_k', 1), r * s * Q.get('limb_k', 1) * 0.9) for r in fr], [M['leg']], sides=8, up=(0, -1, 0), cap=('dome', 'flat'),
+        A(tube(F, [(r * s * Q.get('limb_k', 1), r * s * Q.get('limb_k', 1) * 0.9) for r in fr], [M['leg']], sides=8, up=(0, -1, 0), cap=('dome', 'dome'),
                uv_tile=0.2 * s, vg=(lambda kk, p1, p2: (lambda c: f'leg.F{kk}' if c.z > p1 else (f'lower.F{kk}' if c.z > p2 else f'paw.F{kk}')))(k, LZ(0.115) * s, 0.034 * lk * s)))
         xb = sx * 0.046 * bw
-        B = [V(xb, 0.11, LZ(0.2)), V(xb, 0.1, LZ(0.165)), V(xb, 0.072, LZ(0.118)), V(xb, 0.11, 0.085 * lk), V(xb, 0.148, 0.052 * lk), V(xb, 0.138, 0.03 * lk)]
-        brr = [0.044, 0.04, 0.024, 0.019, 0.015, 0.0145]
+        B = [V(xb * 0.6, 0.1, LZ(0.19)), V(xb, 0.1, LZ(0.165)), V(xb, 0.072, LZ(0.118)), V(xb, 0.11, 0.085 * lk), V(xb, 0.148, 0.052 * lk), V(xb, 0.138, 0.03), V(xb, 0.128, Q.get('paw_z', 0.0125) * 1.1)]
+        brr = [0.03, 0.042, 0.024, 0.019, 0.015, 0.0145, 0.0125]
         legs['B' + k] = B
-        A(tube(B, [(r * s * Q.get('limb_k', 1), r * s * Q.get('limb_k', 1) * 0.9) for r in brr], [M['leg']], sides=8, up=(0, -1, 0), cap=('dome', 'flat'),
+        A(tube(B, [(r * s * Q.get('limb_k', 1), r * s * Q.get('limb_k', 1) * 0.9) for r in brr], [M['leg']], sides=8, up=(0, -1, 0), cap=('dome', 'dome'),
                uv_tile=0.2 * s, vg=(lambda kk, kn, hk: (lambda c: f'leg.B{kk}' if c.z > kn else (f'lower.B{kk}' if c.z > hk else f'paw.B{kk}')))(k, LZ(0.118) * s, 0.052 * lk * s)))
         # paws
         for key, P_, fy in (('F', F, -0.022), ('B', B, -0.02)):
-            pc = Vector((P_[-1].x, P_[-1].y + fy * s, 0.0125 * s + 0.0015))
-            A(ball(1, pc, M['leg'], 10, 6, (0.018 * s * Q.get('limb_k', 1), 0.024 * s * Q.get('limb_k', 1), 0.012 * s), vg=f'paw.{key}{k}'))
+            pz = Q.get('paw_z', 0.0125); pc = Vector((P_[-2].x, P_[-2].y + fy * s * Q.get('paw_fwd', 1.0), pz * s + 0.0015))
+            A(ball(1, pc, M['leg'], 10, 6, (0.018 * s * Q.get('limb_k', 1), 0.024 * s * Q.get('limb_k', 1), pz * s * 0.96), vg=f'paw.{key}{k}'))
             for tx in (-0.009, 0.0, 0.009):
                 A(ball(1, pc + Vector((tx * s, -0.018 * s, -0.002 * s)), M['leg'], 6, 4, (0.0065 * s, 0.008 * s, 0.0075 * s), vg=f'paw.{key}{k}'))
             A(ball(1, pc + Vector((0, 0.002 * s, -0.0108 * s)), M['pad'], 8, 4, (0.01 * s, 0.012 * s, 0.0016 * s), vg=f'paw.{key}{k}'))
@@ -651,15 +761,32 @@ def quadruped(name, Q):
     for i in range(1, 13):
         t = i / 12
         tpts.append(t0 + V(0, 0.03 + tl * 0.42 * t * 2.0 if False else tl * (0.35 * t + 0.25 * t * t), 0.0) + V(0, 0, tl * (0.25 * math.sin(t * 2.2) - 0.75 * t * t) * (0.8 if dog else 1)))
+    tstyle = Q.get('tail_style', 'dog' if dog else 'cat')
+    if tstyle == 'curl':      # husky / pug: spiral that lies over the rump, tipped to one side
+        Rr = tl * 0.2 * s; cc = t0 + Vector((0, -Rr * 0.15, Rr))
+        tpts = []
+        for i in range(13):
+            t = i / 12; a = R(-90 + 300 * t); rad = Rr * (1 - 0.5 * t)
+            tpts.append(cc + Vector((0.5 * Rr * t, math.cos(a) * rad, math.sin(a) * rad * 0.8)))
+    elif tstyle == 'bushy':   # squirrel: back, then up along the back, tip curls back
+        prof = [(0, 0), (0.04, 0.02), (0.07, 0.07), (0.075, 0.13), (0.06, 0.19), (0.04, 0.24), (0.015, 0.28), (-0.005, 0.31), (-0.015, 0.33),
+                (-0.01, 0.35), (0.005, 0.36), (0.02, 0.355), (0.03, 0.345)]
+        tpts = [t0 + Vector((0, y * tl / 0.36 * s, z * tl / 0.36 * s)) for y, z in prof]
+    elif tstyle == 'stub':
+        tpts = [t0 + Vector((0, 0.03 * s * i / 12, 0.012 * s * i / 12)) for i in range(13)]
     tpts[0] = tpts[0] + V(0, -0.03, -0.005)
     rr_ = [tr0 * (1.25 if i == 0 else 1.0 - 0.38 * (i / 12)) * (1.2 if dog else 1) for i in range(13)]
-    if dog: rr_ = [r * (1 + 0.6 * math.sin(math.pi * min(1, i / 12 + 0.1))) for i, r in enumerate(rr_)]
+    if tstyle in ('dog', 'feather'): rr_ = [r * (1 + (0.6 if tstyle == 'dog' else 0.95) * math.sin(math.pi * min(1, i / 12 + 0.1))) for i, r in enumerate(rr_)]
+    if tstyle == 'feather': rr_ = [(r * 1.15, r * 0.8) for r in rr_]
+    if tstyle == 'curl': rr_ = [tr0 * (1.3 + 0.5 * math.sin(math.pi * i / 12)) * (1 - 0.45 * (i / 12) ** 2) for i in range(13)]
+    if tstyle == 'bushy': rr_ = [tr0 * (1.0 + 2.6 * math.sin(math.pi * min(1, 0.08 + i / 12 * 0.95))) for i in range(13)]
+    if tstyle == 'ringed': rr_ = [tr0 * (1.35 - 0.45 * (i / 12) ** 1.5) for i in range(13)]
     arc = [0]
     for i in range(1, 13): arc.append(arc[-1] + (tpts[i] - tpts[i - 1]).length)
     def vg_tail(c):
         d = [(c - p).length for p in tpts]; i = d.index(min(d)); a = arc[i] / arc[-1]
         return f'tail{min(6, 1 + int(a * 6))}'
-    A(tube(tpts, rr_, [M['tail']], sides=8, up=(0, 0, 1), vg=vg_tail, cap=('flat', 'dome'), uv_tile=0.15 * s))
+    A(tube(tpts, rr_, [M['tail']], sides=8, up=(1, 0, 0) if tstyle in ('curl', 'bushy') else (0, 0, 1), vg=vg_tail, cap=('flat', 'dome'), uv_tile=Q.get('tail_uv', 0.15) * s))
     # ---------- armature ----------
     bones = [('root', (0, 0, 0), (0, 0, 0.08 * s), None),
              ('hips', tuple(V(0, 0.16, LZ(0.205))), tuple(V(0, 0.085, LZ(0.205))), 'root'), ('spine', tuple(V(0, 0.085, LZ(0.205))), tuple(V(0, -0.03, LZ(0.205))), 'hips'),
@@ -685,7 +812,7 @@ def quadruped(name, Q):
     for i in range(1, 7): widths[f'tail{i}'] = 0.018 * s
     smooth_weights(body, arm, widths, rigid=('root', 'eye.L', 'eye.R', 'lid.L', 'lid.R'))
     bind(body, arm)
-    arm['rp_kind'] = 'dog' if dog else 'cat'; arm['eye_r'] = er
+    arm['rp_kind'] = 'dog' if dog else 'cat'; arm['eye_r'] = er; arm['head_c'] = list(hc); arm['head_axes'] = list(axes)
     poses = json.loads(json.dumps(CAT_POSES))
     if dog:
         for p in poses.values():

@@ -1,0 +1,92 @@
+[
+ {
+  "name": "Teen_Boy",
+  "category": "character",
+  "note": "1.62 m (~14 yrs); navy hoodie, grey joggers, blue sneakers, messy dark hair",
+  "size_m": [
+   0.433,
+   0.269,
+   1.645
+  ]
+ },
+ {
+  "name": "Kid_Girl",
+  "category": "character",
+  "note": "1.12 m (~6 yrs, child proportions: big head, short limbs); pink tee, purple leggings, pink sneakers, auburn ponytail",
+  "size_m": [
+   0.275,
+   0.289,
+   1.134
+  ]
+ },
+ {
+  "name": "Toddler",
+  "category": "character",
+  "note": "0.86 m (~2 yrs, ~4 heads tall); yellow tee, light denim shorts, red shoes, curly blond hair",
+  "size_m": [
+   0.267,
+   0.209,
+   0.875
+  ]
+ },
+ {
+  "name": "Grandma",
+  "category": "character",
+  "note": "1.58 m (~75 yrs); lavender cardigan, beige slacks, brown shoes, grey bun, glasses; wrinkles",
+  "size_m": [
+   0.438,
+   0.286,
+   1.595
+  ]
+ },
+ {
+  "name": "Delivery_Driver",
+  "category": "character",
+  "note": "1.78 m; brown uniform polo + shorts with SHIP FAST patch, brown cap, black boots",
+  "size_m": [
+   0.522,
+   0.322,
+   1.794
+  ]
+ },
+ {
+  "name": "Police_Officer",
+  "category": "character",
+  "note": "1.80 m; navy uniform shirt + trousers, peaked cap with gold badge, chest badge, duty belt with pouches + holster",
+  "size_m": [
+   0.577,
+   0.351,
+   1.81
+  ]
+ },
+ {
+  "name": "Marcus",
+  "category": "character",
+  "note": "1.83 m, heavyset; red flannel shirt, jeans, brown shoes, shaved head, full short beard",
+  "size_m": [
+   0.66,
+   0.383,
+   1.84
+  ]
+ },
+ {
+  "name": "Mei",
+  "category": "character",
+  "note": "1.62 m; navy blazer, black trousers, black flats, long black hair in a low ponytail",
+  "size_m": [
+   0.426,
+   0.349,
+   1.634
+  ]
+ },
+ {
+  "name": "Tasha",
+  "category": "character",
+  "note": "1.75 m, athletic; orange tank top, black leggings, black sneakers, natural afro",
+  "size_m": [
+   0.467,
+   0.346,
+   1.823
+  ]
+ }
+]

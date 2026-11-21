@@ -120,3 +120,14 @@ def wheel(r, w, tire_m, hub_m, loc=(0, 0, 0), axis='x', seg_=14):
 
 def simple(name, parts, cat='prop', note='', origin='base'):
     o = join(parts, name, origin=origin); register(name, o, cat, note); return o
+
+def fit_uv(o, axes='xz', flip_u=False):
+    """Planar 0..1 UV over the part's bounds (posters, labels, screens, signs)."""
+    me = o.data; ia, ib = 'xyz'.index(axes[0]), 'xyz'.index(axes[1])
+    vs = [v.co for v in me.vertices]; a0 = min(v[ia] for v in vs); a1 = max(v[ia] for v in vs); b0 = min(v[ib] for v in vs); b1 = max(v[ib] for v in vs)
+    ul = me.uv_layers.active.data
+    for p in me.polygons:
+        for li in p.loop_indices:
+            c = me.vertices[me.loops[li].vertex_index].co; u = (c[ia] - a0) / max(1e-6, a1 - a0)
+            ul[li].uv = (1 - u if flip_u else u, (c[ib] - b0) / max(1e-6, b1 - b0))
+    return o

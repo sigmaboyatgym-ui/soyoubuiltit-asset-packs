@@ -1,0 +1,182 @@
+[
+ {
+  "name": "Porch_Deck",
+  "category": "structure",
+  "note": "4 x 2.4 m deck, top z=0.45, front edge y=-1.2",
+  "size_m": [
+   4.0,
+   2.4,
+   0.45
+  ]
+ },
+ {
+  "name": "House_Front_Door",
+  "category": "structure",
+  "note": "4.4 x 2.9 m house front (siding) with door opening 0.96 x 2.1 m centred at x=0, window right; base z=0 (stand on Porch_Deck top: z=0.45)",
+  "size_m": [
+   4.4,
+   0.254,
+   2.9
+  ]
+ },
+ {
+  "name": "Front_Door",
+  "category": "structure",
+  "note": "red panel front door 0.92 x 2.06 m, origin = hinge at x=0 (rotate Z to open; negative opens inward)",
+  "size_m": [
+   0.92,
+   0.078,
+   2.06
+  ]
+ },
+ {
+  "name": "Doorbell_Camera",
+  "category": "electronics",
+  "note": "video doorbell 15 cm (lens at z=0.105, faces -Y). Mount at ~1.2 m beside the door; use v2_assets.doorbell_cam() for the fisheye view",
+  "size_m": [
+   0.06,
+   0.036,
+   0.15
+  ]
+ },
+ {
+  "name": "Porch_Steps",
+  "category": "structure",
+  "note": "3 concrete steps 1.6 m wide; top step back edge at y=0 meets deck top z=0.45 (steps go toward -Y)",
+  "size_m": [
+   1.6,
+   0.9,
+   0.45
+  ]
+ },
+ {
+  "name": "Porch_Light",
+  "category": "lighting",
+  "note": "wall lantern 22 cm (glowing bulb at local (0,-0.06,0.1); add a point light there). Mount at ~1.9 m",
+  "size_m": [
+   0.12,
+   0.16,
+   0.21
+  ]
+ },
+ {
+  "name": "Door_Mat",
+  "category": "decor",
+  "note": "75 x 45 cm HELLO door mat",
+  "size_m": [
+   0.75,
+   0.45,
+   0.015
+  ]
+ },
+ {
+  "name": "Package_Large",
+  "category": "prop",
+  "note": "50 cm delivery box with SHIP FAST label (label faces -Y)",
+  "size_m": [
+   0.502,
+   0.363,
+   0.302
+  ]
+ },
+ {
+  "name": "Package_Small",
+  "category": "prop",
+  "note": "32 cm delivery box",
+  "size_m": [
+   0.322,
+   0.243,
+   0.182
+  ]
+ },
+ {
+  "name": "Package_Mailer",
+  "category": "prop",
+  "note": "padded mailer envelope",
+  "size_m": [
+   0.35,
+   0.26,
+   0.04
+  ]
+ },
+ {
+  "name": "Porch_Planter",
+  "category": "decor",
+  "note": "terracotta planter with leafy plant",
+  "size_m": [
+   0.488,
+   0.447,
+   0.675
+  ]
+ },
+ {
+  "name": "Porch_Railing",
+  "category": "structure",
+  "note": "2 m white railing section (0.95 m), along X",
+  "size_m": [
+   2.0,
+   0.08,
+   0.955
+  ]
+ },
+ {
+  "name": "Porch_Column",
+  "category": "structure",
+  "note": "2.5 m square porch column",
+  "size_m": [
+   0.24,
+   0.24,
+   2.5
+  ]
+ },
+ {
+  "name": "Porch_Roof",
+  "category": "structure",
+  "note": "porch roof slab 4.4 x 2.6 m (put at z=2.95 above deck top)",
+  "size_m": [
+   4.5,
+   2.7,
+   0.16
+  ]
+ },
+ {
+  "name": "Mailbox",
+  "category": "prop",
+  "note": "curbside mailbox on post (1.3 m)",
+  "size_m": [
+   0.22,
+   0.5,
+   1.34
+  ]
+ },
+ {
+  "name": "Front_Lawn",
+  "category": "structure",
+  "note": "6 x 4 m lawn, top z=0",
+  "size_m": [
+   6.0,
+   4.0,
+   0.05
+  ]
+ },
+ {
+  "name": "Front_Walkway",
+  "category": "structure",
+  "note": "1.2 x 4 m concrete walk, top z=0.005",
+  "size_m": [
+   1.2,
+   4.0,
+   0.03
+  ]
+ },
+ {
+  "name": "Hedge_Row",
+  "category": "nature",
+  "note": "2 m hedge row (~0.8 m tall)",
+  "size_m": [
+   2.232,
+   0.8,
+   0.716
+  ]
+ }
+]

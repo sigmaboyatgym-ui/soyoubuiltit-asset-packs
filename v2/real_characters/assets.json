@@ -4,7 +4,7 @@
   "category": "character",
   "note": "brown mackerel tabby, green eyes; poses: stand sit loaf lie lie_side stretch jump groom swipe (+look_*, head_tilt), walk cycle",
   "size_m": [
-   0.171,
+   0.165,
    0.613,
    0.363
   ]
@@ -14,7 +14,7 @@
   "category": "character",
   "note": "orange tabby, amber eyes; poses: stand sit loaf lie lie_side stretch jump groom swipe (+look_*, head_tilt), walk cycle",
   "size_m": [
-   0.191,
+   0.184,
    0.649,
    0.385
   ]
@@ -24,7 +24,7 @@
   "category": "character",
   "note": "black cat, amber eyes; poses: stand sit loaf lie lie_side stretch jump groom swipe (+look_*, head_tilt), walk cycle",
   "size_m": [
-   0.171,
+   0.165,
    0.613,
    0.363
   ]
@@ -34,7 +34,7 @@
   "category": "character",
   "note": "calico (white/orange/black patches); poses: stand sit loaf lie lie_side stretch jump groom swipe (+look_*, head_tilt), walk cycle",
   "size_m": [
-   0.171,
+   0.165,
    0.613,
    0.363
   ]
@@ -42,21 +42,21 @@
  {
   "name": "Dog_Golden",
   "category": "character",
-  "note": "golden retriever with red collar + tag; same rig/poses as cats (+happy)",
+  "note": "golden retriever (broad skull, stop, hanging flap ears, feathered tail) with red collar + tag; cat rig/poses (+happy)",
   "size_m": [
-   0.472,
-   1.756,
-   0.943
+   0.492,
+   1.659,
+   0.947
   ]
  },
  {
   "name": "Woman",
   "category": "character",
-  "note": "1.66 m; sage sweater, jeans, white sneakers, shoulder-length brown hair",
+  "note": "1.66 m; sage sweater, jeans, white sneakers, shoulder-length layered brown hair",
   "size_m": [
    0.46,
    0.3,
-   1.674
+   1.676
   ]
  },
  {

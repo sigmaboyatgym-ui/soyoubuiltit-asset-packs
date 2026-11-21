@@ -1,0 +1,30 @@
+{
+ "all": [
+  [
+   "Kitchen_Floor",
+   "Kitchen_Wall_Window",
+   10
+  ],
+  [
+   "Kitchen_Floor",
+   "Counter_Base",
+   3
+  ],
+  [
+   "Kitchen_Floor",
+   "Counter_Base_Wide",
+   4
+  ],
+  [
+   "Kitchen_Floor",
+   "Counter_Sink",
+   3
+  ],
+  [
+   "Kitchen_Wall",
+   "Counter_Base",
+   22
+  ]
+ ],
+ "non_floor": []
+}

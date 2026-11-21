@@ -1,0 +1,122 @@
+[
+ {
+  "name": "Road_Segment",
+  "category": "structure",
+  "note": "8 x 7 m two-lane asphalt road, top z=0, dashed centre line; tile along X",
+  "size_m": [
+   8.0,
+   7.0,
+   0.104
+  ]
+ },
+ {
+  "name": "Sidewalk_Curb",
+  "category": "structure",
+  "note": "8 x 2.4 m sidewalk with curb (top z=0.15), curb edge at y=-1.38 (put at road edge y=+3.5+1.38)",
+  "size_m": [
+   8.0,
+   2.58,
+   0.16
+  ]
+ },
+ {
+  "name": "Streetlight",
+  "category": "lighting",
+  "note": "6.2 m streetlight; glowing head at local (0,-1.65,6.0) facing down (add a spot/point light ~2000 W there). Arm reaches -Y",
+  "size_m": [
+   0.32,
+   2.06,
+   6.14
+  ]
+ },
+ {
+  "name": "House_Facade_Night",
+  "category": "structure",
+  "note": "8 m brick house front, 2 floors: warm-lit + TV-blue windows (emissive), dark windows, door with porch lamp; front y=-0.1",
+  "size_m": [
+   8.6,
+   2.2,
+   5.845
+  ]
+ },
+ {
+  "name": "Parked_Car",
+  "category": "vehicle",
+  "note": "4 m hatchback, nose -Y, dark matte tinted windows, dim lights; wheels r=0.32",
+  "size_m": [
+   1.98,
+   4.1,
+   1.411
+  ]
+ },
+ {
+  "name": "Fire_Hydrant",
+  "category": "prop",
+  "note": "0.76 m red fire hydrant",
+  "size_m": [
+   0.32,
+   0.29,
+   0.76
+  ]
+ },
+ {
+  "name": "Trash_Bin",
+  "category": "prop",
+  "note": "1 m wheelie bin, lid hinge at +Y",
+  "size_m": [
+   0.66,
+   0.8,
+   1.025
+  ]
+ },
+ {
+  "name": "Recycling_Bin",
+  "category": "prop",
+  "note": "1 m wheelie bin, lid hinge at +Y",
+  "size_m": [
+   0.66,
+   0.8,
+   1.025
+  ]
+ },
+ {
+  "name": "Stop_Sign",
+  "category": "prop",
+  "note": "stop sign + MAPLE ST street sign, 2.9 m",
+  "size_m": [
+   0.9,
+   0.309,
+   2.86
+  ]
+ },
+ {
+  "name": "Park_Bench",
+  "category": "furniture",
+  "note": "1.6 m bench, seat z=0.475, faces -Y",
+  "size_m": [
+   1.6,
+   0.639,
+   0.951
+  ]
+ },
+ {
+  "name": "Street_Litter_Bin",
+  "category": "prop",
+  "note": "small street litter bin",
+  "size_m": [
+   0.304,
+   0.32,
+   0.89
+  ]
+ },
+ {
+  "name": "Manhole_Cover",
+  "category": "prop",
+  "note": "64 cm manhole cover",
+  "size_m": [
+   0.624,
+   0.64,
+   0.01
+  ]
+ }
+]

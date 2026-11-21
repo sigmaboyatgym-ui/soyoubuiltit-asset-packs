@@ -1,0 +1,47 @@
+{
+ "Teen_Boy": {
+  "max_edge_stretch": 2.46,
+  "min_edge_stretch": 0.18,
+  "poses": 20
+ },
+ "Kid_Girl": {
+  "max_edge_stretch": 2.43,
+  "min_edge_stretch": 0.09,
+  "poses": 20
+ },
+ "Toddler": {
+  "max_edge_stretch": 2.6,
+  "min_edge_stretch": 0.07,
+  "poses": 20
+ },
+ "Grandma": {
+  "max_edge_stretch": 2.43,
+  "min_edge_stretch": 0.16,
+  "poses": 20
+ },
+ "Delivery_Driver": {
+  "max_edge_stretch": 2.5,
+  "min_edge_stretch": 0.11,
+  "poses": 20
+ },
+ "Police_Officer": {
+  "max_edge_stretch": 2.5,
+  "min_edge_stretch": 0.03,
+  "poses": 20
+ },
+ "Marcus": {
+  "max_edge_stretch": 2.58,
+  "min_edge_stretch": 0.12,
+  "poses": 20
+ },
+ "Mei": {
+  "max_edge_stretch": 2.43,
+  "min_edge_stretch": 0.15,
+  "poses": 20
+ },
+ "Tasha": {
+  "max_edge_stretch": 2.43,
+  "min_edge_stretch": 0.16,
+  "poses": 20
+ }
+}

@@ -1,0 +1,202 @@
+[
+ {
+  "name": "KB_Floor",
+  "category": "structure",
+  "note": "4 x 4 m carpet floor, top z=0",
+  "size_m": [
+   4.0,
+   4.0,
+   0.05
+  ]
+ },
+ {
+  "name": "KB_Wall",
+  "category": "structure",
+  "note": "4 m painted wall 2.5 m with baseboard",
+  "size_m": [
+   4.0,
+   0.135,
+   2.5
+  ]
+ },
+ {
+  "name": "KB_Wall_Stars",
+  "category": "structure",
+  "note": "4 m star-wallpaper wall",
+  "size_m": [
+   4.0,
+   0.135,
+   2.5
+  ]
+ },
+ {
+  "name": "KB_Wall_Window_Night",
+  "category": "structure",
+  "note": "4 m wall with night window (dark glass, moon glow), blue curtains",
+  "size_m": [
+   4.0,
+   0.235,
+   2.5
+  ]
+ },
+ {
+  "name": "Kid_Bed",
+  "category": "furniture",
+  "note": "single bed 1 x 2 m: blanket top z~0.53, pillow at +Y (y~0.76). Lie a cat on it at z=0.53",
+  "size_m": [
+   1.12,
+   2.095,
+   1.0
+  ]
+ },
+ {
+  "name": "Nightstand",
+  "category": "furniture",
+  "note": "white nightstand, top z=0.5",
+  "size_m": [
+   0.45,
+   0.425,
+   0.5
+  ]
+ },
+ {
+  "name": "Night_Lamp",
+  "category": "lighting",
+  "note": "kid lamp 0.35 m; warm emissive bulb at z=0.23 (add a point light there)",
+  "size_m": [
+   0.228,
+   0.24,
+   0.345
+  ]
+ },
+ {
+  "name": "Kid_Desk",
+  "category": "furniture",
+  "note": "1.1 m kid desk with drawing paper + pencil cup, top z=0.715",
+  "size_m": [
+   1.1,
+   0.55,
+   0.92
+  ]
+ },
+ {
+  "name": "Kid_Chair",
+  "category": "furniture",
+  "note": "red kid chair, seat z=0.435",
+  "size_m": [
+   0.38,
+   0.38,
+   0.78
+  ]
+ },
+ {
+  "name": "Toy_Chest",
+  "category": "furniture",
+  "note": "blue toy chest 0.8 m, lid top z=0.44",
+  "size_m": [
+   0.82,
+   0.479,
+   0.44
+  ]
+ },
+ {
+  "name": "Toy_Blocks",
+  "category": "toy",
+  "note": "stack of 8 cm toy blocks",
+  "size_m": [
+   0.26,
+   0.133,
+   0.16
+  ]
+ },
+ {
+  "name": "Toy_Ball",
+  "category": "toy",
+  "note": "22 cm play ball",
+  "size_m": [
+   0.232,
+   0.22,
+   0.232
+  ]
+ },
+ {
+  "name": "Toy_Truck",
+  "category": "toy",
+  "note": "30 cm toy truck",
+  "size_m": [
+   0.3,
+   0.175,
+   0.235
+  ]
+ },
+ {
+  "name": "Teddy_Bear",
+  "category": "toy",
+  "note": "30 cm teddy bear (sitting)",
+  "size_m": [
+   0.243,
+   0.196,
+   0.313
+  ]
+ },
+ {
+  "name": "Poster_Space",
+  "category": "decor",
+  "note": "45 x 60 cm poster (hang flat on a wall, back at y=+0.003)",
+  "size_m": [
+   0.45,
+   0.006,
+   0.6
+  ]
+ },
+ {
+  "name": "Poster_Dino",
+  "category": "decor",
+  "note": "45 x 60 cm poster (hang flat on a wall, back at y=+0.003)",
+  "size_m": [
+   0.45,
+   0.006,
+   0.6
+  ]
+ },
+ {
+  "name": "Poster_Ball",
+  "category": "decor",
+  "note": "45 x 60 cm poster (hang flat on a wall, back at y=+0.003)",
+  "size_m": [
+   0.45,
+   0.006,
+   0.6
+  ]
+ },
+ {
+  "name": "Kid_Bookshelf",
+  "category": "furniture",
+  "note": "0.8 m low white bookshelf with picture books",
+  "size_m": [
+   0.8,
+   0.3,
+   0.89
+  ]
+ },
+ {
+  "name": "Rug_Round",
+  "category": "decor",
+  "note": "1.6 m round play rug",
+  "size_m": [
+   1.6,
+   1.6,
+   0.012
+  ]
+ },
+ {
+  "name": "Night_Light_Globe",
+  "category": "lighting",
+  "note": "globe night-light, 25 cm",
+  "size_m": [
+   0.26,
+   0.282,
+   0.24
+  ]
+ }
+]

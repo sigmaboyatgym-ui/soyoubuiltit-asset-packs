@@ -4,7 +4,7 @@ from v2lib import _obj, _xf
 reset(); PACK = 'real_garage'
 conc = T('G_Concrete', 'v2_concrete_garage', 1.5); paint = T('G_Paint', 'v2_paint_grey', 2); car_b = T('G_CarBlue', 'v2_car_blue', 1); tire = T('G_Tire', 'v2_tire', 0.3)
 chrome = T('G_Chrome', 'v2_chrome', 0.3); blk = T('G_Black', 'v2_plastic_black', 0.3); dash = T('G_Dash', 'v2_dash', 0.4); seat = T('G_Seat', 'v2_seat_cloth', 0.3)
-win = glass_mat('G_Window', (0.12, 0.15, 0.18), 0.55); wclear = glass_mat('G_Windshield', (0.7, 0.8, 0.85), 0.12); red = T('G_Red', 'v2_plastic_red', 0.3)
+win = T('G_Window', 'v3_glass_tint', 1); wclear = glass_mat('G_Windshield', (0.7, 0.8, 0.85), 0.12); red = T('G_Red', 'v2_plastic_red', 0.3)
 steel = T('G_Steel', 'v2_steel', 0.5); steeld = T('G_SteelDark', 'v2_steel_dark', 0.5); oak = T('G_Oak', 'v2_wood_oak', 0.6); card = T('G_Cardboard', 'v2_cardboard', 0.5)
 peg = T('G_Peg', 'v2_cardboard', 0.6); yellow = T('G_Yellow', 'v2_plastic_yellow', 0.3); green = T('G_Green', 'v2_plastic_green', 0.3); wht = T('G_White', 'v2_paint_white', 1)
 hl = emit_mat('G_Headlight', (1, 0.95, 0.85), 1.5); tl = emit_mat('G_Taillight', (0.8, 0.05, 0.03), 1.2)
@@ -20,13 +20,13 @@ body = extrude_profile(prof, 1.74, car_b, rot=(0, 0, R(-90)))
 # body built along X (length) -> rotate so car points -Y
 bm = bmesh.new(); bm.from_mesh(body.data); bmesh.ops.bevel(bm, geom=[e for e in bm.edges], offset=0.03, segments=1, affect='EDGES', clamp_overlap=True); bm.to_mesh(body.data); bm.free()
 P = [body]
-def glass_quad(pts): return poly(pts, [(0, 1, 2, 3)], win, solidify=0.006)
+def glass_quad(pts): return fit_uv(poly(pts, [(0, 1, 2, 3)], win, solidify=0.006), 'yz')
 for s in (-1, 1):
     x = s * 0.875
-    P.append(glass_quad([(x, 0.8, 1.02), (x, -0.95, 1.02), (x, -0.32, 1.4), (x, 0.82, 1.4)]))
+    P.append(glass_quad([(x * 1.003, 0.92, 1.0), (x * 1.003, -1.1, 1.0), (x * 1.003, -0.8, 1.39), (x * 1.003, 0.33, 1.39)]))
     P.append(cube((0.012, 0.04, 0.38), (x * 1.002, -0.05, 1.21), m=blk))
-P.append(poly([(-0.8, -0.98, 1.02), (0.8, -0.98, 1.02), (0.8, -0.34, 1.42), (-0.8, -0.34, 1.42)], [(0, 1, 2, 3)], win, solidify=0.006))
-P.append(poly([(-0.8, 1.22, 1.0), (-0.8, 0.86, 1.4), (0.8, 0.86, 1.4), (0.8, 1.22, 1.0)], [(0, 1, 2, 3)], win, solidify=0.006))
+P.append(fit_uv(poly([(-0.78, -1.196, 1.002), (0.78, -1.196, 1.002), (0.78, -0.866, 1.42), (-0.78, -0.866, 1.42)], [(0, 1, 2, 3)], win, solidify=0.006), 'xz'))
+P.append(fit_uv(poly([(-0.78, 0.985, 1.016), (-0.78, 0.375, 1.437), (0.78, 0.375, 1.437), (0.78, 0.985, 1.016)], [(0, 1, 2, 3)], win, solidify=0.006), 'xz'))
 for s in (-1, 1):
     P += [cube((0.32, 0.02, 0.1), (s * 0.6, -2.3, 0.72), m=hl), cube((0.36, 0.02, 0.1), (s * 0.6, 2.33, 0.75), m=tl), cube((0.1, 0.12, 0.06), (s * 0.95, -0.95, 1.05), m=blk)]
     for y in (-1.35, 1.4):

@@ -19,7 +19,8 @@ try:
 except ImportError:   # plain python: only ps1_upscale / caption are usable
     bpy = None
 ROOT = os.path.dirname(os.path.abspath(__file__))
-PACKS = ['real_characters', 'real_kitchen', 'real_bathroom', 'real_backyard', 'real_garage', 'real_office',
+PACKS = ['real_characters', 'real_characters2', 'real_animals', 'real_kitchen', 'real_bathroom', 'real_backyard', 'real_garage', 'real_office',
+         'real_livingroom', 'real_kidsbedroom', 'real_porch', 'real_store', 'real_street_night',
          'toon_characters', 'toon_classroom', 'toon_grocery', 'toon_desert', 'toon_vehicles']
 CAPTION_FONT = '/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf'
 
@@ -312,3 +313,37 @@ def _gaze_shape(top, target, name='Gaze', max_deg=32.0, frame=None, value=1.0, o
     kb.value = value
     if frame is not None: kb.keyframe_insert('value', frame=frame)
     return kb
+
+
+# ---------------- doorbell-camera look ----------------
+def doorbell_cam(loc, target, lens=11.0, scene=None):
+    """Very wide 'video doorbell' camera (EEVEE has no fisheye, so render wide and run doorbell_overlay() for the barrel warp)."""
+    S = scene or bpy.context.scene
+    cd = bpy.data.cameras.new('DoorbellCam'); cd.lens = lens; cd.sensor_fit = 'AUTO'; cd.clip_start = 0.03; cd.clip_end = 100
+    c = bpy.data.objects.new('DoorbellCam', cd); S.collection.objects.link(c); c.location = loc
+    c.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); S.camera = c; return c
+
+def doorbell_overlay(src, dst, stamp='11/21/2026  6:42 PM', label='Front Door', k=0.32, size=(1080, 1920), crop=None):
+    """Post-process a render into a doorbell-cam frame: barrel distortion (fisheye), vignette, slight desat + noise,
+    timestamp + 'LIVE' tag. crop=(x0,y0,x1,y1) in 0..1 picks a portrait window out of a square/landscape render."""
+    from PIL import Image, ImageDraw, ImageFont
+    import numpy as np
+    im = Image.open(src).convert('RGB')
+    if crop:
+        W0, H0 = im.size; im = im.crop((int(crop[0] * W0), int(crop[1] * H0), int(crop[2] * W0), int(crop[3] * H0)))
+    im = im.resize(size, Image.BILINEAR); a = np.asarray(im).astype(np.float32) / 255; H, W = a.shape[:2]
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); nx = (xx - W / 2) / (W / 2); ny = (yy - H / 2) / (W / 2)
+    r2 = nx * nx + ny * ny; f = 1 / (1 + k * r2) * (1 + k * 0.25)
+    sx = np.clip((nx * f) * (W / 2) + W / 2, 0, W - 1).astype(int); sy = np.clip((ny * f) * (W / 2) + H / 2, 0, H - 1).astype(int)
+    a = a[sy, sx]
+    g = a.mean(axis=2, keepdims=True); a = a * 0.8 + g * 0.2
+    a = a * np.clip(1.15 - 0.55 * r2[..., None] ** 0.9, 0.25, 1.0)
+    a = a + np.random.default_rng(3).normal(0, 0.018, a.shape)
+    out = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)); d = ImageDraw.Draw(out)
+    fnt = '/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf'
+    f = ImageFont.truetype(fnt, int(W * 0.034)); f2 = ImageFont.truetype(fnt, int(W * 0.03))
+    d.text((int(W * 0.05), int(H * 0.035)), stamp, font=f, fill=(240, 240, 240), stroke_width=2, stroke_fill=(0, 0, 0))
+    d.text((int(W * 0.05), int(H * 0.035) + int(W * 0.05)), label, font=f2, fill=(220, 220, 220), stroke_width=2, stroke_fill=(0, 0, 0))
+    rx = int(W * 0.8); ry = int(H * 0.04); d.ellipse((rx, ry, rx + int(W * 0.03), ry + int(W * 0.03)), fill=(230, 30, 30))
+    d.text((rx + int(W * 0.04), ry - 2), 'LIVE', font=f, fill=(240, 240, 240), stroke_width=2, stroke_fill=(0, 0, 0))
+    out.save(dst); return dst

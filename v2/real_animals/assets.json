@@ -1,0 +1,112 @@
+[
+ {
+  "name": "Black_Cat",
+  "category": "animal",
+  "note": "sleek long-legged black cat, yellow eyes; poses: stand sit loaf lie lie_side stretch jump groom swipe (+look_*, head_tilt), walk cycle",
+  "size_m": [
+   0.158,
+   0.613,
+   0.376
+  ]
+ },
+ {
+  "name": "Grey_Cat",
+  "category": "animal",
+  "note": "plush blue-grey cat (Russian-blue look), green eyes; poses: stand sit loaf lie lie_side stretch jump groom swipe (+look_*, head_tilt), walk cycle",
+  "size_m": [
+   0.185,
+   0.639,
+   0.379
+  ]
+ },
+ {
+  "name": "Kitten",
+  "category": "animal",
+  "note": "ginger-and-white kitten (~10 weeks): big head, big blue eyes; poses: stand sit loaf lie lie_side stretch jump groom swipe (+look_*, head_tilt), walk cycle",
+  "size_m": [
+   0.092,
+   0.336,
+   0.199
+  ]
+ },
+ {
+  "name": "Pug",
+  "category": "animal",
+  "note": "fawn pug: flat black muzzle, folded ears, curly tail, red collar; dog rig/poses (+happy)",
+  "size_m": [
+   0.261,
+   0.651,
+   0.367
+  ]
+ },
+ {
+  "name": "Husky",
+  "category": "animal",
+  "note": "Siberian husky: grey/white coat + face mask, ice-blue eyes, prick ears, curled tail; dog rig/poses (+happy)",
+  "size_m": [
+   0.429,
+   1.303,
+   0.934
+  ]
+ },
+ {
+  "name": "Hamster",
+  "category": "animal",
+  "note": "golden Syrian hamster (~11 cm); poses stand sit_up eat sleep look_*; tiny walk",
+  "size_m": [
+   0.091,
+   0.165,
+   0.089
+  ]
+ },
+ {
+  "name": "Parrot",
+  "category": "animal",
+  "note": "scarlet macaw, perched (feet at z~0.04: put on Parrot_Perch bar at 1.24 m); poses perch wings_open flap_up flap_down head_tilt bob look_*",
+  "size_m": [
+   0.156,
+   0.254,
+   0.617
+  ]
+ },
+ {
+  "name": "Goldfish_Bowl",
+  "category": "animal",
+  "note": "glass bowl (26 cm) with water, gravel, plant and a rigged goldfish child (\"Goldfish\": poses swim tail_left/right turn_left/right up)",
+  "size_m": [
+   0.272,
+   0.272,
+   0.211
+  ]
+ },
+ {
+  "name": "Parrot_Perch",
+  "category": "prop",
+  "note": "brass parrot stand, perch bar top at 1.258 m",
+  "size_m": [
+   0.477,
+   0.4,
+   1.258
+  ]
+ },
+ {
+  "name": "Squirrel",
+  "category": "animal",
+  "note": "eastern grey squirrel, big bushy tail; poses stand sit sit_up lie jump look_* (+cat set), walk",
+  "size_m": [
+   0.141,
+   0.536,
+   0.482
+  ]
+ },
+ {
+  "name": "Raccoon",
+  "category": "animal",
+  "note": "raccoon: black eye mask, ringed tail, grizzled coat, dark hands; poses stand sit sit_up lie walk look_* (+cat set)",
+  "size_m": [
+   0.294,
+   1.014,
+   0.498
+  ]
+ }
+]

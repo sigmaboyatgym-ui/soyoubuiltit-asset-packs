@@ -1,0 +1,55 @@
+{
+ "all": [
+  [
+   "Front_Lawn",
+   "Front_Walkway",
+   6
+  ],
+  [
+   "Front_Lawn",
+   "Mailbox",
+   6
+  ],
+  [
+   "Front_Walkway",
+   "Porch_Steps",
+   14
+  ],
+  [
+   "Porch_Deck",
+   "Porch_Steps",
+   14
+  ],
+  [
+   "Porch_Deck",
+   "Porch_Railing",
+   8
+  ],
+  [
+   "Porch_Deck",
+   "Porch_Railing",
+   8
+  ],
+  [
+   "Porch_Deck",
+   "Porch_Column",
+   7
+  ],
+  [
+   "Porch_Deck",
+   "Porch_Column",
+   7
+  ],
+  [
+   "Porch_Roof",
+   "Porch_Column",
+   8
+  ],
+  [
+   "Porch_Roof",
+   "Porch_Column",
+   8
+  ]
+ ],
+ "non_floor": []
+}
