@@ -1,0 +1,282 @@
+[
+ {
+  "name": "Kitchen_Floor",
+  "category": "structure",
+  "note": "3x3 m tiled floor; top at z=0",
+  "size_m": [
+   3.0,
+   3.0,
+   0.02
+  ]
+ },
+ {
+  "name": "Kitchen_Wall",
+  "category": "structure",
+  "note": "3 m wall, subway tile to 1.45 m (backsplash), faces -Y",
+  "size_m": [
+   3.0,
+   0.115,
+   2.6
+  ]
+ },
+ {
+  "name": "Kitchen_Wall_Window",
+  "category": "structure",
+  "note": "3 m wall with 1.2 x 1.05 m window above the counter line",
+  "size_m": [
+   3.0,
+   0.212,
+   2.6
+  ]
+ },
+ {
+  "name": "Counter_Base",
+  "category": "furniture",
+  "note": "0.6 m base cabinet + granite top, 0.91 m high",
+  "size_m": [
+   0.6,
+   0.625,
+   0.91
+  ]
+ },
+ {
+  "name": "Counter_Base_Wide",
+  "category": "furniture",
+  "note": "1.2 m base cabinet + granite top",
+  "size_m": [
+   1.2,
+   0.625,
+   0.91
+  ]
+ },
+ {
+  "name": "Counter_Sink",
+  "category": "furniture",
+  "note": "1.2 m sink counter with basin + gooseneck faucet",
+  "size_m": [
+   1.2,
+   0.625,
+   1.222
+  ]
+ },
+ {
+  "name": "Upper_Cabinet",
+  "category": "furniture",
+  "note": "0.8 m wall cabinet (mount bottom at ~1.45 m)",
+  "size_m": [
+   0.8,
+   0.374,
+   0.72
+  ]
+ },
+ {
+  "name": "Stove",
+  "category": "appliance",
+  "note": "30\" range: 4 burners, oven with window, back panel w/ knobs + clock",
+  "size_m": [
+   0.76,
+   0.696,
+   1.06
+  ]
+ },
+ {
+  "name": "Fridge",
+  "category": "appliance",
+  "note": "stainless 2-door fridge 0.8 x 0.74 x 1.78 m",
+  "size_m": [
+   0.8,
+   0.776,
+   1.78
+  ]
+ },
+ {
+  "name": "Microwave",
+  "category": "appliance",
+  "note": "countertop microwave 0.5 m",
+  "size_m": [
+   0.5,
+   0.366,
+   0.3
+  ]
+ },
+ {
+  "name": "Kitchen_Table",
+  "category": "furniture",
+  "note": "1.2 x 0.8 m table, 0.76 m high",
+  "size_m": [
+   1.2,
+   0.8,
+   0.76
+  ]
+ },
+ {
+  "name": "Kitchen_Chair",
+  "category": "furniture",
+  "note": "wood chair, seat 0.47 m (fits Kitchen_Table)",
+  "size_m": [
+   0.44,
+   0.42,
+   0.92
+  ]
+ },
+ {
+  "name": "Plate",
+  "category": "tableware",
+  "note": "26 cm dinner plate",
+  "size_m": [
+   0.26,
+   0.26,
+   0.022
+  ]
+ },
+ {
+  "name": "Bowl",
+  "category": "tableware",
+  "note": "16 cm bowl",
+  "size_m": [
+   0.16,
+   0.16,
+   0.062
+  ]
+ },
+ {
+  "name": "Mug",
+  "category": "tableware",
+  "note": "9.5 cm mug",
+  "size_m": [
+   0.124,
+   0.082,
+   0.095
+  ]
+ },
+ {
+  "name": "Glass_Cup",
+  "category": "tableware",
+  "note": "12 cm drinking glass",
+  "size_m": [
+   0.074,
+   0.072,
+   0.12
+  ]
+ },
+ {
+  "name": "Frying_Pan",
+  "category": "cookware",
+  "note": "24 cm frying pan",
+  "size_m": [
+   0.451,
+   0.24,
+   0.06
+  ]
+ },
+ {
+  "name": "Pot",
+  "category": "cookware",
+  "note": "stock pot with lid",
+  "size_m": [
+   0.28,
+   0.216,
+   0.2
+  ]
+ },
+ {
+  "name": "Kettle",
+  "category": "appliance",
+  "note": "stovetop kettle",
+  "size_m": [
+   0.242,
+   0.175,
+   0.269
+  ]
+ },
+ {
+  "name": "Toaster",
+  "category": "appliance",
+  "note": "2-slot toaster",
+  "size_m": [
+   0.285,
+   0.16,
+   0.183
+  ]
+ },
+ {
+  "name": "Cutting_Board",
+  "category": "cookware",
+  "note": "wood cutting board",
+  "size_m": [
+   0.4,
+   0.26,
+   0.022
+  ]
+ },
+ {
+  "name": "Fruit_Bowl",
+  "category": "food",
+  "note": "wood bowl with apples + banana",
+  "size_m": [
+   0.28,
+   0.28,
+   0.159
+  ]
+ },
+ {
+  "name": "Cereal_Box",
+  "category": "food",
+  "note": "cereal box with label",
+  "size_m": [
+   0.2,
+   0.07,
+   0.3
+  ]
+ },
+ {
+  "name": "Milk_Jug",
+  "category": "food",
+  "note": "1 gal milk jug",
+  "size_m": [
+   0.15,
+   0.15,
+   0.31
+  ]
+ },
+ {
+  "name": "Cat_Food_Bowl",
+  "category": "pet",
+  "note": "steel pet bowl with kibble",
+  "size_m": [
+   0.16,
+   0.16,
+   0.048
+  ]
+ },
+ {
+  "name": "Trash_Can",
+  "category": "appliance",
+  "note": "pedal trash can 0.65 m",
+  "size_m": [
+   0.33,
+   0.346,
+   0.645
+  ]
+ },
+ {
+  "name": "Paper_Towel_Holder",
+  "category": "kitchen",
+  "note": "paper towel roll on stand",
+  "size_m": [
+   0.14,
+   0.14,
+   0.31
+  ]
+ },
+ {
+  "name": "Knife_Block",
+  "category": "kitchen",
+  "note": "knife block",
+  "size_m": [
+   0.12,
+   0.206,
+   0.307
+  ]
+ }
+]

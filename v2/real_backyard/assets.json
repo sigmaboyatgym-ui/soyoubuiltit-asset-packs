@@ -1,0 +1,222 @@
+[
+ {
+  "name": "Lawn",
+  "category": "ground",
+  "note": "4 x 4 m lawn patch; top at z=0",
+  "size_m": [
+   4.0,
+   4.0,
+   0.05
+  ]
+ },
+ {
+  "name": "Deck_Patio",
+  "category": "ground",
+  "note": "3 x 2.4 m wood deck; top at z=0",
+  "size_m": [
+   3.0,
+   2.46,
+   0.12
+  ]
+ },
+ {
+  "name": "Fence_Panel",
+  "category": "fence",
+  "note": "2.0 m privacy fence panel, 1.8 m tall (snap panels every 2.1 m with Fence_Post between)",
+  "size_m": [
+   2.0,
+   0.06,
+   1.72
+  ]
+ },
+ {
+  "name": "Fence_Post",
+  "category": "fence",
+  "note": "10 cm post, 1.99 m",
+  "size_m": [
+   0.12,
+   0.12,
+   1.99
+  ]
+ },
+ {
+  "name": "Fence_Gate",
+  "category": "fence",
+  "note": "1.0 m gate with brace + latch",
+  "size_m": [
+   1.299,
+   0.095,
+   1.72
+  ]
+ },
+ {
+  "name": "Dog_House",
+  "category": "pet",
+  "note": "wooden dog house, door faces -Y (fits Dog_Golden)",
+  "size_m": [
+   1.16,
+   0.94,
+   1.1
+  ]
+ },
+ {
+  "name": "BBQ_Grill",
+  "category": "outdoor",
+  "note": "kettle charcoal grill, 0.98 m",
+  "size_m": [
+   0.67,
+   0.58,
+   0.992
+  ]
+ },
+ {
+  "name": "Patio_Table_Umbrella",
+  "category": "outdoor",
+  "note": "round patio table (1 m) + 2.6 m umbrella",
+  "size_m": [
+   2.6,
+   2.6,
+   2.351
+  ]
+ },
+ {
+  "name": "Patio_Chair",
+  "category": "outdoor",
+  "note": "patio armchair, seat 0.44 m",
+  "size_m": [
+   0.501,
+   0.539,
+   0.951
+  ]
+ },
+ {
+  "name": "Tree",
+  "category": "nature",
+  "note": "4.5 m deciduous tree",
+  "size_m": [
+   3.1,
+   2.451,
+   4.47
+  ]
+ },
+ {
+  "name": "Bush",
+  "category": "nature",
+  "note": "~1.1 m bush",
+  "size_m": [
+   1.117,
+   1.217,
+   0.923
+  ]
+ },
+ {
+  "name": "Flower_Bed",
+  "category": "nature",
+  "note": "1.6 m raised flower bed",
+  "size_m": [
+   1.64,
+   0.66,
+   0.509
+  ]
+ },
+ {
+  "name": "Hose_Reel",
+  "category": "outdoor",
+  "note": "garden hose reel",
+  "size_m": [
+   0.4,
+   0.514,
+   0.557
+  ]
+ },
+ {
+  "name": "Kiddie_Pool",
+  "category": "outdoor",
+  "note": "1.6 m inflatable kiddie pool with water",
+  "size_m": [
+   1.64,
+   1.64,
+   0.302
+  ]
+ },
+ {
+  "name": "Ball",
+  "category": "toy",
+  "note": "22 cm play ball",
+  "size_m": [
+   0.209,
+   0.22,
+   0.22
+  ]
+ },
+ {
+  "name": "Tennis_Ball",
+  "category": "toy",
+  "note": "tennis ball (dog fetch)",
+  "size_m": [
+   0.063,
+   0.066,
+   0.066
+  ]
+ },
+ {
+  "name": "Frisbee",
+  "category": "toy",
+  "note": "frisbee",
+  "size_m": [
+   0.27,
+   0.27,
+   0.015
+  ]
+ },
+ {
+  "name": "Stepping_Stones",
+  "category": "ground",
+  "note": "5 stepping stones along +Y (2.2 m)",
+  "size_m": [
+   0.498,
+   2.649,
+   0.04
+  ]
+ },
+ {
+  "name": "Garden_Shed",
+  "category": "outdoor",
+  "note": "2 x 1.6 m shed, door faces -Y",
+  "size_m": [
+   2.2,
+   1.8,
+   2.5
+  ]
+ },
+ {
+  "name": "Dog_Water_Bowl",
+  "category": "pet",
+  "note": "steel water bowl",
+  "size_m": [
+   0.24,
+   0.234,
+   0.072
+  ]
+ },
+ {
+  "name": "Dog_Food_Bag",
+  "category": "pet",
+  "note": "dog food bag",
+  "size_m": [
+   0.3,
+   0.2,
+   0.42
+  ]
+ },
+ {
+  "name": "Lawn_Chair",
+  "category": "outdoor",
+  "note": "folding striped lawn chair",
+  "size_m": [
+   0.6,
+   0.509,
+   0.858
+  ]
+ }
+]

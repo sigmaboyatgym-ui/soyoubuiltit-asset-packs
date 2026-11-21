@@ -1,0 +1,182 @@
+[
+ {
+  "name": "Desert_Ground",
+  "category": "structure",
+  "note": "10 x 10 m flat sand; top at z=0",
+  "size_m": [
+   10.0,
+   10.0,
+   0.0
+  ]
+ },
+ {
+  "name": "Sand_Dunes",
+  "category": "terrain",
+  "note": "8 x 8 m soft dunes, edges at z=0 (blend with Desert_Ground)",
+  "size_m": [
+   8.0,
+   8.0,
+   1.084
+  ]
+ },
+ {
+  "name": "Mesa",
+  "category": "terrain",
+  "note": "6 x 4 x 4.5 m stepped mesa with red strata",
+  "size_m": [
+   5.819,
+   3.939,
+   4.5
+  ]
+ },
+ {
+  "name": "Rock_Arch",
+  "category": "terrain",
+  "note": "4.9 m wide natural rock arch (~4.7 m tall)",
+  "size_m": [
+   5.0,
+   1.44,
+   5.58
+  ]
+ },
+ {
+  "name": "Canyon_Wall",
+  "category": "terrain",
+  "note": "8 m long, 6 m tall canyon wall section (faces -Y)",
+  "size_m": [
+   8.2,
+   1.6,
+   6.0
+  ]
+ },
+ {
+  "name": "Boulder_Large",
+  "category": "terrain",
+  "note": "rounded boulder ~2.2 m wide",
+  "size_m": [
+   2.046,
+   1.72,
+   1.491
+  ]
+ },
+ {
+  "name": "Boulder_Small",
+  "category": "terrain",
+  "note": "rounded boulder ~1.0 m wide",
+  "size_m": [
+   0.799,
+   0.893,
+   0.662
+  ]
+ },
+ {
+  "name": "Cactus_Saguaro",
+  "category": "plant",
+  "note": "2.6 m saguaro with 2 arms + flower",
+  "size_m": [
+   1.385,
+   0.426,
+   2.66
+  ]
+ },
+ {
+  "name": "Cactus_Barrel",
+  "category": "plant",
+  "note": "0.55 m barrel cactus with yellow flowers",
+  "size_m": [
+   0.6,
+   0.6,
+   0.61
+  ]
+ },
+ {
+  "name": "Cactus_Prickly_Pear",
+  "category": "plant",
+  "note": "0.9 m prickly pear with pads",
+  "size_m": [
+   0.583,
+   0.1,
+   0.986
+  ]
+ },
+ {
+  "name": "Tumbleweed",
+  "category": "plant",
+  "note": "0.7 m tumbleweed",
+  "size_m": [
+   0.64,
+   0.653,
+   0.596
+  ]
+ },
+ {
+  "name": "Cow_Skull",
+  "category": "prop",
+  "note": "cartoon cow skull with horns (0.8 m wide)",
+  "size_m": [
+   0.774,
+   0.427,
+   0.337
+  ]
+ },
+ {
+  "name": "Desert_Road",
+  "category": "structure",
+  "note": "4 m x 8 m two-lane road tile; top at z=0, tiles along Y",
+  "size_m": [
+   4.0,
+   8.0,
+   0.04
+  ]
+ },
+ {
+  "name": "Road_Sign",
+  "category": "sign",
+  "note": "2.5 m diamond warning sign",
+  "size_m": [
+   1.057,
+   0.115,
+   2.529
+  ]
+ },
+ {
+  "name": "Wooden_Sign",
+  "category": "sign",
+  "note": "1.4 m blank wooden sign (add text/decal)",
+  "size_m": [
+   1.324,
+   0.125,
+   1.4
+  ]
+ },
+ {
+  "name": "Campfire",
+  "category": "prop",
+  "note": "campfire with emissive flames",
+  "size_m": [
+   0.715,
+   0.645,
+   0.48
+  ]
+ },
+ {
+  "name": "Tent",
+  "category": "prop",
+  "note": "2 m A-frame tent, door at -Y",
+  "size_m": [
+   2.0,
+   2.01,
+   1.3
+  ]
+ },
+ {
+  "name": "Water_Jug",
+  "category": "prop",
+  "note": "canteen water jug 0.6 m",
+  "size_m": [
+   0.3,
+   0.3,
+   0.61
+  ]
+ }
+]

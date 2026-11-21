@@ -1,0 +1,314 @@
+"""Helpers for the v2 asset packs (realistic PS1-style + cartoon). Same API as realpoly_assets / lp_assets.
+
+    import sys; sys.path.insert(0, '/workspace/assets_v2')
+    import v2_assets as V
+    cat = V.append_asset('real_characters', 'Cat_Tabby', (0, 0, 0), rot_z=180)
+    V.pose(cat, 'loaf'); V.pose(cat, 'look_left', add=True)   # presets in the pack README, or {bone: (x, y, z) deg}
+    V.set_expression(cat, 'slow_blink')                       # shape keys + Blink/Wide on the lid bones
+    V.gaze(cat, (0.5, -1, 0.3))                                # aim both eye bones at a world point / object
+    bro = V.append_asset('toon_characters', 'Brother', (1, 0, 0)); V.set_expression(bro, 'grin')
+    V.walk(cat, start=1, cycles=3)                             # keyframed walk cycle (cats, dog, humans, robot)
+    car = V.append_asset('toon_vehicles', 'Toon_Car'); V.spin_wheels(car, 1, 48, metres=6)
+    V.set_pixel_filter('Closest'); V.render_setup(); V.ps1_upscale('/tmp/a.png', '/tmp/a_1080.png')
+Units: 1 Blender unit = 1 metre, Z up, characters/vehicles face -Y, origins at the base centre (floors: top surface at z=0).
+"""
+import json, math, os
+try:
+    import bpy
+    from mathutils import Euler, Vector, Quaternion, Matrix
+except ImportError:   # plain python: only ps1_upscale / caption are usable
+    bpy = None
+ROOT = os.path.dirname(os.path.abspath(__file__))
+PACKS = ['real_characters', 'real_kitchen', 'real_bathroom', 'real_backyard', 'real_garage', 'real_office',
+         'toon_characters', 'toon_classroom', 'toon_grocery', 'toon_desert', 'toon_vehicles']
+CAPTION_FONT = '/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf'
+
+def list_assets(pack=None):
+    if pack is None: return {p: list_assets(p) for p in PACKS}
+    A = json.load(open(f'{ROOT}/{pack}/assets.json'))
+    return [a['name'] for a in A] if isinstance(A, list) else list(A)
+
+def append_asset(pack, name, location=(0, 0, 0), rot_z=0.0, scale=1.0, collection=None, link=False):
+    """Append one asset collection from <pack>.blend and place its top object (armature for characters).
+    Returns the top object. Call again for more copies (names get .001 ...)."""
+    path = f'{ROOT}/{pack}/{pack}.blend'
+    with bpy.data.libraries.load(path, link=link) as (src, dst):
+        if name not in src.collections:
+            raise KeyError(f'{name} not in {pack}; have {list_assets(pack)}')
+        dst.collections = [name]
+    col = dst.collections[0]
+    (collection or bpy.context.scene.collection).children.link(col)
+    tops = [o for o in col.objects if o.parent is None]
+    for o in col.all_objects:
+        o.hide_render = False; o.hide_viewport = False
+    for o in tops:
+        o.location = location; o.rotation_euler = (0, 0, math.radians(rot_z)); o.scale = (scale,) * 3
+    return tops[0] if tops else None
+
+# ---------------- posing ----------------
+def _bone_quat(arm, bone, rot_deg):
+    Rb = arm.data.bones[bone].matrix_local.to_3x3()
+    Rw = Euler([math.radians(a) for a in rot_deg], 'XYZ').to_matrix()
+    return (Rb.inverted() @ Rw @ Rb).to_quaternion()
+
+def presets(top):
+    return json.loads(top.get('poses', '{}'))
+
+def pose(top, preset, frame=None, add=False):
+    """preset: name from presets(top) or {bone: (rx, ry, rz)} / {bone: {'rot':..,'loc':..,'scale':..}}.
+    Rotations are degrees about WORLD axes at the rest pose (-X pitches a bone forward/up, +Z turns it to the
+    character's left when it faces -Y). add=True layers on top of the current pose (e.g. 'sit' then 'look_left').
+    Cat presets: stand sit lie lie_side look_left look_right look_up look_down.
+    Human presets: stand stand_relaxed sit lie_back lie_sleep hold_phone point look_left/right/up/down."""
+    p = presets(top).get(preset) if isinstance(preset, str) else preset
+    if p is None: raise KeyError(f'{preset}; have {list(presets(top))}')
+    if not add:
+        for pb in top.pose.bones:
+            pb.rotation_mode = 'QUATERNION'; pb.rotation_quaternion = (1, 0, 0, 0); pb.location = (0, 0, 0); pb.scale = (1, 1, 1)
+    for bn, v in p.items():
+        if bn not in top.pose.bones: continue
+        pb = top.pose.bones[bn]; pb.rotation_mode = 'QUATERNION'
+        if not isinstance(v, dict): v = {'rot': v}
+        if 'rot' in v:
+            q = _bone_quat(top, bn, v['rot'])
+            pb.rotation_quaternion = (pb.rotation_quaternion @ q) if add else q
+        if 'loc' in v:
+            l = top.data.bones[bn].matrix_local.to_3x3().inverted() @ Vector(v['loc'])
+            pb.location = (pb.location + l) if add else l
+        if 'scale' in v: pb.scale = v['scale']
+    if frame is not None: key_pose(top, frame)
+
+def key_pose(top, frame):
+    for pb in top.pose.bones:
+        pb.keyframe_insert('rotation_quaternion', frame=frame); pb.keyframe_insert('location', frame=frame); pb.keyframe_insert('scale', frame=frame)
+
+def look(top, yaw=0, pitch=0, frame=None):
+    """Turn a character's head: yaw + = its left, pitch + = down (degrees). Layers on the current pose."""
+    split = {'neck': 0.4, 'head': 0.6} if 'neck' in top.pose.bones else {'head': 1.0}
+    pose(top, {b: (pitch * f, 0, yaw * f) for b, f in split.items()}, frame=frame, add=True)
+
+def walk(top, start=1, cycles=4, base='stand', speed=1.0):
+    """Keyframe the cat walk cycle (24 f per cycle at speed 1) and move the cat forward along its facing (-Y local).
+    Humans: simple arm/leg swing walk with the same call."""
+    W = json.loads(top.get('walk', '{}') or '{}') or {'frames': 30, 'stride_m': 1.3, 'amp': 22, 'phase': {'L': 0, 'R': 0.5}, 'bob': 0.02}
+    F = W['frames'] / speed; amp = W['amp']; kind = top.get('rp_kind', 'cat')
+    fwd = top.rotation_euler.to_matrix() @ Vector((0, -1, 0)); fwd.z = 0; fwd.normalize()
+    p0 = top.location.copy()
+    steps = 8
+    for c in range(cycles):
+        for i in range(steps):
+            t = i / steps; fr = start + (c + t) * F
+            pose(top, base)
+            rot = {}
+            if kind in ('cat', 'dog', 'quadruped'):
+                for leg, ph in W['phase'].items():
+                    a = math.sin(2 * math.pi * (t + ph))
+                    lift = max(0.0, math.cos(2 * math.pi * (t + ph)))
+                    rot[f'leg.{leg}'] = (-amp * a, 0, 0)
+                    rot[f'paw.{leg}'] = ((35 if leg[0] == 'F' else -35) * lift * -1, 0, 0)
+                rot['tail1'] = (-15, 0, W.get('tail_sway', 10) * math.sin(2 * math.pi * t))
+                rot['tail2'] = (0, 0, W.get('tail_sway', 10) * math.sin(2 * math.pi * t - 0.8))
+                rot['head'] = (3 * math.sin(4 * math.pi * t), 0, 0)
+                rot['root'] = {'loc': (0, 0, W['bob'] * abs(math.sin(2 * math.pi * t)))}
+            else:
+                for side, ph in (('L', 0), ('R', 0.5)):
+                    a = math.sin(2 * math.pi * (t + ph))
+                    rot[f'thigh.{side}'] = rot[f'leg.{side}'] = (-amp * a, 0, 0); rot[f'shin.{side}'] = (max(0, math.cos(2 * math.pi * (t + ph))) * 30, 0, 0)
+                    rot[f'upperarm.{side}'] = (amp * 0.7 * a, (-6 if side == 'L' else 6), 0); rot[f'forearm.{side}'] = (-15, 0, 0)
+            pose(top, rot, add=True); key_pose(top, int(round(fr)))
+            top.location = p0 + fwd * (W['stride_m'] * (c + t)); top.keyframe_insert('location', frame=int(round(fr)))
+    fr = int(round(start + cycles * F)); pose(top, base); key_pose(top, fr)
+    top.location = p0 + fwd * W['stride_m'] * cycles; top.keyframe_insert('location', frame=fr)
+    if top.animation_data and top.animation_data.action:
+        for fc in top.animation_data.action.fcurves:
+            if fc.data_path == 'location':
+                for k in fc.keyframe_points: k.interpolation = 'LINEAR'
+
+def walk_pose(top, phase=0.25):
+    """Static mid-stride pose for stills (phase 0..1 of the walk cycle)."""
+    W = json.loads(top.get('walk', '{}')); amp = W.get('amp', 24); rot = {}
+    for leg, ph in W.get('phase', {}).items():
+        a = math.sin(2 * math.pi * (phase + ph)); lift = max(0.0, math.cos(2 * math.pi * (phase + ph)))
+        rot[f'leg.{leg}'] = (-amp * a, 0, 0); rot[f'paw.{leg}'] = (-(35 if leg[0] == 'F' else -35) * lift, 0, 0)
+    rot['tail1'] = (-25, 0, 8); rot['tail2'] = (-15, 0, 10)
+    pose(top, rot)
+
+# ---------------- look ----------------
+def set_pixel_filter(mode='Closest'):
+    """Set every image texture node to 'Closest' (crunchy PS1 texels) or 'Linear'/'Cubic' (smooth)."""
+    n = 0
+    for m in bpy.data.materials:
+        if m.use_nodes:
+            for nd in m.node_tree.nodes:
+                if nd.type == 'TEX_IMAGE': nd.interpolation = mode; n += 1
+    return n
+
+def render_setup(scene=None, res=(1080, 1920), scale=50, samples=16, threads=2):
+    """EEVEE, matte look, AgX. scale=50 renders at half res for a PS1 crunch; then use ps1_upscale()."""
+    s = scene or bpy.context.scene
+    s.render.engine = 'BLENDER_EEVEE_NEXT'; s.eevee.taa_render_samples = samples
+    s.render.resolution_x, s.render.resolution_y = res; s.render.resolution_percentage = scale
+    s.render.filter_size = 0.6; s.render.threads_mode = 'FIXED'; s.render.threads = threads
+    s.view_settings.view_transform = 'AgX'
+    try: s.view_settings.look = 'AgX - Medium High Contrast'
+    except Exception: pass
+    s.render.image_settings.file_format = 'PNG'; s.render.image_settings.color_mode = 'RGB'
+    return s
+
+def ps1_upscale(src, dst, size=(1080, 1920)):
+    from PIL import Image
+    Image.open(src).convert('RGB').resize(size, Image.NEAREST).save(dst)
+
+def caption(src, dst, text, font=CAPTION_FONT, size=80, y=0.70, max_words=3, color=(255, 221, 0), max_w=0.86):
+    """Burn a TikTok-style caption: bold yellow, thick black outline, lower-middle, a few words per line."""
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.open(src).convert('RGB'); d = ImageDraw.Draw(im); W, H = im.size
+    f = ImageFont.truetype(font, int(size * W / 1080)); sw = max(4, int(f.size * 0.1))
+    lines, cur = [], []
+    for w in text.upper().split():
+        t = ' '.join(cur + [w])
+        if cur and (len(cur) >= max_words or f.getlength(t) + 2 * sw > W * max_w): lines.append(' '.join(cur)); cur = [w]
+        else: cur.append(w)
+    if cur: lines.append(' '.join(cur))
+    lh = int(f.size * 1.2); y0 = int(H * y) - lh * (len(lines) - 1) // 2
+    for i, ln in enumerate(lines):
+        d.text((W // 2, y0 + i * lh), ln, font=f, fill=color, anchor='mm', stroke_width=sw, stroke_fill=(0, 0, 0))
+    im.save(dst)
+
+
+# ---------------- faces ----------------
+def _body(top):
+    ms = [c for c in top.children if c.type == 'MESH' and 'SteamPuff' not in c.name]
+    return next((c for c in ms if c.data.shape_keys), ms[0])
+
+def expressions(top):
+    return json.loads(top.get('expressions', '{}'))
+
+def set_expression(top, preset=None, frame=None, **keys):
+    """preset name (see expressions(top)) and/or explicit keys, e.g. set_expression(man, 'happy', MouthOpen=0.3).
+    Shape keys: Smile Frown MouthOpen MouthWide BrowsUp BrowsAngry BrowsWorried CheekRaise (humans/robot; cats use their own set).
+    Pseudo-keys Blink (0..1 closes lids) and Wide (0..1 opens wider) drive the lid bones."""
+    E = dict(expressions(top).get(preset, {})) if preset else {}
+    E.update(keys); body = _body(top)
+    if body.data.shape_keys:
+        for kb in body.data.shape_keys.key_blocks[1:]:
+            kb.value = E.get(kb.name, 0.0)
+            if frame is not None: kb.keyframe_insert('value', frame=frame)
+    for k in ('L', 'R'):
+        bn = f'lid.{k}'
+        if bn in top.pose.bones:
+            pb = top.pose.bones[bn]; pb.rotation_mode = 'QUATERNION'
+            pb.rotation_quaternion = _bone_quat(top, bn, (E.get('Blink', 0) * 62 - E.get('Wide', 0) * 14, 0, 0))
+            if frame is not None: pb.keyframe_insert('rotation_quaternion', frame=frame)
+    return E
+
+def gaze(top, target, max_deg=30.0, frame=None):
+    """Aim the eyes at target (world point or object). Realistic packs: rotates eye.L / eye.R bones.
+    Toon packs (v1 design, no eye bones): moves the pupils with a 'Gaze' shape key (same method as lp_assets.gaze)."""
+    if hasattr(target, 'matrix_world'): target = target.matrix_world.translation
+    if 'eye.L' not in top.pose.bones: return _gaze_shape(top, target, max_deg=max_deg, frame=frame)
+    bpy.context.view_layer.update(); T = Vector(target)
+    for k in ('L', 'R'):
+        bn = f'eye.{k}'
+        if bn not in top.pose.bones: continue
+        pb = top.pose.bones[bn]; pb.rotation_mode = 'QUATERNION'; pb.rotation_quaternion = (1, 0, 0, 0)
+        bpy.context.view_layer.update()
+        M = top.matrix_world @ pb.matrix; head = M.translation; fwd = (M.to_3x3() @ Vector((0, 1, 0))).normalized()
+        want = (T - head).normalized(); ang = fwd.angle(want)
+        if ang < 1e-4: continue
+        axis_w = fwd.cross(want).normalized(); ang = min(ang, math.radians(max_deg))
+        axis_b = (M.to_3x3().inverted() @ axis_w).normalized()
+        pb.rotation_quaternion = Quaternion(axis_b, ang)
+        if frame is not None: pb.keyframe_insert('rotation_quaternion', frame=frame)
+
+def steam(robot_top, on=True, frame=None):
+    """Put a Steam_Puff (toon_characters) on the Robot's hat vent; returns it. on=False hides an existing puff."""
+    for c in robot_top.children:     # toon Robot (v1 design): built-in SteamPuff child mesh
+        if 'SteamPuff' in c.name:
+            c.hide_render = c.hide_viewport = not on
+            if frame is not None: c.keyframe_insert('hide_render', frame=frame); c.keyframe_insert('hide_viewport', frame=frame)
+            return c
+    name = robot_top.name + '_Steam'
+    o = bpy.data.objects.get(name)
+    if o is None and on:
+        o = append_asset('toon_characters', 'Steam_Puff'); o.name = name
+        o.parent = robot_top; o.parent_type = 'BONE'; o.parent_bone = 'head'
+        bpy.context.view_layer.update()
+        hb = robot_top.data.bones['head']; o.matrix_world = robot_top.matrix_world @ Matrix.Translation((0.12, 0.12, 1.51))
+    if o is not None:
+        o.hide_render = o.hide_viewport = not on
+        if frame is not None: o.keyframe_insert('hide_render', frame=frame); o.keyframe_insert('hide_viewport', frame=frame)
+    return o
+
+def spin_wheels(vehicle_top, f0, f1, metres):
+    """Keyframe the vehicle's wheel children to roll `metres` between frames f0..f1 (wheels spin about local X)."""
+    for wn in json.loads(vehicle_top.get('wheels', '[]')):
+        w = bpy.data.objects.get(wn) or next((c for c in vehicle_top.children if c.name.startswith(wn)), None)
+        if w is None: continue
+        r = max(0.05, w.dimensions.z / 2); w.rotation_mode = 'XYZ'
+        w.rotation_euler.x = 0; w.keyframe_insert('rotation_euler', index=0, frame=f0)
+        w.rotation_euler.x = -metres / r; w.keyframe_insert('rotation_euler', index=0, frame=f1)
+
+# ---- shape-key gaze for the toon characters (from lp_assets) ----
+def _eye_data(face):
+    """Eye whites / pupils found by material (EyeWhite, Pupil, EyeHighlight); split left/right by mesh-space x."""
+    from mathutils import Vector
+    me = face.data
+    def idx(key): return {i for i, m in enumerate(me.materials) if m and key in m.name}
+    wi, pi = idx('EyeWhite'), idx('Pupil') | idx('EyeHighlight')
+    wv, pv = set(), set()
+    for p in me.polygons:
+        if p.material_index in wi: wv.update(p.vertices)
+        elif p.material_index in pi: pv.update(p.vertices)
+    eyes = {}
+    for side, sgn in (('L', 1), ('R', -1)):
+        w = [me.vertices[i].co for i in wv if me.vertices[i].co.x * sgn > 0]
+        pup = [i for i in pv if me.vertices[i].co.x * sgn > 0]
+        if not w or not pup: continue
+        lo = Vector((min(c.x for c in w), min(c.y for c in w), min(c.z for c in w)))
+        hi = Vector((max(c.x for c in w), max(c.y for c in w), max(c.z for c in w)))
+        eyes[side] = dict(center=(lo + hi) / 2, rad=(hi - lo) / 2, pup=pup)
+    return eyes
+
+def _gaze_shape(top, target, name='Gaze', max_deg=32.0, frame=None, value=1.0, others_off=True):
+    """Aim both pupils at a world-space point (Vector/tuple), e.g. a prop, another character's head, or the camera location.
+    Creates/overwrites shape key `name`. Zeroes LookLeft/LookRight/LookUp. Pose the character first (uses the current pose)."""
+    from mathutils import Vector, Matrix
+    face = _body(top)
+    if face is None: return
+    bpy.context.view_layer.update()
+    kbs = face.data.shape_keys.key_blocks
+    for k in ('LookLeft', 'LookRight', 'LookUp'):
+        if k in kbs:
+            kbs[k].value = 0.0
+            if frame is not None: kbs[k].keyframe_insert('value', frame=frame)
+    if others_off:
+        for kb in kbs:
+            if kb.name.startswith('Gaze') and kb.name != name:
+                kb.value = 0.0
+                if frame is not None: kb.keyframe_insert('value', frame=frame)
+    # rigid head deform: world = face.matrix_world @ (pb.matrix @ bone.matrix_local^-1) @ rest_co   (face parented to armature)
+    pb = top.pose.bones['head']
+    deform = top.matrix_world @ pb.matrix @ pb.bone.matrix_local.inverted() @ top.matrix_world.inverted() @ face.matrix_world
+    inv = deform.inverted()
+    tgt = inv @ Vector(target)
+    basis = kbs[0].data
+    kb = kbs.get(name) or face.shape_key_add(name=name, from_mix=False)
+    for i, d in enumerate(kb.data): d.co = basis[i].co.copy()
+    lim = math.radians(max_deg)
+    for side, e in _eye_data(face).items():
+        c, r = e['center'], e['rad']
+        dirn = Vector(((tgt.x - c.x) / r.x, (tgt.y - c.y) / r.y, (tgt.z - c.z) / r.z)).normalized()
+        fwd = Vector((0, -1, 0))   # characters face -Y
+        ang = fwd.angle(dirn)
+        if ang > lim:
+            axis = fwd.cross(dirn).normalized(); dirn = Matrix.Rotation(lim, 3, axis) @ fwd
+        rot = fwd.rotation_difference(dirn).to_matrix()
+        for i in e['pup']:
+            co = basis[i].co
+            n = Vector(((co.x - c.x) / r.x, (co.y - c.y) / r.y, (co.z - c.z) / r.z))
+            n = rot @ n
+            kb.data[i].co = Vector((c.x + n.x * r.x, c.y + n.y * r.y, c.z + n.z * r.z))
+    kb.value = value
+    if frame is not None: kb.keyframe_insert('value', frame=frame)
+    return kb

@@ -1,0 +1,102 @@
+[
+ {
+  "name": "Cat_Tabby",
+  "category": "character",
+  "note": "brown mackerel tabby, green eyes; poses: stand sit loaf lie lie_side stretch jump groom swipe (+look_*, head_tilt), walk cycle",
+  "size_m": [
+   0.171,
+   0.613,
+   0.363
+  ]
+ },
+ {
+  "name": "Cat_Orange",
+  "category": "character",
+  "note": "orange tabby, amber eyes; poses: stand sit loaf lie lie_side stretch jump groom swipe (+look_*, head_tilt), walk cycle",
+  "size_m": [
+   0.191,
+   0.649,
+   0.385
+  ]
+ },
+ {
+  "name": "Cat_Black",
+  "category": "character",
+  "note": "black cat, amber eyes; poses: stand sit loaf lie lie_side stretch jump groom swipe (+look_*, head_tilt), walk cycle",
+  "size_m": [
+   0.171,
+   0.613,
+   0.363
+  ]
+ },
+ {
+  "name": "Cat_Calico",
+  "category": "character",
+  "note": "calico (white/orange/black patches); poses: stand sit loaf lie lie_side stretch jump groom swipe (+look_*, head_tilt), walk cycle",
+  "size_m": [
+   0.171,
+   0.613,
+   0.363
+  ]
+ },
+ {
+  "name": "Dog_Golden",
+  "category": "character",
+  "note": "golden retriever with red collar + tag; same rig/poses as cats (+happy)",
+  "size_m": [
+   0.472,
+   1.756,
+   0.943
+  ]
+ },
+ {
+  "name": "Woman",
+  "category": "character",
+  "note": "1.66 m; sage sweater, jeans, white sneakers, shoulder-length brown hair",
+  "size_m": [
+   0.46,
+   0.3,
+   1.674
+  ]
+ },
+ {
+  "name": "Man",
+  "category": "character",
+  "note": "1.79 m; white tee, dark jeans, black shoes, short dark hair, light stubble",
+  "size_m": [
+   0.525,
+   0.324,
+   1.806
+  ]
+ },
+ {
+  "name": "Kid",
+  "category": "character",
+  "note": "1.22 m (~7 yrs); striped tee, khaki shorts, red sneakers, messy blonde hair, freckles",
+  "size_m": [
+   0.31,
+   0.216,
+   1.242
+  ]
+ },
+ {
+  "name": "POV_Legs",
+  "category": "character",
+  "note": "first-person legs in bed: plaid pajama pants + grey socks; legs point -Y; poses flat knees_up crossed one_knee_up feet_wiggle",
+  "size_m": [
+   0.335,
+   1.109,
+   0.223
+  ]
+ },
+ {
+  "name": "POV_Legs_Bare",
+  "category": "character",
+  "note": "first-person legs: black sleep shorts, bare legs + feet; same rig as POV_Legs",
+  "size_m": [
+   0.335,
+   1.109,
+   0.226
+  ]
+ }
+]

@@ -1,0 +1,212 @@
+[
+ {
+  "name": "Store_Floor",
+  "category": "structure",
+  "note": "6 x 6 m tiled floor; top at z=0",
+  "size_m": [
+   6.0,
+   6.0,
+   0.04
+  ]
+ },
+ {
+  "name": "Store_Wall",
+  "category": "structure",
+  "note": "6 m store wall",
+  "size_m": [
+   6.0,
+   0.155,
+   3.2
+  ]
+ },
+ {
+  "name": "Cereal_Box",
+  "category": "product",
+  "note": "cereal box 28 cm",
+  "size_m": [
+   0.19,
+   0.07,
+   0.28
+  ]
+ },
+ {
+  "name": "Milk_Carton",
+  "category": "product",
+  "note": "milk carton 25 cm",
+  "size_m": [
+   0.097,
+   0.095,
+   0.26
+  ]
+ },
+ {
+  "name": "Juice_Carton",
+  "category": "product",
+  "note": "orange juice carton",
+  "size_m": [
+   0.082,
+   0.081,
+   0.221
+  ]
+ },
+ {
+  "name": "Soup_Can",
+  "category": "product",
+  "note": "soup can 10.5 cm",
+  "size_m": [
+   0.072,
+   0.074,
+   0.109
+  ]
+ },
+ {
+  "name": "Bean_Can",
+  "category": "product",
+  "note": "bean can",
+  "size_m": [
+   0.072,
+   0.074,
+   0.109
+  ]
+ },
+ {
+  "name": "Chips_Bag",
+  "category": "product",
+  "note": "chips bag 26 cm",
+  "size_m": [
+   0.2,
+   0.07,
+   0.265
+  ]
+ },
+ {
+  "name": "Soda_Bottle",
+  "category": "product",
+  "note": "soda bottle 30 cm",
+  "size_m": [
+   0.084,
+   0.085,
+   0.295
+  ]
+ },
+ {
+  "name": "Watermelon",
+  "category": "product",
+  "note": "watermelon 26 cm",
+  "size_m": [
+   0.26,
+   0.26,
+   0.2
+  ]
+ },
+ {
+  "name": "Banana_Bunch",
+  "category": "product",
+  "note": "bunch of 4 bananas",
+  "size_m": [
+   0.099,
+   0.219,
+   0.061
+  ]
+ },
+ {
+  "name": "Orange",
+  "category": "product",
+  "note": "orange 8 cm",
+  "size_m": [
+   0.08,
+   0.08,
+   0.08
+  ]
+ },
+ {
+  "name": "Shelf_Unit",
+  "category": "furniture",
+  "note": "1.2 x 0.45 x 2 m gondola shelf (empty, 4 levels at z 0.09/0.51/0.93/1.35)",
+  "size_m": [
+   1.24,
+   0.461,
+   2.0
+  ]
+ },
+ {
+  "name": "Shelf_Stocked",
+  "category": "furniture",
+  "note": "same shelf fully stocked (cereal, cans, milk, chips)",
+  "size_m": [
+   1.24,
+   0.461,
+   2.0
+  ]
+ },
+ {
+  "name": "Produce_Stand",
+  "category": "furniture",
+  "note": "1.4 m produce crate stand with red + green apples",
+  "size_m": [
+   1.4,
+   0.835,
+   0.923
+  ]
+ },
+ {
+  "name": "Checkout_Counter",
+  "category": "furniture",
+  "note": "1.8 m checkout counter with conveyor + register",
+  "size_m": [
+   1.84,
+   0.64,
+   1.281
+  ]
+ },
+ {
+  "name": "Shopping_Cart",
+  "category": "prop",
+  "note": "shopping cart 1.05 m, handle at +Y",
+  "size_m": [
+   0.56,
+   0.946,
+   1.04
+  ]
+ },
+ {
+  "name": "Shopping_Basket",
+  "category": "prop",
+  "note": "hand basket 42 cm",
+  "size_m": [
+   0.432,
+   0.312,
+   0.36
+  ]
+ },
+ {
+  "name": "Freezer_Chest",
+  "category": "furniture",
+  "note": "1.6 m ice-cream freezer with glass lid",
+  "size_m": [
+   1.6,
+   0.815,
+   0.87
+  ]
+ },
+ {
+  "name": "Sale_Sign",
+  "category": "sign",
+  "note": "50 cm SALE sign",
+  "size_m": [
+   0.5,
+   0.02,
+   0.25
+  ]
+ },
+ {
+  "name": "Market_Sign",
+  "category": "sign",
+  "note": "2.4 m MARKET sign",
+  "size_m": [
+   2.4,
+   0.06,
+   0.6
+  ]
+ }
+]

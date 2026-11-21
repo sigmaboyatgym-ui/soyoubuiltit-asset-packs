@@ -1,0 +1,212 @@
+[
+ {
+  "name": "Class_Floor",
+  "category": "structure",
+  "note": "6 x 6 m wood floor; top at z=0",
+  "size_m": [
+   6.0,
+   6.0,
+   0.04
+  ]
+ },
+ {
+  "name": "Class_Wall",
+  "category": "structure",
+  "note": "6 m wall with green wainscot",
+  "size_m": [
+   6.0,
+   0.155,
+   3.0
+  ]
+ },
+ {
+  "name": "Class_Wall_Window",
+  "category": "structure",
+  "note": "6 m wall with big window",
+  "size_m": [
+   6.0,
+   0.254,
+   3.0
+  ]
+ },
+ {
+  "name": "Chalkboard",
+  "category": "wall",
+  "note": "2.4 x 1.2 m chalkboard with tray, chalk + eraser (hang base ~0.85 m)",
+  "size_m": [
+   2.55,
+   0.16,
+   1.285
+  ]
+ },
+ {
+  "name": "Teacher_Desk",
+  "category": "furniture",
+  "note": "1.4 m teacher desk, top 0.775 m",
+  "size_m": [
+   1.4,
+   0.7,
+   0.775
+  ]
+ },
+ {
+  "name": "Student_Desk",
+  "category": "furniture",
+  "note": "0.65 m student desk with book box, top 0.72 m",
+  "size_m": [
+   0.65,
+   0.48,
+   0.717
+  ]
+ },
+ {
+  "name": "Student_Chair",
+  "category": "furniture",
+  "note": "student chair, seat 0.46 m",
+  "size_m": [
+   0.4,
+   0.387,
+   0.82
+  ]
+ },
+ {
+  "name": "Bookshelf_Low",
+  "category": "furniture",
+  "note": "1.2 x 0.92 m low bookshelf with books",
+  "size_m": [
+   1.235,
+   0.35,
+   0.92
+  ]
+ },
+ {
+  "name": "Globe",
+  "category": "prop",
+  "note": "0.43 m desk globe",
+  "size_m": [
+   0.356,
+   0.314,
+   0.437
+  ]
+ },
+ {
+  "name": "Apple",
+  "category": "prop",
+  "note": "red apple 8 cm",
+  "size_m": [
+   0.08,
+   0.08,
+   0.098
+  ]
+ },
+ {
+  "name": "Book_Stack",
+  "category": "prop",
+  "note": "stack of 4 books",
+  "size_m": [
+   0.258,
+   0.194,
+   0.143
+  ]
+ },
+ {
+  "name": "Pencil",
+  "category": "prop",
+  "note": "19 cm pencil lying along X",
+  "size_m": [
+   0.2,
+   0.009,
+   0.009
+  ]
+ },
+ {
+  "name": "Pencil_Cup",
+  "category": "prop",
+  "note": "pencil cup with 4 pencils",
+  "size_m": [
+   0.084,
+   0.082,
+   0.175
+  ]
+ },
+ {
+  "name": "Wall_Clock",
+  "category": "wall",
+  "note": "40 cm wall clock (base at z=0; hang ~2.2 m)",
+  "size_m": [
+   0.44,
+   0.065,
+   0.44
+  ]
+ },
+ {
+  "name": "Bunting_Banner",
+  "category": "wall",
+  "note": "2.4 m triangle bunting",
+  "size_m": [
+   2.4,
+   0.012,
+   0.285
+  ]
+ },
+ {
+  "name": "Trash_Can",
+  "category": "prop",
+  "note": "0.4 m classroom bin",
+  "size_m": [
+   0.36,
+   0.351,
+   0.4
+  ]
+ },
+ {
+  "name": "Crayon_Box",
+  "category": "prop",
+  "note": "box of 8 crayons",
+  "size_m": [
+   0.12,
+   0.03,
+   0.14
+  ]
+ },
+ {
+  "name": "Paper_Airplane",
+  "category": "prop",
+  "note": "paper airplane, nose -Y",
+  "size_m": [
+   0.16,
+   0.22,
+   0.03
+  ]
+ },
+ {
+  "name": "Ruler",
+  "category": "prop",
+  "note": "30 cm ruler",
+  "size_m": [
+   0.3,
+   0.033,
+   0.005
+  ]
+ },
+ {
+  "name": "Backpack",
+  "category": "prop",
+  "note": "red school backpack 0.4 m",
+  "size_m": [
+   0.3,
+   0.259,
+   0.4
+  ]
+ },
+ {
+  "name": "Art_Poster",
+  "category": "wall",
+  "note": "0.6 x 0.8 m kids drawing poster",
+  "size_m": [
+   0.64,
+   0.032,
+   0.84
+  ]
+ }
+]

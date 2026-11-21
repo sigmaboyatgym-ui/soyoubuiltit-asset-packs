@@ -1,0 +1,82 @@
+[
+ {
+  "name": "Toon_Car",
+  "category": "vehicle",
+  "note": "3.8 m red toon hatchback; wheels are child objects (spin local X); nose -Y",
+  "size_m": [
+   1.842,
+   3.82,
+   0.971
+  ]
+ },
+ {
+  "name": "Toon_Taxi",
+  "category": "vehicle",
+  "note": "4.2 m yellow taxi with roof sign + checker stripe",
+  "size_m": [
+   1.892,
+   4.22,
+   1.496
+  ]
+ },
+ {
+  "name": "Toon_Van",
+  "category": "vehicle",
+  "note": "5 m blue van/minibus",
+  "size_m": [
+   1.992,
+   5.11,
+   1.79
+  ]
+ },
+ {
+  "name": "School_Bus",
+  "category": "vehicle",
+  "note": "10 m yellow school bus (front at -Y); SCHOOL BUS side panels; stop sign on left",
+  "size_m": [
+   2.8,
+   10.09,
+   2.737
+  ]
+ },
+ {
+  "name": "Bicycle",
+  "category": "vehicle",
+  "note": "1.8 m green bicycle; wheels separate",
+  "size_m": [
+   0.72,
+   1.75,
+   1.015
+  ]
+ },
+ {
+  "name": "Motorcycle",
+  "category": "vehicle",
+  "note": "2.1 m red motorcycle; wheels separate",
+  "size_m": [
+   0.7,
+   2.04,
+   1.009
+  ]
+ },
+ {
+  "name": "Rocket",
+  "category": "vehicle",
+  "note": "6.7 m toon rocket with porthole + 3 fins + flame (flame base ~z 0)",
+  "size_m": [
+   2.165,
+   1.89,
+   6.67
+  ]
+ },
+ {
+  "name": "Launch_Pad",
+  "category": "structure",
+  "note": "6 m launch pad + 8.4 m gantry tower (rocket sits at origin, z=0.46)",
+  "size_m": [
+   5.85,
+   6.0,
+   8.4
+  ]
+ }
+]

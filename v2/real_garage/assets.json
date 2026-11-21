@@ -1,0 +1,162 @@
+[
+ {
+  "name": "Garage_Floor",
+  "category": "structure",
+  "note": "6 x 6 m concrete slab; top at z=0",
+  "size_m": [
+   6.0,
+   6.0,
+   0.1
+  ]
+ },
+ {
+  "name": "Garage_Wall",
+  "category": "structure",
+  "note": "6 m painted block wall, 2.8 m",
+  "size_m": [
+   6.0,
+   0.12,
+   2.8
+  ]
+ },
+ {
+  "name": "Garage_Wall_Door",
+  "category": "structure",
+  "note": "6 m wall with 2.5 x 2.2 m sectional garage door (closed)",
+  "size_m": [
+   6.0,
+   0.12,
+   2.8
+  ]
+ },
+ {
+  "name": "Car_Sedan",
+  "category": "vehicle",
+  "note": "4.6 m sedan, nose to -Y, tinted windows, wheels r=0.33 m",
+  "size_m": [
+   2.0,
+   4.74,
+   1.441
+  ]
+ },
+ {
+  "name": "Car_Interior",
+  "category": "vehicle",
+  "note": "driver POV cabin: dash, wheel, gauges, screen, seats, pillars, clear windshield. Put the camera at (-0.37, 0.5, 1.15) looking -Y",
+  "size_m": [
+   1.62,
+   1.9,
+   1.515
+  ]
+ },
+ {
+  "name": "Workbench",
+  "category": "furniture",
+  "note": "1.8 m workbench with lower shelf + vise",
+  "size_m": [
+   1.8,
+   0.7,
+   1.025
+  ]
+ },
+ {
+  "name": "Tool_Pegboard",
+  "category": "wall",
+  "note": "1.6 m pegboard with tools (hang base at ~1.0 m)",
+  "size_m": [
+   1.6,
+   0.05,
+   0.9
+  ]
+ },
+ {
+  "name": "Toolbox",
+  "category": "tools",
+  "note": "red rolling toolbox / chest",
+  "size_m": [
+   0.6,
+   0.354,
+   0.59
+  ]
+ },
+ {
+  "name": "Metal_Shelf",
+  "category": "furniture",
+  "note": "1.2 m steel shelf with boxes",
+  "size_m": [
+   1.252,
+   0.45,
+   1.8
+  ]
+ },
+ {
+  "name": "Cardboard_Box",
+  "category": "prop",
+  "note": "50 cm moving box",
+  "size_m": [
+   0.5,
+   0.36,
+   0.302
+  ]
+ },
+ {
+  "name": "Tire_Stack",
+  "category": "prop",
+  "note": "stack of 4 tires",
+  "size_m": [
+   0.66,
+   0.66,
+   0.901
+  ]
+ },
+ {
+  "name": "Oil_Jug",
+  "category": "prop",
+  "note": "motor oil jug",
+  "size_m": [
+   0.18,
+   0.08,
+   0.29
+  ]
+ },
+ {
+  "name": "Gas_Can",
+  "category": "prop",
+  "note": "red gas can",
+  "size_m": [
+   0.337,
+   0.2,
+   0.365
+  ]
+ },
+ {
+  "name": "Ladder",
+  "category": "tools",
+  "note": "2 m aluminium ladder (lean against a wall)",
+  "size_m": [
+   0.49,
+   0.308,
+   1.985
+  ]
+ },
+ {
+  "name": "Lawn_Mower",
+  "category": "tools",
+  "note": "push mower, handle toward +Y",
+  "size_m": [
+   0.603,
+   1.116,
+   0.961
+  ]
+ },
+ {
+  "name": "Broom",
+  "category": "tools",
+  "note": "push broom",
+  "size_m": [
+   0.32,
+   0.06,
+   1.4
+  ]
+ }
+]

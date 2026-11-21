@@ -1,0 +1,182 @@
+[
+ {
+  "name": "Bath_Floor",
+  "category": "structure",
+  "note": "2.4 x 2.4 m slate tile floor; top at z=0",
+  "size_m": [
+   2.4,
+   2.4,
+   0.02
+  ]
+ },
+ {
+  "name": "Bath_Wall",
+  "category": "structure",
+  "note": "2.4 m wall, white tile to 1.2 m",
+  "size_m": [
+   2.4,
+   0.1,
+   2.5
+  ]
+ },
+ {
+  "name": "Bath_Wall_Door",
+  "category": "structure",
+  "note": "wall with 0.85 m door opening",
+  "size_m": [
+   2.4,
+   0.12,
+   2.5
+  ]
+ },
+ {
+  "name": "Toilet",
+  "category": "fixture",
+  "note": "toilet, seat 0.4 m",
+  "size_m": [
+   0.42,
+   0.627,
+   0.79
+  ]
+ },
+ {
+  "name": "Vanity_Sink",
+  "category": "fixture",
+  "note": "0.8 m vanity with basin + faucet",
+  "size_m": [
+   0.82,
+   0.525,
+   1.0
+  ]
+ },
+ {
+  "name": "Mirror_Cabinet",
+  "category": "fixture",
+  "note": "mirror medicine cabinet (hang bottom ~1.1 m)",
+  "size_m": [
+   0.6,
+   0.123,
+   0.75
+  ]
+ },
+ {
+  "name": "Bathtub",
+  "category": "fixture",
+  "note": "1.6 m tub with water surface",
+  "size_m": [
+   1.6,
+   0.75,
+   0.762
+  ]
+ },
+ {
+  "name": "Shower_Curtain",
+  "category": "fixture",
+  "note": "rod + wavy curtain, 1.6 m wide (pairs with Bathtub)",
+  "size_m": [
+   1.6,
+   0.07,
+   1.392
+  ]
+ },
+ {
+  "name": "Towel_Rack",
+  "category": "fixture",
+  "note": "towel bar with teal towel (bar at 1.2 m)",
+  "size_m": [
+   0.616,
+   0.065,
+   0.42
+  ]
+ },
+ {
+  "name": "Toilet_Paper",
+  "category": "fixture",
+  "note": "toilet paper roll on holder (mount ~0.65 m)",
+  "size_m": [
+   0.14,
+   0.11,
+   0.107
+  ]
+ },
+ {
+  "name": "Bath_Mat",
+  "category": "decor",
+  "note": "bath mat",
+  "size_m": [
+   0.8,
+   0.5,
+   0.012
+  ]
+ },
+ {
+  "name": "Laundry_Basket",
+  "category": "decor",
+  "note": "laundry basket with clothes",
+  "size_m": [
+   0.44,
+   0.429,
+   0.505
+  ]
+ },
+ {
+  "name": "Toothbrush_Cup",
+  "category": "decor",
+  "note": "cup with two toothbrushes",
+  "size_m": [
+   0.076,
+   0.076,
+   0.188
+  ]
+ },
+ {
+  "name": "Soap_Bottle",
+  "category": "decor",
+  "note": "pump soap bottle",
+  "size_m": [
+   0.08,
+   0.08,
+   0.19
+  ]
+ },
+ {
+  "name": "Rubber_Duck",
+  "category": "decor",
+  "note": "rubber duck",
+  "size_m": [
+   0.09,
+   0.141,
+   0.118
+  ]
+ },
+ {
+  "name": "Plunger",
+  "category": "decor",
+  "note": "plunger",
+  "size_m": [
+   0.14,
+   0.14,
+   0.515
+  ]
+ },
+ {
+  "name": "Bath_Scale",
+  "category": "decor",
+  "note": "bathroom scale",
+  "size_m": [
+   0.3,
+   0.304,
+   0.04
+  ]
+ },
+ {
+  "name": "Towel_Shelf",
+  "category": "furniture",
+  "note": "open shelf with folded towels",
+  "size_m": [
+   0.6,
+   0.25,
+   0.82
+  ]
+ }
+]

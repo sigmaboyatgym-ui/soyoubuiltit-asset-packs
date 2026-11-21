@@ -1,0 +1,27 @@
+{
+ "Brother": {
+  "max_edge_stretch": 2.83,
+  "min_edge_stretch": 0.09,
+  "poses": 20
+ },
+ "Teacher": {
+  "max_edge_stretch": 2.4,
+  "min_edge_stretch": 0.06,
+  "poses": 20
+ },
+ "Kid_Student": {
+  "max_edge_stretch": 2.31,
+  "min_edge_stretch": 0.07,
+  "poses": 20
+ },
+ "Shopkeeper": {
+  "max_edge_stretch": 2.83,
+  "min_edge_stretch": 0.09,
+  "poses": 20
+ },
+ "Robot": {
+  "max_edge_stretch": 1.0,
+  "min_edge_stretch": 1.0,
+  "poses": 20
+ }
+}
