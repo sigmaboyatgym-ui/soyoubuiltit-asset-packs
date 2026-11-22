@@ -37,9 +37,9 @@ a, b = quadruped('Pug', dict(kind='dog', s=1.12, leg_k=0.8, body_w=1.62, body_d=
 PS = json.loads(a['poses'])['sit']; PS.update({'hips': (-24, 0, 0), 'spine': (-10, 0, 0), 'neck': (20, 0, 0), 'head': (20, 0, 0), 'leg.BL': (-55, 0, -35), 'leg.BR': (-55, 0, 35),
     'lower.BL': (40, 0, 0), 'lower.BR': (40, 0, 0), 'paw.BL': (-50, 0, 0), 'paw.BR': (-50, 0, 0), 'leg.FL': (22, 0, 0), 'leg.FR': (22, 0, 0)})
 add(a, b, 'Pug', 'fawn pug: flat black muzzle, folded ears, curly tail, red collar; dog rig/poses (+happy)', lift={'jump': 0.15}, extra={'sit': PS})
-a, b = quadruped('Husky', dict(kind='dog', s=2.2, leg_k=1.2, body_w=1.08, body_d=1.08, head_ax=(0.05, 0.05, 0.045), eye_r=0.0062, limb_k=1.3, paw_z=0.016, paw_fwd=0.6,
-                 ear='prick', ear_k=1.15, ear_x=0.5, tail_style='curl', tail_len=0.34, tail_r=0.026, brow=0.04, skull_w=1.04,
-                 snout=dict(len=0.055, r0=(0.031, 0.031), r1=(0.021, 0.022), drop=0.38, jaw=True),
+a, b = quadruped('Husky', dict(kind='dog', s=2.2, leg_k=1.18, body_w=1.2, body_d=1.04, chest_d=1.22, tuck=0.86, neck_k=1.32, head_ax=(0.058, 0.054, 0.052), eye_r=0.0064,
+                 limb_k=1.08, paw_z=0.017, paw_fwd=0.6, leg_top=1, ear='prick', ear_k=1.3, ear_h=1.25, ear_x=0.42, tail_style='curl', tail_len=0.36, tail_r=0.03, brow=0.05, skull_w=1.08, cheek=0.22,
+                 snout=dict(len=0.046, r0=(0.034, 0.035), r1=(0.028, 0.029), drop=0.38, jaw=True),
                  mats=M4('Husky', 'v3_fur_husky', 'v3_fur_husky_leg', 'v3_fur_husky_tail', 'v3_face_husky', 'v3_eye_husky', 'v2_nose_black',
                          ear_inner=(0.75, 0.68, 0.66), pad='v2_nose_black')))
 add(a, b, 'Husky', 'Siberian husky: grey/white coat + face mask, ice-blue eyes, prick ears, curled tail; dog rig/poses (+happy)', lift={'jump': 0.35})

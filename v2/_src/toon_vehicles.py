@@ -1,13 +1,13 @@
 import sys; sys.path.insert(0, '/workspace/assets_v2/_src')
 from toonkit import *
 reset(); PACK = 'toon_vehicles'
-tire = C('#2c2a2e'); hub = C('#d6dbe0'); glass = C('#9fd4f0'); blk = C('#2c2a2e'); wht = C('#fbf8f1'); chrome = C('#c0c8d0'); hl = C('#fff4c0', 1.0); tl = C('#ff5a4a', 0.8)
+tire = C('#2c2a2e'); hub = C('#d6dbe0'); glass = C('#2e3b50'); blk = C('#2c2a2e'); wht = C('#fbf8f1'); chrome = C('#c0c8d0'); hl = C('#fff4c0', 1.0); tl = C('#ff5a4a', 0.8)
 def car_body(L, W, H, col, cabin=(0.42, 0.62), cab_h=0.42, nose_r=0.35, extra=None):
     """Rounded toon car: lower body + cabin; length along Y, nose at -Y."""
     P = [rbox((W, L, H * 0.5), (0, 0, 0.18 + H * 0.25), col, nose_r)]
     cy0 = -L / 2 + L * cabin[0] - L * 0.05; cy1 = -L / 2 + L * cabin[1] + L * 0.12
     P.append(rbox((W * 0.86, cy1 - cy0, cab_h), (0, (cy0 + cy1) / 2, 0.18 + H * 0.5 + cab_h / 2 - 0.02), col, 0.4))
-    P.append(rbox((W * 0.88, (cy1 - cy0) * 0.86, cab_h * 0.7), (0, (cy0 + cy1) / 2, 0.18 + H * 0.5 + cab_h * 0.48), glass, 0.35))
+    P.append(rbox((W * 0.875, (cy1 - cy0) * 1.03, cab_h * 0.62), (0, (cy0 + cy1) / 2, 0.18 + H * 0.5 + cab_h * 0.5), glass, 0.3))
     for s in (-1, 1):
         P.append(rbox((0.16, 0.04, 0.09), (s * W * 0.32, -L / 2 + 0.01, 0.18 + H * 0.33), hl, 0.4))
         P.append(rbox((0.14, 0.04, 0.08), (s * W * 0.34, L / 2 - 0.01, 0.18 + H * 0.35), tl, 0.4))

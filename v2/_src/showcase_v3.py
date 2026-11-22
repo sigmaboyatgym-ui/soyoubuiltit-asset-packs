@@ -60,7 +60,7 @@ elif scene == 'v3_doorbell':
     add(P, 'Porch_Railing', (-1.92, 0.1, dz), rz=90); add(P, 'Porch_Railing', (1.92, 0.1, dz), rz=90); add(P, 'Porch_Roof', (0, -0.11, dz + 2.5))
     add(P, 'Porch_Column', (-1.86, -1.08, dz)); add(P, 'Porch_Column', (1.86, -1.08, dz))
     add(P, 'Porch_Planter', (-1.5, 0.95, dz), lift=0.001); add(P, 'Hedge_Row', (-3.3, -0.4, 0)); add(P, 'Mailbox', (1.4, -4.6, 0))
-    drv = add('real_characters2', 'Delivery_Driver', (0.75, -0.9, dz), rz=200); V.pose(drv, 'shrug'); V.set_expression(drv, 'surprised')
+    drv = add('real_characters2', 'Delivery_Driver', (0.75, -0.9, dz), rz=200); V.pose(drv, 'carry'); V.set_expression(drv, 'surprised'); box = add('real_characters2', 'Parcel_Box', (0.75, -0.9, dz + 1)); V.hold(drv, box)
     pk = add(P, 'Package_Large', (-0.3, 0.12, dz), rz=12, lift=0.001)
     add(P, 'Package_Small', (0.3, 0.35, dz), rz=-8, lift=0.001)
     rac = add('real_animals', 'Raccoon', (0.02, -0.2, dz + 0.001), rz=165); V.pose(rac, 'sit_up')
@@ -71,16 +71,16 @@ elif scene == 'v3_doorbell':
     bpy.context.view_layer.update(); V.gaze(rac, S.camera.location); V.gaze(drv, head_pt(rac))
     world((0.45, 0.5, 0.62), 0.6); sun((62, 0, 205), 1.4, (1.0, 0.72, 0.5), 6); point((-0.85, 1.09, dz + 1.85), 80)
     area((0.2, -0.3, dz + 2.4), (0, -0.4, dz), 140, 2.0, (1, 0.85, 0.7)); area((0.6, 0.6, dz + 1.3), (0.2, -1.0, dz + 0.8), 60, 1.0, (0.9, 0.92, 1.0))
-    CAPTION = 'who ordered the raccoon'; POST = 'doorbell'; SEATED = {('Porch_Roof', 'Porch_Column')}
+    CAPTION = 'who ordered the raccoon'; POST = 'doorbell'; SEATED = {('Porch_Roof', 'Porch_Column'), ('Delivery_Driver', 'Parcel_Box')}
 elif scene == 'v3_husky_kitten':
     L = 'real_livingroom'
     for x in (-2.5, 2.5):
         for y in (0, -5): add(L, 'LR_Floor', (x, y, 0))
     add(L, 'LR_Wall_Window', (0, 2.0, 0)); add(L, 'LR_Wall', (-2.56, 0, 0), rz=90)
     add(L, 'Rug_Persian', (0, 0.25, 0), lift=0.0005)
-    add(L, 'Couch', (0, 1.45, 0)); add(L, 'Floor_Lamp', (1.35, 1.6, 0)); add(L, 'House_Plant', (-1.4, 1.65, 0)); add(L, 'Side_Table_Lamp', (-1.6, 0.6, 0)) if False else None
+    add(L, 'Couch', (0, 1.45, 0)); add(L, 'Floor_Lamp', (1.35, 1.6, 0)); add(L, 'House_Plant', (-1.55, 1.65, 0)); add(L, 'Side_Table_Lamp', (-1.6, 0.6, 0)) if False else None
     add(L, 'Coffee_Table', (0, 0.15, 0.012));
-    hus = add('real_animals', 'Husky', (-0.2, 1.28, 0.472), rz=60); V.pose(hus, 'loaf'); V.set_expression(hus, 'neutral')
+    hus = add('real_animals', 'Husky', (-0.2, 1.28, 0.472), rz=60); V.pose(hus, 'sit'); V.set_expression(hus, 'neutral')
     kit = add('real_animals', 'Kitten', (0.62, 1.22, 0.472), rz=-110); V.pose(kit, 'sit')
     cam((0.3, -0.95, 1.2), (0.1, 1.3, 0.7), lens=28)
     bpy.context.view_layer.update(); V.gaze(hus, S.camera.location); V.gaze(kit, head_pt(hus))
@@ -91,16 +91,16 @@ elif scene == 'v3_bedroom_night':
     for x in (-2, 2):
         for y in (0, -4): add(B, 'KB_Floor', (x, y, 0))
     add(B, 'KB_Wall_Window_Night', (0, 2.0, 0)); add(B, 'KB_Wall_Stars', (-2.06, 0, 0), rz=90)
-    add(B, 'Kid_Bed', (-1.2, 0.88, 0)); add(B, 'Nightstand', (-0.25, 1.65, 0)); add(B, 'Night_Lamp', (-0.25, 1.65, 0.5), lift=0.001)
+    add(B, 'Kid_Bed_Sleeper', (-1.2, 0.88, 0)); add(B, 'Nightstand', (-0.25, 1.65, 0)); add(B, 'Night_Lamp', (-0.25, 1.65, 0.5), lift=0.001)
     add(B, 'Poster_Space', (-2.0 + 0.003, 0.4, 1.2), rz=-90); add(B, 'Rug_Round', (0.5, 0.2, 0), lift=0.0005)
     add(B, 'Toy_Blocks', (0.55, 0.0, 0.012), rz=20); add(B, 'Teddy_Bear', (0.95, 0.55, 0.012), rz=-150); add(B, 'Toy_Truck', (0.2, -0.35, 0.012), rz=35)
     add(B, 'Toy_Chest', (1.3, 1.6, 0)); add(B, 'Kid_Bookshelf', (1.6, 0.4, 0), rz=-90)
-    kid = add('real_characters2', 'Kid_Girl', (-1.2, 0.88 - 0.3, 0.53)); V.pose(kid, 'lie_sleep'); V.set_expression(kid, 'sleep') if 'sleep' in V.expressions(kid) else V.set_expression(kid, 'neutral')
-    cat = add('real_animals', 'Black_Cat', (-0.98, 0.18, 0.532), rz=-25); V.pose(cat, 'sit'); V.set_expression(cat, 'alert')
-    cam((-0.05, -1.05, 1.35), (-0.8, 0.8, 0.65), lens=24)
+    kid = add('real_characters2', 'Kid_Girl', (-1.2, 0.73, 0.502)); V.pose(kid, 'lie_sleep'); add(B, 'Blanket_Over', (-1.2, 0.88 - 0.3, 0.47), lift=0); V.set_expression(kid, 'sleep') if 'sleep' in V.expressions(kid) else V.set_expression(kid, 'neutral')
+    cat = add('real_animals', 'Black_Cat', (-1.0, 0.42, 0.768), rz=-30); V.pose(cat, 'sit'); V.set_expression(cat, 'alert')
+    cam((-0.2, -0.75, 1.42), (-1.0, 0.95, 0.62), lens=24)
     bpy.context.view_layer.update(); V.gaze(cat, S.camera.location)
     world((0.06, 0.08, 0.18), 0.7); sun((60, 0, 200), 0.5, (0.55, 0.65, 1.0), 4); point((-0.25, 1.62, 0.78), 70, (1, 0.72, 0.42)); area((0.0, 1.7, 1.5), (-1.1, 0.4, 0.5), 40, 1.1, (0.55, 0.65, 1.0)); area((0.4, -0.6, 2.2), (-1.0, 0.5, 0.5), 25, 2, (0.5, 0.6, 1.0))
-    CAPTION = "3am and she's watching again"; SEATED = {('Kid_Bed', 'Kid_Girl'), ('Kid_Bed', 'Black_Cat'), ('Nightstand', 'Night_Lamp')}
+    CAPTION = "3am and she's watching again"; SEATED = {('Kid_Bed_Sleeper', 'Kid_Girl'), ('Kid_Bed_Sleeper', 'Black_Cat'), ('Blanket_Over', 'Kid_Girl'), ('Kid_Bed_Sleeper', 'Blanket_Over'), ('Blanket_Over', 'Black_Cat'), ('Nightstand', 'Night_Lamp')}
 bpy.context.view_layer.update()
 ov = asset_overlaps(TOPS)
 ignore = ('Floor', 'Lawn', 'Walkway', 'Wall', 'Rug', 'Deck')

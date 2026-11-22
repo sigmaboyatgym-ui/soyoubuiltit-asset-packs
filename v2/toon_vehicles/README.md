@@ -1,6 +1,6 @@
 # Cartoon low-poly vehicles (v2)
 
-Car, taxi, van, school bus, bicycle, motorcycle, rocket and launch pad. Wheels are separate child objects (`<Vehicle>_Wheel_FL` etc.) for `spin_wheels()`.
+Car, taxi, van, school bus, bicycle, motorcycle, rocket and launch pad, with dark tinted windows. Wheels are separate child objects (`<Vehicle>_Wheel_FL` etc.) for `spin_wheels()`.
 
 Style: Matte flat-shaded cartoon low-poly, same palette and facet style as the v1 `cartoon_lowpoly` packs.
 

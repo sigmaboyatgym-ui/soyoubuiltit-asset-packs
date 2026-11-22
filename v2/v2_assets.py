@@ -347,3 +347,18 @@ def doorbell_overlay(src, dst, stamp='11/21/2026  6:42 PM', label='Front Door', 
     rx = int(W * 0.8); ry = int(H * 0.04); d.ellipse((rx, ry, rx + int(W * 0.03), ry + int(W * 0.03)), fill=(230, 30, 30))
     d.text((rx + int(W * 0.04), ry - 2), 'LIVE', font=f, fill=(240, 240, 240), stroke_width=2, stroke_fill=(0, 0, 0))
     out.save(dst); return dst
+
+def hold(top, prop, bones=('hand.L', 'hand.R'), offset=(0, 0, 0.02), parent_bone='chest'):
+    """Put a prop (e.g. real_characters2 'Parcel_Box') between the character's hands after posing it (try pose 'carry'),
+    and parent it to a bone so it follows. The prop origin is its base centre, so it is lowered by half its height."""
+    bpy.context.view_layer.update()
+    pb = top.pose.bones; mw = top.matrix_world
+    pts = [mw @ ((pb[b].head + pb[b].tail) / 2) for b in bones if b in pb]
+    mid = sum(pts, Vector()) / len(pts)
+    h = max((v.co.z for c in [prop] + list(prop.children_recursive) if c.type == 'MESH' for v in c.data.vertices), default=0.2)
+    prop.location = mid + Vector(offset) - Vector((0, 0, h * prop.scale.z / 2))
+    prop.rotation_euler = (0, 0, top.rotation_euler.z)
+    bpy.context.view_layer.update()
+    wm = prop.matrix_world.copy(); prop.parent = top; prop.parent_type = 'BONE'; prop.parent_bone = parent_bone
+    bpy.context.view_layer.update(); prop.matrix_world = wm
+    return prop

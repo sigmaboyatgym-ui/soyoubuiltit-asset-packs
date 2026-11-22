@@ -44,9 +44,9 @@
   "category": "character",
   "note": "1.78 m; brown uniform polo + shorts with SHIP FAST patch, brown cap, black boots",
   "size_m": [
-   0.522,
-   0.322,
-   1.794
+   0.607,
+   0.361,
+   1.808
   ]
  },
  {
@@ -87,6 +87,16 @@
    0.467,
    0.346,
    1.823
+  ]
+ },
+ {
+  "name": "Parcel_Box",
+  "category": "prop",
+  "note": "30 cm parcel for the Delivery_Driver: V.pose(drv, \"carry\"); V.hold(drv, box) puts it between the hands",
+  "size_m": [
+   0.302,
+   0.242,
+   0.222
   ]
  }
 ]

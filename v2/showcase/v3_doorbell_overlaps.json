@@ -49,6 +49,11 @@
    "Porch_Roof",
    "Porch_Column",
    8
+  ],
+  [
+   "Delivery_Driver",
+   "Parcel_Box",
+   46
   ]
  ],
  "non_floor": []

@@ -53,13 +53,17 @@ for p in me.polygons:
 P = [mel]
 tsimple('Watermelon', P, 'product', 'watermelon 26 cm')
 def banana_bunch():
-    P = []
-    for i in range(4):
-        a = R(-27 + i * 18); pts = [Vector((math.sin(a) * 0.02 * k, -0.09 + k * 0.06, 0.03 + 0.03 * math.sin(k * 0.8))) for k in range(4)]
-        pts = [Matrix.Rotation(a, 3, 'Z') @ p for p in pts]
-        P.append(tube(pts, [0.01, 0.021, 0.022, 0.012], [yel], sides=6, cap=('dome', 'dome')))
-    P.append(cyl(0.008, 0.03, (0, -0.1, 0.035), (R(80), 0, 0), C('#6b4a2a'), 6)); return P
-tsimple('Banana_Bunch', banana_bunch(), 'product', 'bunch of 4 bananas')
+    # 5 crescent bananas fanned from one crown: stalks meet at the crown, bodies arc up, dark tips (5-sided = banana ridges)
+    stalk = C('#8f9e36'); tipc = C('#4a3522'); yel2 = C('#f5c518'); crown = Vector((0, -0.085, 0.032)); P = []
+    for i, ang in enumerate((-30, -15, 0, 15, 30)):
+        a = R(ang); zl = 0.004 * (2 - abs(i - 2))
+        loc = [(0.0, 0.0, 0.0), (0.0, 0.02, 0.003), (0.0, 0.034, 0.006), (0.0, 0.07, 0.008), (0.0, 0.108, 0.016), (0.0, 0.14, 0.032), (0.0, 0.16, 0.05), (0.0, 0.168, 0.06)]
+        pts = [crown + Matrix.Rotation(a, 3, 'Z') @ Vector((x, y, z + zl * (k > 0))) for k, (x, y, z) in enumerate(loc)]
+        P.append(tube(pts, [0.0065, 0.0075, 0.016, 0.021, 0.021, 0.018, 0.011, 0.006], [yel2, stalk, tipc], sides=5, cap=('flat', 'flat'),
+                      mat_fn=lambda ii, j: 1 if ii == 0 else (2 if ii >= 6 else 0)))
+    P.append(ball(1, crown + Vector((0, -0.006, 0.0)), stalk, 6, 4, (0.016, 0.014, 0.013)))
+    P.append(cyl(0.006, 0.026, crown + Vector((0, -0.014, 0.01)), (R(60), 0, 0), C('#6b4a2a'), 6)); return P
+tsimple('Banana_Bunch', banana_bunch(), 'product', 'bunch of 5 bananas, 18 cm')
 def apple(c, col): return [ball(0.042, Vector(c) + Vector((0, 0, 0.04)), col, 12, 8, (1, 1, 0.92))]
 tsimple('Orange', [ball(0.04, (0, 0, 0.04), org, 12, 8)], 'product', 'orange 8 cm')
 # shelf unit (empty) + stocked

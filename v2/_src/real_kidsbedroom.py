@@ -23,6 +23,19 @@ P += [cube((0.96, 1.96, 0.2), (0, 0, 0.4), m=sheet, bevel=0.03, bseg=2), cube((1
       cube((1.07, 0.18, 0.08), (0, 0.44, 0.52), m=blanket, bevel=0.03, bseg=2), cube((0.62, 0.36, 0.12), (0, 0.76, 0.56), m=sheet, bevel=0.05, bseg=2)]
 for s in (-1, 1): P.append(cube((0.03, 1.45, 0.22), (s * 0.545, -0.25, 0.39), m=blanket))
 simple('Kid_Bed', P, 'furniture', 'single bed 1 x 2 m: blanket top z~0.53, pillow at +Y (y~0.76). Lie a cat on it at z=0.53')
+# sleeper variant: bare made bed (sheet on mattress, flat pillow) + a separate rounded blanket that goes OVER a lying character
+P = [cube((1.04, 2.04, 0.2), (0, 0, 0.2), m=pine, bevel=0.01), cube((1.04, 0.06, 0.9), (0, 1.02, 0.55), m=pine, bevel=0.015), cube((1.04, 0.05, 0.5), (0, -1.02, 0.3), m=pine, bevel=0.012)]
+P += [cyl(0.03, 0.12, (sx * 0.48, sy * 0.98, 0.06), m=pine, seg=6) for sx in (-1, 1) for sy in (-1, 1)]
+P += [cube((0.96, 1.96, 0.2), (0, 0, 0.4), m=sheet, bevel=0.03, bseg=2), cube((0.6, 0.34, 0.07), (0, 0.78, 0.535), m=sheet, bevel=0.03, bseg=2)]
+simple('Kid_Bed_Sleeper', P, 'furniture', 'same bed, no blanket: mattress top z=0.50, flat pillow top z=0.57 at y=+0.78. Lay a character in pose lie_sleep at z=0.50 (the pose rests its back on z=0; Kid_Girl: root at bed y-0.15 puts her head on the pillow), then add Blanket_Over')
+bl = []
+prof = [(-0.53, 0.0), (-0.53, 0.06), (-0.5, 0.13), (-0.38, 0.22), (-0.15, 0.27), (0.15, 0.27), (0.38, 0.22), (0.5, 0.13), (0.53, 0.06), (0.53, 0.0)]
+o = extrude_profile([(x, z * 1.15) for x, z in prof], 1.36, blanket)
+bl.append(o)
+for s_ in (-1, 1): bl.append(cube((1.08, 0.08, 0.05), (0, s_ * 0.0, 0), m=blanket) if False else None)
+bl = [b for b in bl if b is not None]
+bl.append(cube((0.8, 0.12, 0.035), (0, 0.66, 0.305), m=sheet, bevel=0.012))
+blo = simple('Blanket_Over', bl, 'decor', 'rounded blanket 1.06 x 1.36 m, 0.31 m high, sheet fold at +Y. Put it on Kid_Bed_Sleeper at bed (x, y-0.3, 0.47) to cover a sleeping kid from the feet to the shoulders')
 P = cabinet(0.45, 0.4, 0.5, white, white, steel, doors=1, drawer=True, toe=0.04)
 simple('Nightstand', P, 'furniture', 'white nightstand, top z=0.5')
 P = [cyl(0.07, 0.02, (0, 0, 0.01), m=yel, seg=10), cyl(0.012, 0.2, (0, 0, 0.12), m=yel, seg=6), cyl(0.12, 0.15, (0, 0, 0.27), m=shade, seg=10, r2=0.08), ball(0.03, (0, 0, 0.23), m=bulb, seg=8, rings=5)]

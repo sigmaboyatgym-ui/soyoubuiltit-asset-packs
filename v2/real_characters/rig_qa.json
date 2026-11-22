@@ -2,42 +2,42 @@
  "Cat_Tabby": {
   "max_edge_stretch": 2.2,
   "min_edge_stretch": 0.37,
-  "poses": 14
+  "poses": 15
  },
  "Cat_Orange": {
   "max_edge_stretch": 2.2,
   "min_edge_stretch": 0.37,
-  "poses": 14
+  "poses": 15
  },
  "Cat_Black": {
   "max_edge_stretch": 2.2,
   "min_edge_stretch": 0.37,
-  "poses": 14
+  "poses": 15
  },
  "Cat_Calico": {
   "max_edge_stretch": 2.2,
   "min_edge_stretch": 0.37,
-  "poses": 14
+  "poses": 15
  },
  "Dog_Golden": {
   "max_edge_stretch": 2.49,
   "min_edge_stretch": 0.18,
-  "poses": 15
+  "poses": 16
  },
  "Woman": {
   "max_edge_stretch": 2.43,
   "min_edge_stretch": 0.16,
-  "poses": 20
+  "poses": 21
  },
  "Man": {
   "max_edge_stretch": 2.5,
   "min_edge_stretch": 0.11,
-  "poses": 20
+  "poses": 21
  },
  "Kid": {
   "max_edge_stretch": 2.51,
-  "min_edge_stretch": 0.12,
-  "poses": 20
+  "min_edge_stretch": 0.21,
+  "poses": 21
  },
  "POV_Legs": {
   "max_edge_stretch": 1.6,

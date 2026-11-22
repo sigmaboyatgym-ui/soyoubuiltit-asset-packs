@@ -50,6 +50,26 @@
   ]
  },
  {
+  "name": "Kid_Bed_Sleeper",
+  "category": "furniture",
+  "note": "same bed, no blanket: mattress top z=0.50, flat pillow top z=0.57 at y=+0.78. Lay a character in pose lie_sleep at z=0.50 (the pose rests its back on z=0; Kid_Girl: root at bed y-0.15 puts her head on the pillow), then add Blanket_Over",
+  "size_m": [
+   1.04,
+   2.095,
+   1.0
+  ]
+ },
+ {
+  "name": "Blanket_Over",
+  "category": "decor",
+  "note": "rounded blanket 1.06 x 1.36 m, 0.31 m high, sheet fold at +Y. Put it on Kid_Bed_Sleeper at bed (x, y-0.3, 0.47) to cover a sleeping kid from the feet to the shoulders",
+  "size_m": [
+   1.06,
+   1.4,
+   0.323
+  ]
+ },
+ {
   "name": "Nightstand",
   "category": "furniture",
   "note": "white nightstand, top z=0.5",

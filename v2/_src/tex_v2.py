@@ -270,6 +270,19 @@ def label(name, bg, fg, text_lines, w=128, h=192, band=None, seed=1):
         d.text((w / 2, h * (0.3 + i * 0.2)), t, font=f, fill=fg, anchor='mm')
     return save(name, np.asarray(im).astype(np.float32) / 255 + grain(1, 0.0, 0)[..., None] if False else np.asarray(im).astype(np.float32) / 255)
 
+def can_label(name, bg, band_c, fg, text, w=224, h=192):
+    # wrap label for a can (UV wraps twice around): big centred word on a light band, coloured top/bottom, gold rims
+    from PIL import ImageFont
+    im = Image.new('RGB', (w, h), bg); d = ImageDraw.Draw(im)
+    d.rectangle([0, int(h * 0.27), w, int(h * 0.73)], fill=band_c)
+    for y in (0.27, 0.73): d.rectangle([0, int(h * y) - 3, w, int(h * y) + 3], fill=(236, 190, 60))
+    fp = '/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf'
+    sz = 80
+    f = ImageFont.truetype(fp, sz)
+    while d.textlength(text, font=f) > w * 0.84: sz -= 2; f = ImageFont.truetype(fp, sz)
+    d.text((w / 2, h * 0.5), text, font=f, fill=fg, anchor='mm')
+    return save(name, np.asarray(im).astype(np.float32) / 255)
+
 def wallpaper(name, a, b, n=256, k=8, seed=321):
     yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) / n
     m = (np.sin(2 * math.pi * xx * k) > 0.85).astype(np.float32) * 0.6
@@ -398,7 +411,7 @@ def toon_tex():
     flat('t_sand', '#e9c38a', 128, 931, 0.04); flat('t_floor_wood', '#d9a46a', 64, 932, 0.03); flat('t_floor_tile', '#e8e4da', 64, 933, 0.02)
     label('t_label_cereal', (240, 90, 60), (255, 236, 90), ['YUM', 'O\'S'], band=(0.65, 0.8, (255, 210, 60)))
     label('t_label_milk', (250, 250, 246), (60, 120, 220), ['MILK'], band=(0.7, 0.85, (90, 160, 240)))
-    label('t_label_soup', (220, 60, 60), (255, 255, 255), ['SOUP'], band=(0.6, 0.75, (255, 255, 255)))
+    can_label('t_label_soup', (206, 40, 40), (255, 252, 244), (200, 30, 30), 'SOUP')
     label('t_label_beans', (90, 160, 90), (255, 255, 230), ['BEAN'], band=(0.6, 0.75, (255, 220, 90)))
     label('t_label_chips', (250, 200, 50), (220, 60, 40), ['CHIP', 'S!'], band=(0.62, 0.78, (220, 60, 40)))
     label('t_label_soda', (60, 140, 230), (255, 255, 255), ['FIZZ'], band=(0.62, 0.74, (255, 255, 255)))

@@ -1,6 +1,6 @@
 # Cartoon low-poly grocery store (v2)
 
-Floor, wall, shelving, products, produce, checkout, carts and signs.
+Floor, wall, shelving, products (SOUP can label, 5-banana bunch), produce, checkout, carts and signs.
 
 Style: Matte flat-shaded cartoon low-poly, same palette and facet style as the v1 `cartoon_lowpoly` packs.
 
@@ -20,7 +20,7 @@ Style: Matte flat-shaded cartoon low-poly, same palette and facet style as the v
 | Chips_Bag | product | 0.20 x 0.07 x 0.27 | chips bag 26 cm |
 | Soda_Bottle | product | 0.08 x 0.09 x 0.29 | soda bottle 30 cm |
 | Watermelon | product | 0.26 x 0.26 x 0.20 | watermelon 26 cm |
-| Banana_Bunch | product | 0.10 x 0.22 x 0.06 | bunch of 4 bananas |
+| Banana_Bunch | product | 0.18 x 0.20 x 0.09 | bunch of 5 bananas, 18 cm |
 | Orange | product | 0.08 x 0.08 x 0.08 | orange 8 cm |
 | Shelf_Unit | furniture | 1.24 x 0.46 x 2.00 | 1.2 x 0.45 x 2 m gondola shelf (empty, 4 levels at z 0.09/0.51/0.93/1.35) |
 | Shelf_Stocked | furniture | 1.24 x 0.46 x 2.00 | same shelf fully stocked (cereal, cans, milk, chips) |

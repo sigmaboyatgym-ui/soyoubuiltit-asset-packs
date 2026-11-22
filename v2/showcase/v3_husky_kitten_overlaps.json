@@ -47,20 +47,9 @@
   ],
   [
    "Couch",
-   "House_Plant",
-   2
-  ],
-  [
-   "Couch",
    "Husky",
-   19
+   8
   ]
  ],
- "non_floor": [
-  [
-   "Couch",
-   "House_Plant",
-   2
-  ]
- ]
+ "non_floor": []
 }

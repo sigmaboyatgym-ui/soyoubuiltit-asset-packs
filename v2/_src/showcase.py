@@ -39,8 +39,8 @@ if scene == 'real_kitchen_cat':
     add(K, 'Paper_Towel_Holder', (0.35, cy + 0.2, top), lift=0.002); add(K, 'Knife_Block', (-1.03, cy + 0.2, top), lift=0.002)
     add(K, 'Upper_Cabinet', (-1.0, 1.5 - 0.212 - 0.19, 1.45)); add(K, 'Kettle', (0.52, cy + 0.12, top), lift=0.002)
     mug = add(K, 'Mug', (0.16, cy - 0.25, top), rz=20, lift=0.002)
-    cat = add('real_characters', 'Cat_Tabby', (-0.22, cy - 0.06, top + 0.002), rz=90)
-    V.pose(cat, 'swipe'); V.set_expression(cat, 'judging')
+    cat = add('real_characters', 'Cat_Tabby', (-0.16, cy - 0.04, top + 0.002), rz=58)
+    V.pose(cat, 'crouch_swipe'); V.set_expression(cat, 'judging')
     cat2 = add('real_characters', 'Cat_Orange', (0.35, cy - 0.85, 0), rz=25); V.pose(cat2, 'sit')
     cam((0.75, -1.05, 1.3), (-0.05, cy - 0.1, 0.85), lens=24)
     bpy.context.view_layer.update(); V.gaze(cat, mug.matrix_world.translation + Vector((0, 0, 0.05))); V.gaze(cat2, cat.matrix_world.translation + Vector((0, 0, 0.2)))
@@ -81,7 +81,7 @@ elif scene == 'toon_classroom':
     gi = {kb.vertex_groups[g].index for g in ('thigh.L', 'thigh.R') if g in kb.vertex_groups}
     tz = min((kb.matrix_world @ me.vertices[v.index].co).z for v in kb.data.vertices if any(x.group in gi and x.weight > 0.5 for x in v.groups))
     kid.location.z += 0.462 - tz + 0.004
-    cam((-0.3, -2.6, 1.45), (-1.0, 1.34, 1.05), lens=20)
+    cam((-0.35, -2.5, 1.32), (-0.75, 1.34, 0.78), lens=22)
     bpy.context.view_layer.update(); V.gaze(bro, rob.matrix_world.translation + Vector((0, 0, 1.3))); V.gaze(rob, bro.matrix_world.translation + Vector((0, 0, 1.55))); V.gaze(kid, bro.matrix_world.translation + Vector((0, 0, 1.5)))
     world((0.92, 0.9, 0.86), 0.9); sun((50, 0, 200), 2.4); area((0, -1, 2.9), (0, 1.5, 0.8), 400, 4)
 elif scene == 'toon_desert':

@@ -1,6 +1,6 @@
 # Cartoon low-poly classroom (v2)
 
-Floor, walls, chalkboard, desks, chairs, bookshelf and school props.
+Floor, walls, chalkboard, desks, chairs, bookshelf and school props (blue/red Paper_Airplane).
 
 Style: Matte flat-shaded cartoon low-poly, same palette and facet style as the v1 `cartoon_lowpoly` packs.
 
@@ -27,7 +27,7 @@ Style: Matte flat-shaded cartoon low-poly, same palette and facet style as the v
 | Bunting_Banner | wall | 2.40 x 0.01 x 0.28 | 2.4 m triangle bunting |
 | Trash_Can | prop | 0.36 x 0.35 x 0.40 | 0.4 m classroom bin |
 | Crayon_Box | prop | 0.12 x 0.03 x 0.14 | box of 8 crayons |
-| Paper_Airplane | prop | 0.16 x 0.22 x 0.03 | paper airplane, nose -Y |
+| Paper_Airplane | prop | 0.17 x 0.22 x 0.05 | blue paper airplane with red stripes, nose -Y |
 | Ruler | prop | 0.30 x 0.03 x 0.01 | 30 cm ruler |
 | Backpack | prop | 0.30 x 0.26 x 0.40 | red school backpack 0.4 m |
 | Art_Poster | wall | 0.64 x 0.03 x 0.84 | 0.6 x 0.8 m kids drawing poster |

@@ -1,6 +1,6 @@
 # Cartoon low-poly characters (v2)
 
-Built with the v1 character builder (same Brother and Robot designs), plus Teacher, Kid_Student and Shopkeeper. Rigid faceted parts on bones, face shape keys.
+Built with the v1 character builder (same Brother and Robot designs), plus Teacher (visible bun), Kid_Student (child proportions: bigger head, shorter limbs, full back hair) and Shopkeeper. Rigid faceted parts on bones, face shape keys.
 
 Style: Matte flat-shaded cartoon low-poly, same palette and facet style as the v1 `cartoon_lowpoly` packs.
 
@@ -11,8 +11,8 @@ Style: Matte flat-shaded cartoon low-poly, same palette and facet style as the v
 | Asset | Category | Size W x D x H (m) | Notes |
 |---|---|---|---|
 | Brother | character | 0.84 x 0.61 x 1.95 | hero: red hoodie, messy hair (same design as v1 / the balloon + coffee videos) |
-| Teacher | character | 0.84 x 0.63 x 1.98 | teacher: teal cardigan, glasses, hair bun |
-| Kid_Student | character | 0.61 x 0.53 x 1.40 | kid (~1.34 m): yellow tee, green backpack |
+| Teacher | character | 0.84 x 0.74 x 2.05 | teacher: teal cardigan, glasses, hair bun |
+| Kid_Student | character | 0.59 x 0.58 x 1.40 | kid (~1.34 m): yellow tee, green backpack |
 | Shopkeeper | character | 0.84 x 0.61 x 1.91 | shopkeeper: white shirt, blue apron, mustache |
 | Robot | character | 1.30 x 0.71 x 1.80 | yellow construction robot with hard hat (v1 design, calm by default); Robot_SteamPuff child = optional steam (hide/show) |
 

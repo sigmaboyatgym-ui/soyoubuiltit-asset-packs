@@ -16,7 +16,7 @@ part2 = src[src.index("def robot("):src.index("rarm, rbody, rpuff = robot")]
 # polish hooks inside the v1 builder: extra parts + a bun hairstyle
 part1 = part1.replace("    body = join(P, name + '_Mesh', origin=None)\n    # shape keys",
                       "    for fn in st.get('extras', []): P.extend(fn(st))\n    body = join(P, name + '_Mesh', origin=None)\n    # shape keys", 1)
-part1 = part1.replace("    elif hs == 'short':", "    elif hs == 'bun':\n        hair_clumps(P, hair, 24, 0.09, 0.12, 25, 21, flat=0.75)\n        for i, x in enumerate((-0.17, -0.06, 0.06, 0.17)): A(ico(0.095, (x, -0.13, 1.84 - abs(x) * 0.3), hair, 1, (1.1, 0.85, 0.7), vg='head'))\n        A(ico(0.12, (0, 0.17, 1.88), hair, 1, (1, 1, 0.85), vg='head'))\n    elif hs == 'short':", 1)
+part1 = part1.replace("    elif hs == 'short':", "    elif hs == 'bun':\n        hair_clumps(P, hair, 24, 0.09, 0.12, 25, 21, flat=0.75)\n        for i, x in enumerate((-0.17, -0.06, 0.06, 0.17)): A(ico(0.095, (x, -0.13, 1.84 - abs(x) * 0.3), hair, 1, (1.1, 0.85, 0.7), vg='head'))\n        A(ico(0.16, (0, 0.25, 1.9), hair, 2, (1.05, 1, 0.92), vg='head')); A(torus(0.12, 0.03, (0, 0.2, 1.85), (math.radians(-50), 0, 0), hair, 10, 4, vg='head'))\n    elif hs == 'messy_full':\n        hair_clumps(P, hair, 26, 0.09, 0.13, 25, 3)\n        hair_clumps(P, hair, 30, 0.1, 0.14, -30, 11, front_cut=0.06, rad=0.28)\n        for i, x in enumerate((-0.17, -0.06, 0.06, 0.16)): A(ico(0.1, (x, -0.13, 1.85 - abs(x) * 0.3), hair, 1, (1.1, 0.9, 0.75), vg='head'))\n    elif hs == 'short':", 1)
 ns = dict(vars(lplib)); ns['json'] = json; ns['random'] = random; ns['math'] = math
 exec(part1, ns); exec(part2, ns)
 mat, cube, cyl, ball, ico, torus = ns['mat'], ns['cube'], ns['cyl'], ns['ball'], ns['ico'], ns['torus']
@@ -86,7 +86,7 @@ CAST = [
                      shoe_name='TFlats', shoe=(0.25, 0.08, 0.06), sole=(0.12, 0.05, 0.04), hair_name='THair_Auburn', hair=(0.25, 0.07, 0.03), hair_style='bun', top_style='jacket',
                      extras=[glasses]), 1.0, 'teacher: teal cardigan, glasses, hair bun'),
     ('Kid_Student', dict(skin_name='KSkin', skin=(0.95, 0.7, 0.52), top_name='KTee_Yellow', top=(0.9, 0.6, 0.03), pants_name='KShorts', pants=(0.1, 0.25, 0.55),
-                         shoe_name='KSneaker', shoe=(0.8, 0.08, 0.06), sole=(0.95, 0.95, 0.95), hair_name='KHair_Black', hair=(0.015, 0.012, 0.012), hair_style='messy',
+                         shoe_name='KSneaker', shoe=(0.8, 0.08, 0.06), sole=(0.95, 0.95, 0.95), hair_name='KHair_Black', hair=(0.015, 0.012, 0.012), hair_style='messy_full',
                          top_style='tee', short_sleeve=True, extras=[backpack]), 0.72, 'kid (~1.34 m): yellow tee, green backpack'),
     ('Shopkeeper', dict(skin_name='SSkin', skin=(0.62, 0.4, 0.27), top_name='SShirt_White', top=(0.85, 0.84, 0.8), pants_name='SPants_Brown', pants=(0.22, 0.14, 0.08),
                         shoe_name='SShoe', shoe=(0.12, 0.08, 0.06), sole=(0.06, 0.04, 0.03), hair_name='SHair', hair=(0.1, 0.06, 0.03), hair_style='short', top_style='shirt',
@@ -97,6 +97,32 @@ def scale_rig(arm, body, k):
     bpy.context.view_layer.objects.active = arm; bpy.ops.object.mode_set(mode='EDIT')
     for eb in arm.data.edit_bones: eb.head *= k; eb.tail *= k
     bpy.ops.object.mode_set(mode='OBJECT')
+def child_reshape(arm, body, head_k=1.15, leg_k=0.8, arm_k=0.86):
+    # v1 builder makes adults; a kid gets a bigger head and shorter legs/arms (same parts, same faceted look)
+    drop = (0.62 - 0.06) * (1 - leg_k)
+    def leg(p): return Vector((p.x, p.y, p.z if p.z <= 0.06 else 0.06 + (p.z - 0.06) * leg_k))
+    def f(p, g):
+        p = Vector(p)
+        if g.startswith(('thigh', 'shin')) or (g in ('hips', 'root') and p.z < 0.62): return leg(p)
+        if g == 'head': p = Vector((0, 0, 1.22)) + (p - Vector((0, 0, 1.22))) * head_k
+        elif g.startswith(('upperarm', 'forearm')):
+            S = Vector((0.27 if g.endswith('L') else -0.27, 0, 1.14)); p = S + (p - S) * arm_k
+        return Vector((p.x, p.y, p.z - drop)) if p.z > 0.06 else p
+    names = {vg.index: vg.name for vg in body.vertex_groups}
+    grp = []
+    for v in body.data.vertices:
+        gs = [(g.weight, names[g.group]) for g in v.groups if g.group in names]
+        grp.append(max(gs)[1] if gs else 'spine')
+    me = body.data
+    if me.shape_keys:
+        for kb in me.shape_keys.key_blocks:
+            for i, d in enumerate(kb.data): d.co = f(d.co, grp[i])
+    for i, v in enumerate(me.vertices): v.co = f(v.co, grp[i])
+    bpy.context.view_layer.objects.active = arm; bpy.ops.object.mode_set(mode='EDIT')
+    for eb in arm.data.edit_bones:
+        g = eb.name; eb.head = f(eb.head, g if g != 'head' else 'spine'); eb.tail = f(eb.tail, g)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    return 1.22 - drop + 0.64 * head_k
 def matte_all():
     for m in bpy.data.materials:
         if not m.use_nodes: continue
@@ -109,8 +135,10 @@ def matte_all():
 chars = {}
 for n, st, k, note in CAST:
     arm, body = ns['humanoid'](n, st)
+    hgt = 1.86
+    if n == 'Kid_Student': hgt = child_reshape(arm, body)
     if k != 1.0: scale_rig(arm, body, k)
-    arm['expressions'] = json.dumps(HP); arm['poses'] = json.dumps(HUMAN_POSES); arm['rp_kind'] = 'human'; arm['height_m'] = round(1.86 * k, 2)
+    arm['expressions'] = json.dumps(HP); arm['poses'] = json.dumps(HUMAN_POSES); arm['rp_kind'] = 'human'; arm['height_m'] = round(hgt * k, 2)
     arm['walk'] = json.dumps({'frames': 24, 'stride_m': round(0.9 * k, 2), 'amp': 26, 'phase': {'L': 0, 'R': 0.5}, 'bob': 0.02})
     ground_presets(arm, body); register(n, arm, 'character', note); chars[n] = (arm, body)
 rarm, rbody, rpuff = ns['robot']('Robot')

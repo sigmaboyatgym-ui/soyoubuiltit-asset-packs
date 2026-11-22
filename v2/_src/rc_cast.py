@@ -86,13 +86,22 @@ def rig_qa(chars, path):
     json.dump(qa, open(path, 'w'), indent=1); print('RIGQA', qa); return qa
 
 # ---------------- extras (hats, glasses, uniform bits) for human(P['extras']) ----------------
+def _fit(o, ia=0, ib=2):
+    me = o.data; vs = [v.co for v in me.vertices]; a0 = min(v[ia] for v in vs); a1 = max(v[ia] for v in vs); b0 = min(v[ib] for v in vs); b1 = max(v[ib] for v in vs)
+    ul = me.uv_layers.active.data
+    for p in me.polygons:
+        for li in p.loop_indices:
+            c = me.vertices[me.loops[li].vertex_index].co; ul[li].uv = ((c[ia] - a0) / max(1e-6, a1 - a0), (c[ib] - b0) / max(1e-6, b1 - b0))
+    return o
+
 def x_cap(m, brim_m=None, logo=None):
     def f(E):
         hc, ax = E['head_c'], E['axes']; out = []
-        out.append(ball(1, hc + Vector((0, ax.y * 0.04, ax.z * 0.12)), m, 14, 8, (ax.x * 1.16, ax.y * 1.14, ax.z * 0.98), half=True, vg='head'))
-        b = cyl(1, 0.006, hc + Vector((0, -ax.y * 1.02, ax.z * 0.2)), m=brim_m or m, seg=14, scale=(ax.x * 0.92, ax.y * 0.7, 1), vg='head')
-        out.append(b)
-        if logo: out.append(cube((ax.x * 0.5, 0.004, ax.z * 0.22), hc + Vector((0, -ax.y * 1.1, ax.z * 0.52)), m=logo, vg='head'))
+        out.append(ball(1, hc + Vector((0, ax.y * 0.04, ax.z * 0.3)), m, 14, 8, (ax.x * 1.13, ax.y * 1.13, ax.z * 0.86), half=True, vg='head'))
+        out.append(lathe([(0, 0), (ax.x * 1.13, 0), (ax.x * 1.13, ax.z * 0.06), (0, ax.z * 0.06)], m, 14, loc=(hc.x, hc.y + ax.y * 0.04, hc.z + ax.z * 0.27), scale=(1, ax.y / ax.x, 1), vg='head'))
+        b = cyl(1, 0.008, hc + Vector((0, -ax.y * 1.12, ax.z * 0.27)), m=brim_m or m, seg=14, scale=(ax.x * 0.88, ax.y * 0.62, 1), rot=(R(-12), 0, 0), vg='head')
+        out.append(b); out.append(ball(ax.x * 0.1, hc + Vector((0, ax.y * 0.04, ax.z * 1.15)), m, 6, 4, vg='head'))
+        if logo: out.append(_fit(cube((ax.x * 0.55, 0.004, ax.z * 0.26), hc + Vector((0, -ax.y * 1.07, ax.z * 0.55)), rot=(R(-14), 0, 0), m=logo, vg='head')))
         return out
     return f
 
@@ -136,7 +145,7 @@ def x_chest_patch(m, side=1, size=(0.06, 0.07), zf=0.865, depth_k=1.0):
     def f(E):
         Z, tor, w = E['Z'], E['tor'], E['w']
         row = min(tor, key=lambda r: abs(r[0] - zf)); d = row[2] * depth_k
-        return [cube((size[0], 0.006, size[1]), (side * row[1] * 0.42, row[3] - d * 0.93 - 0.004, Z(zf)), m=m, vg='chest')]
+        return [_fit(cube((size[0], 0.006, size[1]), (side * row[1] * 0.42, row[3] - d * 0.93 - 0.004, Z(zf)), m=m, vg='chest'))]
     return f
 
 def x_apron(m):

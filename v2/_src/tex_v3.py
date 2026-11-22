@@ -268,19 +268,19 @@ def characters_v3():
 
 def cast2():
     # skins (limbs) + faces
-    S = {'teen': (222, 180, 150), 'girl': (238, 204, 180), 'grandma': (230, 196, 176), 'driver': (150, 104, 74), 'officer': (196, 150, 112),
+    S = {'teen': (222, 180, 150), 'girl': (238, 204, 180), 'grandma': (230, 196, 176), 'driver': (196, 144, 106), 'officer': (196, 150, 112),
          'toddler': (240, 206, 182), 'marcus': (104, 70, 52), 'mei': (232, 200, 168), 'tasha': (128, 86, 60)}
     for k, rgb in S.items(): MT.skin(f'v3_skin_{k}', rgb, seed=hash(k) % 97)
     face_v3('v3_face_teen', S['teen'], seed=31, blush=0.12, lip=(186, 124, 112), lip_amt=0.35, freckles=0.003, contour=0.8)
     face_v3('v3_face_girl', S['girl'], seed=32, blush=0.22, lip=(210, 136, 126), lip_amt=0.4, contour=0.5)
     face_v3('v3_face_grandma', S['grandma'], seed=33, blush=0.16, lip=(176, 112, 108), lip_amt=0.45, age=1.0, brow=(190, 186, 180), brow_amt=0.3)
-    face_v3('v3_face_driver', S['driver'], seed=34, blush=0.04, lip=(120, 76, 66), lip_amt=0.35, stubble=0.1, contour=1.1)
+    face_v3('v3_face_driver', S['driver'], seed=34, blush=0.08, lip=(160, 102, 88), lip_amt=0.35, stubble=0.35, contour=1.0)
     face_v3('v3_face_officer', S['officer'], seed=35, blush=0.05, lip=(160, 106, 92), lip_amt=0.3, stubble=0.15, contour=1.0)
     face_v3('v3_face_toddler', S['toddler'], seed=36, blush=0.28, lip=(214, 140, 130), lip_amt=0.45, contour=0.35)
     face_v3('v3_face_marcus', S['marcus'], seed=37, blush=0.0, lip=(96, 60, 52), lip_amt=0.35, beard=(26, 20, 18), stubble=0.95, contour=1.1)
     face_v3('v3_face_mei', S['mei'], seed=38, blush=0.12, lip=(188, 106, 104), lip_amt=0.55, brow=(30, 24, 22), brow_amt=0.35, liner=0.45)
     face_v3('v3_face_tasha', S['tasha'], seed=39, blush=0.05, lip=(118, 70, 64), lip_amt=0.5, liner=0.35, contour=1.1)
-    for k, lip in (('teen', (184, 124, 112)), ('girl', (204, 132, 122)), ('grandma', (172, 112, 108)), ('driver', (110, 70, 62)), ('officer', (150, 100, 88)),
+    for k, lip in (('teen', (184, 124, 112)), ('girl', (204, 132, 122)), ('grandma', (172, 112, 108)), ('driver', (158, 100, 86)), ('officer', (150, 100, 88)),
                    ('toddler', (210, 138, 128)), ('marcus', (92, 58, 50)), ('mei', (176, 98, 98)), ('tasha', (110, 64, 58))):
         MT.plastic(f'v3_lip_{k}', lip, seed=hash(k) % 50)
     # hair
@@ -291,7 +291,7 @@ def cast2():
     knit('v3_hoodie_navy', (44, 52, 78), seed=51, amt=0.06); MT.fabric('v3_joggers', (58, 58, 62), seed=52, folds=0.2)
     knit('v3_tee_pink', (226, 132, 160), seed=53, rib=36, amt=0.05); MT.fabric('v3_leggings_purple', (96, 70, 130), seed=54)
     knit('v3_cardigan_lav', (150, 136, 176), seed=55, rib=20, amt=0.14); MT.fabric('v3_slacks_beige', (176, 160, 132), seed=56)
-    MT.fabric('v3_uniform_brown', (108, 76, 48), seed=57, folds=0.15); MT.fabric('v3_shorts_brown', (96, 68, 44), seed=58)
+    knit('v3_uniform_brown', (74, 52, 34), seed=57, rib=40, amt=0.05); MT.fabric('v3_shorts_brown', (84, 60, 40), seed=58, folds=0.2)
     MT.fabric('v3_police_navy', (30, 38, 62), seed=59, folds=0.15); MT.fabric('v3_police_pants', (24, 28, 44), seed=60, folds=0.2)
     knit('v3_tee_yellow', (236, 200, 70), seed=61, rib=30, amt=0.05); MT.denim('v3_denim_light', (100, 128, 170))
     plaid('v3_flannel_red', (150, 38, 34), (70, 20, 20), (24, 22, 22)); MT.fabric('v3_blazer_navy', (40, 46, 70), seed=62, folds=0.12)
@@ -299,9 +299,9 @@ def cast2():
     sole_tex('v3_shoe_brown', (100, 66, 40), (60, 40, 26), frac=0.2); sole_tex('v3_boot_black', (28, 26, 26), (16, 16, 16), frac=0.25)
     sole_tex('v3_sneaker_blue', (60, 100, 170), (232, 230, 226)); sole_tex('v3_sneaker_pink', (230, 150, 176), (240, 236, 232))
     sole_tex('v3_sneaker_black', (40, 40, 44), (236, 234, 230)); sole_tex('v3_shoe_toddler', (230, 90, 70), (240, 236, 230), frac=0.3)
-    MT.fabric('v3_sock_black', (34, 34, 36), seed=65); MT.plastic('v3_cap_brown', (96, 66, 40), seed=66); MT.plastic('v3_badge_gold', (196, 160, 70), seed=67)
+    MT.fabric('v3_sock_black', (34, 34, 36), seed=65); MT.fabric('v3_cap_brown', (66, 46, 30), seed=66); MT.plastic('v3_badge_gold', (196, 160, 70), seed=67)
     MT.plastic('v3_police_band', (20, 20, 22), seed=68); MT.plastic('v3_leather_black', (24, 22, 22), seed=69); MT.plastic('v3_frame_dark', (40, 32, 28), seed=70)
-    text_label('v3_logo_ship', (108, 76, 48), (236, 196, 80), ['SHIP', 'FAST'], w=128, h=96, sizes=[40, 22])
+    text_label('v3_logo_ship', (74, 52, 34), (236, 196, 80), ['SHIP', 'FAST'], w=128, h=96, sizes=[40, 22])
     text_label('v3_patch_police', (30, 38, 62), (220, 200, 120), ['POLICE'], w=128, h=64, sizes=[26])
 
 

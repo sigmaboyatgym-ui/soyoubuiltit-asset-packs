@@ -1,12 +1,12 @@
 # Realistic low-poly kid's bedroom (v2)
 
-Kid bed, nightstand + lamp, desk + chair, toy chest, blocks, ball, truck, teddy bear, posters, low bookshelf, round play rug, star wallpaper and a night window.
+Kid bed, Kid_Bed_Sleeper + Blanket_Over (lay a character in pose lie_sleep under the blanket), nightstand + lamp, desk + chair, toy chest, blocks, ball, truck, teddy bear, posters, low bookshelf, round play rug, star wallpaper and a night window.
 
 Style: PS1/early-Sims realistic low-poly: faceted geometry, photo-like textures with Closest (pixel) filtering.
 
 ![preview](preview_real_kidsbedroom.png)
 
-**20 assets.** Files: `real_kidsbedroom.blend` (one collection per asset, marked as assets), `real_kidsbedroom.glb` (all), `glb/<Asset>.glb` (one per asset), `assets.json` (sizes and notes).
+**22 assets.** Files: `real_kidsbedroom.blend` (one collection per asset, marked as assets), `real_kidsbedroom.glb` (all), `glb/<Asset>.glb` (one per asset), `assets.json` (sizes and notes).
 
 | Asset | Category | Size W x D x H (m) | Notes |
 |---|---|---|---|
@@ -15,6 +15,8 @@ Style: PS1/early-Sims realistic low-poly: faceted geometry, photo-like textures 
 | KB_Wall_Stars | structure | 4.00 x 0.14 x 2.50 | 4 m star-wallpaper wall |
 | KB_Wall_Window_Night | structure | 4.00 x 0.23 x 2.50 | 4 m wall with night window (dark glass, moon glow), blue curtains |
 | Kid_Bed | furniture | 1.12 x 2.10 x 1.00 | single bed 1 x 2 m: blanket top z~0.53, pillow at +Y (y~0.76). Lie a cat on it at z=0.53 |
+| Kid_Bed_Sleeper | furniture | 1.04 x 2.10 x 1.00 | same bed, no blanket: mattress top z=0.50, flat pillow top z=0.57 at y=+0.78. Lay a character (pose lie_sleep, root at z=0.572) with the head on the pillow, then add Blanket_Over |
+| Blanket_Over | decor | 1.06 x 1.40 x 0.32 | rounded blanket 1.06 x 1.36 m, 0.31 m high, sheet fold at +Y. Put it on Kid_Bed_Sleeper at bed (x, y-0.3, 0.47) to cover a sleeping kid from the feet to the shoulders |
 | Nightstand | furniture | 0.45 x 0.42 x 0.50 | white nightstand, top z=0.5 |
 | Night_Lamp | lighting | 0.23 x 0.24 x 0.34 | kid lamp 0.35 m; warm emissive bulb at z=0.23 (add a point light there) |
 | Kid_Desk | furniture | 1.10 x 0.55 x 0.92 | 1.1 m kid desk with drawing paper + pencil cup, top z=0.715 |

@@ -7,7 +7,7 @@
   ],
   [
    "KB_Floor",
-   "Kid_Bed",
+   "Kid_Bed_Sleeper",
    24
   ],
   [
@@ -36,9 +36,14 @@
    16
   ],
   [
-   "Kid_Bed",
+   "Kid_Bed_Sleeper",
    "Kid_Girl",
-   138
+   12
+  ],
+  [
+   "Kid_Bed_Sleeper",
+   "Blanket_Over",
+   27
   ],
   [
    "Rug_Round",
@@ -54,6 +59,11 @@
    "Rug_Round",
    "Toy_Truck",
    16
+  ],
+  [
+   "Kid_Girl",
+   "Blanket_Over",
+   92
   ]
  ],
  "non_floor": []

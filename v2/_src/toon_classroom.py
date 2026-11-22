@@ -67,10 +67,14 @@ P = [lathe([(0, 0), (0.15, 0), (0.18, 0.4), (0.17, 0.4), (0.14, 0.01), (0, 0.01)
 tsimple('Trash_Can', P, 'prop', '0.4 m classroom bin')
 P = [rbox((0.12, 0.03, 0.09), (0, 0, 0.045), yel, 0.2)] + [cyl(0.005, 0.1, (-0.045 + i * 0.013, 0, 0.09), m=C(cols[i % 6]), seg=6) for i in range(8)]
 tsimple('Crayon_Box', P, 'prop', 'box of 8 crayons')
-P = [poly([(0, -0.12, 0), (0.08, 0.1, 0), (0, 0.06, 0.0), (-0.08, 0.1, 0)], [(0, 1, 2), (0, 2, 3)], wht, solidify=0.002),
-     poly([(0, -0.12, 0), (0, 0.06, 0), (0, 0.1, -0.03)], [(0, 1, 2)], wht, solidify=0.002)]
+pa = C('#4f9be0'); pk = C('#2a5f9e'); ps = C('#e0473f')
+P = []
+for s_ in (1, -1):  # two wings with a dihedral (tips up) so they catch light differently, red racing stripe on each
+    P.append(poly([(0, -0.12, 0), (s_ * 0.085, 0.1, 0.014), (0, 0.1, 0.0)], [(0, 1, 2)], pa, solidify=0.002))
+    P.append(poly([(s_ * 0.012, -0.04, 0.0038), (s_ * 0.022, -0.04, 0.0054), (s_ * 0.05, 0.1, 0.01005), (s_ * 0.036, 0.1, 0.0077)], [(0, 1, 2, 3)], ps, solidify=0.001))
+P.append(poly([(0, -0.12, -0.001), (0, 0.1, -0.001), (0, 0.1, -0.034)], [(0, 1, 2)], pk, solidify=0.003))
 for p_ in P: p_.data.transform(Matrix.Translation((0, 0, 0.032)))
-tsimple('Paper_Airplane', P, 'prop', 'paper airplane, nose -Y')
+tsimple('Paper_Airplane', P, 'prop', 'blue paper airplane with red stripes, nose -Y')
 P = [rbox((0.3, 0.03, 0.004), (0, 0, 0.002), C('#f6d36b'), 0.3)] + [cube((0.001, 0.008 if i % 5 else 0.014, 0.001), (-0.145 + i * 0.01, -0.011, 0.0045), m=blk) for i in range(30)]
 tsimple('Ruler', P, 'prop', '30 cm ruler')
 P = [rbox((0.3, 0.14, 0.4), (0, 0, 0.2), C('#e0473f'), 0.3), rbox((0.22, 0.05, 0.18), (0, -0.09, 0.13), C('#b8362f'), 0.3)]

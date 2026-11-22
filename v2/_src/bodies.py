@@ -31,8 +31,10 @@ HUMAN_POSES = {
     'sit_floor': {'thigh.L': (-80, 0, -28), 'thigh.R': (-80, 0, 28), 'shin.L': (100, 0, 45), 'shin.R': (100, 0, -45),
                   'upperarm.L': (-20, -10, 0), 'upperarm.R': (-20, 10, 0), 'forearm.L': (-40, 0, 0), 'forearm.R': (-40, 0, 0), 'spine': (10, 0, 0)},
     'lie_back': {'root': {'rot': (-90, 0, 0)}, 'upperarm.L': (0, -14, 0), 'upperarm.R': (0, 14, 0), 'head': (-8, 0, 0)},
-    'lie_sleep': {'root': {'rot': (-90, 0, 0)}, 'upperarm.L': (-150, 0, -10), 'forearm.L': (-50, 0, 0), 'upperarm.R': (0, 10, 0),
-                  'thigh.R': (-28, 0, 0), 'shin.R': (40, 0, 0), 'head': (0, 0, 18)},
+    'lie_sleep': {'root': {'rot': (-90, 0, 0)}, 'upperarm.L': (-4, -7, 0), 'forearm.L': (-12, 0, 0), 'upperarm.R': (-14, 4, 0), 'forearm.R': (-20, -70, 0),
+                  'thigh.L': (0, 0, -2), 'thigh.R': (-2, 0, 3), 'shin.R': (4, 0, 0), 'foot.L': (18, 0, 0), 'foot.R': (18, 0, 0), 'head': (4, 0, 14), 'neck': (2, 0, 4)},
+    'carry': {'upperarm.L': (-24, 0, 0), 'upperarm.R': (-24, 0, 0), 'forearm.L': (-56, 0, -16), 'forearm.R': (-56, 0, 16), 'hand.L': (0, 0, -20), 'hand.R': (0, 0, 20),
+              'spine': (-3, 0, 0), 'head': (4, 0, 0)},
     'hold_phone': {'upperarm.R': (-30, 6, -8), 'forearm.R': (-95, 0, 18), 'hand.R': (0, 0, 0), 'head': (16, 0, 0), 'neck': (8, 0, 0)},
     'point': {'upperarm.R': (-85, 0, 4), 'forearm.R': (-6, 0, 0), 'head': (0, 0, -6)},
     'wave': {'upperarm.R': (0, 128, 0), 'forearm.R': (0, 32, 0), 'hand.R': (0, 8, 0), 'chest': (0, 4, 0), 'head': (0, 0, -4)},
@@ -145,14 +147,20 @@ def human(name, P):
         # foot / shoe
         fx = s * hipx * 0.92
         sw = 0.047 * legk * (1.3 if toonish else 1); shh = 0.038 * legk * (1.35 if toonish else 1); fl = 0.135 * legk * (1.25 if toonish else 1)
-        if P.get('feet', 'shoe') == 'shoe':
+        if P.get('feet', 'shoe') in ('shoe', 'boot'):
             ptsf = [Vector((fx, 0.05 * legk, shh)), Vector((fx, 0.02, shh * 1.12)), Vector((fx, -fl * 0.5, shh * 0.98)), Vector((fx, -fl, shh * 0.75)),
                     Vector((fx, -fl - 0.04 * legk, shh * 0.62))]
             rf = [(shh * 0.98, sw * 0.82), (shh * 1.1, sw), (shh * 0.95, sw * 1.04), (shh * 0.72, sw * 0.96), (shh * 0.5, sw * 0.7)]
             pf = [p + Vector((0, 0, 0.0015)) for p in ptsf]
             A(tube(pf, rf, [shoe], sides=10, up=(0, 0, 1), vg=f'foot.{k}', cap=('dome', 'dome'), uv_tile=0.3))
-            A(tube([Vector((fx, 0.03, shh * 1.4)), Vector((fx, 0.03, Z(0.085)))], [sw * 0.78, sw * 0.74], [M.get('sock', shoe)], sides=10,
-                   up=(0, -1, 0), vg=f'foot.{k}', cap=('flat', 'flat'), uv_tile=0.2))
+            if P.get('feet') == 'boot':   # work boot: tall shaft + collar, short sock above
+                A(tube([Vector((fx, 0.03, shh * 1.3)), Vector((fx, 0.028, Z(0.068))), Vector((fx, 0.028, Z(0.075)))], [sw * 1.12, sw * 1.06, sw * 1.1], [shoe], sides=10,
+                       up=(0, -1, 0), vg=f'foot.{k}', cap=('flat', 'flat'), uv_tile=0.3))
+                A(tube([Vector((fx, 0.028, Z(0.074))), Vector((fx, 0.028, Z(0.096)))], [sw * 0.98, sw * 0.92], [M.get('sock', shoe)], sides=10,
+                       up=(0, -1, 0), vg=f'foot.{k}', cap=('flat', 'flat'), uv_tile=0.2))
+            else:
+                A(tube([Vector((fx, 0.03, shh * 1.4)), Vector((fx, 0.03, Z(0.085)))], [sw * 0.78, sw * 0.74], [M.get('sock', shoe)], sides=10,
+                       up=(0, -1, 0), vg=f'foot.{k}', cap=('flat', 'flat'), uv_tile=0.2))
         else:   # bare / sock foot
             fm = M.get('sock', skin)
             ptsf = [Vector((fx, 0.035, 0.032)), Vector((fx, 0.0, 0.04)), Vector((fx, -0.07, 0.03)), Vector((fx, -0.12, 0.022)), Vector((fx, -0.15, 0.018))]
@@ -553,7 +561,7 @@ def _human_shapes(body, hc, axes, toonish):
 # ============================================================ QUADRUPEDS ============================================================
 _SIT = {'hips': (-45, 0, 0), 'spine': (-6, 0, 0), 'neck': (26, 0, 0), 'head': (25, 0, 0),
         'leg.FL': (35, 0, 0), 'leg.FR': (35, 0, 0), 'lower.FL': (26, 0, 0), 'lower.FR': (26, 0, 0), 'paw.FL': (-50, 0, 0), 'paw.FR': (-50, 0, 0),
-        'leg.BL': (-5, 0, -8), 'leg.BR': (-5, 0, 8), 'lower.BL': (59, 0, 0), 'lower.BR': (59, 0, 0), 'paw.BL': (-75, 0, 0), 'paw.BR': (-75, 0, 0),
+        'leg.BL': (-25, 0, -8), 'leg.BR': (-25, 0, 8), 'lower.BL': (125, 0, 0), 'lower.BR': (125, 0, 0), 'paw.BL': (-130, 0, 0), 'paw.BR': (-130, 0, 0),
         'tail1': (58, 0, 0), 'tail2': (14, 0, -26), 'tail3': (4, 0, -32), 'tail4': (0, 0, -32), 'tail5': (0, 0, -26), 'tail6': (0, 0, -20)}
 def _with(base, **kw):
     d = dict(base); d.update({k.replace('_', '.', 1) if k.startswith(('leg', 'lower', 'paw')) else k: v for k, v in kw.items()}); return d
@@ -571,7 +579,7 @@ CAT_POSES = {
     'lie_side': {'root': {'rot': (0, -85, 0)}, 'hips': (-16, 0, 0), 'spine': (6, 0, 0), 'chest': (12, 0, 0), 'neck': (-6, 18, 0), 'head': (-4, 14, 0),
                  'leg.FL': (-55, 0, 0), 'lower.FL': (55, 0, 0), 'paw.FL': (25, 0, 0), 'leg.FR': (-35, 0, 0), 'lower.FR': (40, 0, 0), 'paw.FR': (20, 0, 0),
                  'leg.BL': (-50, 0, 0), 'lower.BL': (70, 0, 0), 'paw.BL': (-40, 0, 0), 'leg.BR': (-30, 0, 0), 'lower.BR': (55, 0, 0), 'paw.BR': (-35, 0, 0),
-                 'tail1': (30, 0, -25), 'tail2': (10, 0, -25), 'tail3': (5, 0, -20), 'tail4': (5, 0, -15)},
+                 'tail1': (-30, 0, -20), 'tail2': (-12, 0, -14), 'tail3': (-8, 0, -12), 'tail4': (-6, 0, -10)},
     'stretch': {'root': {'loc': (0, 0.02, 0)}, 'hips': (12, 0, 0), 'spine': (6, 0, 0), 'chest': (6, 0, 0), 'neck': (-16, 0, 0), 'head': (-12, 0, 0),
                 'leg.FL': (-62, 0, 0), 'leg.FR': (-58, 0, 0), 'lower.FL': (-6, 0, 0), 'lower.FR': (-6, 0, 0), 'paw.FL': (20, 0, 0), 'paw.FR': (20, 0, 0),
                 'leg.BL': (-10, 0, 0), 'leg.BR': (-10, 0, 0), 'lower.BL': (4, 0, 0), 'tail1': (-40, 0, 0), 'tail2': (-12, 0, 0), 'tail3': (8, 0, 0)},
@@ -581,6 +589,10 @@ CAT_POSES = {
              'tail1': (-10, 0, 0), 'tail2': (10, 0, 0), 'tail3': (10, 0, 0)},
     'groom': _with(_SIT, neck=(34, 0, -14), head=(30, 0, -16), leg_FR=(-40, 0, 14), lower_FR=(-70, 0, 0), paw_FR=(-30, 0, 0)),
     'swipe': _with(_SIT, neck=(18, 0, 18), head=(20, 0, 14), leg_FR=(-38, 0, -34), lower_FR=(-8, 0, 0), paw_FR=(-30, 0, 0), spine=(-2, 0, 6)),
+    'crouch_swipe': {'neck': (-2, 0, -10), 'head': (16, 0, -8),
+             'leg.FL': (54, 0, 0), 'lower.FL': (-132, 0, 0), 'paw.FL': (38, 0, 0), 'leg.FR': (-62, 0, -8), 'lower.FR': (-8, 0, 0), 'paw.FR': (30, 0, 0),
+             'leg.BL': (-59, 0, -6), 'leg.BR': (-59, 0, 6), 'lower.BL': (94, 0, 0), 'lower.BR': (94, 0, 0), 'paw.BL': (-101, 0, 0), 'paw.BR': (-101, 0, 0),
+             'tail1': (50, 0, 30), 'tail2': (0, 0, 40), 'tail3': (0, 0, 40), 'tail4': (0, 0, 36), 'tail5': (0, 0, 30), 'tail6': (0, 0, 20)},
     'look_left': {'neck': (0, 0, 22), 'head': (0, 0, 30)}, 'look_right': {'neck': (0, 0, -22), 'head': (0, 0, -30)},
     'look_up': {'neck': (-18, 0, 0), 'head': (-24, 0, 0)}, 'look_down': {'neck': (18, 0, 0), 'head': (24, 0, 0)},
     'head_tilt': {'head': (0, 18, 0)},
@@ -601,12 +613,16 @@ def quadruped(name, Q):
     ra = [0.05, 0.068, 0.072, 0.066, 0.062, 0.066, 0.06, 0.045]
     rb = [0.042, 0.055, 0.06, 0.058, 0.055, 0.062, 0.058, 0.042]
     bw = Q.get('body_w', 1.0); bd = Q.get('body_d', 1.0)
-    bp = [V(0, y, LZ(z)) for y, z in zip(by, bz)]; br = [(a * s * bd, b * s * bw) for a, b in zip(ra, rb)]
+    cd_ = Q.get('chest_d', 1.0); tk = Q.get('tuck', 1.0)
+    dk = [1, cd_, cd_, (cd_ + tk) / 2, tk, 1, 1, 1]
+    bz = [z - (0.5 * (k - 1) * a) for z, k, a in zip(bz, dk, ra)]          # deeper chest drops the underline, keeps the topline
+    bp = [V(0, y, LZ(z)) for y, z in zip(by, bz)]; br = [(a * s * bd * k, b * s * bw * (1 + 0.35 * (k - 1))) for a, b, k in zip(ra, rb, dk)]
     vg_body = lambda c: 'hips' if c.y > 0.085 * s else ('spine' if c.y > -0.03 * s else 'chest')
     A(tube(bp, br, [M['body']], sides=12, up=(0, 0, 1), vg=vg_body, cap=('dome', 'dome'), uv_tile=0.25 * s))
     # neck
     nk0 = V(0, -0.14, LZ(0.205)); nk1 = V(0, -0.2, LZ(0.27)); hc = V(0, -0.228, LZ(0.3)) + Vector((0, 0, 0)) if not dog else V(0, -0.235, LZ(0.31))
-    A(tube([nk0, nk0.lerp(nk1, 0.5), nk1, hc + V(0, 0.01, -0.01)], [0.05 * s * bw, 0.044 * s * bw, 0.04 * s * bw, 0.034 * s], [M['body']], sides=10,
+    nkk = Q.get('neck_k', 1.0)
+    A(tube([nk0, nk0.lerp(nk1, 0.5), nk1, hc + V(0, 0.01, -0.01)], [0.05 * s * bw * nkk, 0.044 * s * bw * nkk, 0.04 * s * bw * nkk, 0.034 * s * min(nkk, 1.15)], [M['body']], sides=10,
            up=(0, 0, 1), vg=lambda c: 'neck' if c.y > -0.215 * s or c.z < LZ(0.275) * s else 'head', cap=('flat', 'flat'), uv_tile=0.25 * s))
     # head
     ha = Q.get('head_ax', (0.046, 0.043, 0.04)); axes = Vector(ha) * s
@@ -683,7 +699,7 @@ def quadruped(name, Q):
                    up=(0, -1, 0), vg=f'ear.{"L" if sx > 0 else "R"}', cap=('flat', 'dome'), uv_tile=0.1 * s))
         else:
             base = hc + Vector((sx * axes.x * Q.get('ear_x', 0.55), axes.y * 0.05, axes.z * 0.72))
-            tip = base + Vector((sx * 0.012, -0.004, 0.036)) * s * ek
+            tip = base + Vector((sx * 0.012, -0.004, 0.036 * Q.get('ear_h', 1.0))) * s * ek
             bm = bmesh.new()
             ring = []
             for k in range(6):
@@ -740,13 +756,13 @@ def quadruped(name, Q):
         F = [V(x, p.y / s, p.z / s) for p in F]
         fr = [0.024, 0.03, 0.021, 0.018, 0.0155, 0.0145, 0.0125]
         legs['F' + k] = F
-        A(tube(F, [(r * s * Q.get('limb_k', 1), r * s * Q.get('limb_k', 1) * 0.9) for r in fr], [M['leg']], sides=8, up=(0, -1, 0), cap=('dome', 'dome'),
+        A(tube(F, [(r * s * Q.get('limb_k', 1), r * s * Q.get('limb_k', 1) * 0.9) for r in fr], [M['leg'], M['body']], sides=8, up=(0, -1, 0), cap=('dome', 'dome'), mat_fn=(lambda i, j, n_=Q.get('leg_top', 0): 1 if i < n_ else 0),
                uv_tile=0.2 * s, vg=(lambda kk, p1, p2: (lambda c: f'leg.F{kk}' if c.z > p1 else (f'lower.F{kk}' if c.z > p2 else f'paw.F{kk}')))(k, LZ(0.115) * s, 0.034 * lk * s)))
         xb = sx * 0.046 * bw
         B = [V(xb * 0.6, 0.1, LZ(0.19)), V(xb, 0.1, LZ(0.165)), V(xb, 0.072, LZ(0.118)), V(xb, 0.11, 0.085 * lk), V(xb, 0.148, 0.052 * lk), V(xb, 0.138, 0.03), V(xb, 0.128, Q.get('paw_z', 0.0125) * 1.1)]
         brr = [0.03, 0.042, 0.024, 0.019, 0.015, 0.0145, 0.0125]
         legs['B' + k] = B
-        A(tube(B, [(r * s * Q.get('limb_k', 1), r * s * Q.get('limb_k', 1) * 0.9) for r in brr], [M['leg']], sides=8, up=(0, -1, 0), cap=('dome', 'dome'),
+        A(tube(B, [(r * s * Q.get('limb_k', 1), r * s * Q.get('limb_k', 1) * 0.9) for r in brr], [M['leg'], M['body']], sides=8, up=(0, -1, 0), cap=('dome', 'dome'), mat_fn=(lambda i, j, n_=Q.get('leg_top', 0): 1 if i < n_ else 0),
                uv_tile=0.2 * s, vg=(lambda kk, kn, hk: (lambda c: f'leg.B{kk}' if c.z > kn else (f'lower.B{kk}' if c.z > hk else f'paw.B{kk}')))(k, LZ(0.118) * s, 0.052 * lk * s)))
         # paws
         for key, P_, fy in (('F', F, -0.022), ('B', B, -0.02)):
