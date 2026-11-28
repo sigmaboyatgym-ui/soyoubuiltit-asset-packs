@@ -1,0 +1,62 @@
+[
+ {
+  "name": "Robber_SkiMask",
+  "category": "character",
+  "note": "1.80 m; black ski mask and beanie, black jacket, dark jeans, gloves, black boots. Poses include run, crouch_sneak, hands_up, aiming, carry_duffel",
+  "size_m": [
+   0.583,
+   0.345,
+   1.832
+  ]
+ },
+ {
+  "name": "Robber_Hoodie",
+  "category": "character",
+  "note": "1.76 m; grey hoodie (hood down), black bandana over the lower face, black jeans, leather gloves, grey sneakers",
+  "size_m": [
+   0.538,
+   0.358,
+   1.77
+  ]
+ },
+ {
+  "name": "Robber_Stripes",
+  "category": "character",
+  "note": "1.74 m; black-and-white striped shirt, olive cargos, domino eye mask, short brown hair, black sneakers",
+  "size_m": [
+   0.521,
+   0.308,
+   1.756
+  ]
+ },
+ {
+  "name": "Security_Guard",
+  "category": "character",
+  "note": "1.82 m; light grey SECURITY shirt, black trousers, black cap with SECURITY logo, duty belt, black boots",
+  "size_m": [
+   0.576,
+   0.364,
+   1.849
+  ]
+ },
+ {
+  "name": "Police_Officer_F",
+  "category": "character",
+  "note": "1.70 m; navy uniform, peaked cap with gold badge, duty belt, auburn hair in a low bun, black boots",
+  "size_m": [
+   0.462,
+   0.31,
+   1.716
+  ]
+ },
+ {
+  "name": "Store_Clerk",
+  "category": "character",
+  "note": "1.72 m; red polo, green apron, HI I'M SAM nametag, curly dark hair, black sneakers",
+  "size_m": [
+   0.484,
+   0.299,
+   1.736
+  ]
+ }
+]

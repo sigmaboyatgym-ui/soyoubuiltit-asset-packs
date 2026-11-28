@@ -1,0 +1,32 @@
+{
+ "Robber_SkiMask": {
+  "max_edge_stretch": 2.5,
+  "min_edge_stretch": 0.05,
+  "poses": 31
+ },
+ "Robber_Hoodie": {
+  "max_edge_stretch": 2.5,
+  "min_edge_stretch": 0.11,
+  "poses": 31
+ },
+ "Robber_Stripes": {
+  "max_edge_stretch": 2.5,
+  "min_edge_stretch": 0.11,
+  "poses": 31
+ },
+ "Security_Guard": {
+  "max_edge_stretch": 2.5,
+  "min_edge_stretch": 0.1,
+  "poses": 31
+ },
+ "Police_Officer_F": {
+  "max_edge_stretch": 2.42,
+  "min_edge_stretch": 0.15,
+  "poses": 31
+ },
+ "Store_Clerk": {
+  "max_edge_stretch": 2.5,
+  "min_edge_stretch": 0.12,
+  "poses": 31
+ }
+}

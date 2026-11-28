@@ -1,0 +1,172 @@
+[
+ {
+  "name": "Pistol",
+  "category": "prop",
+  "note": "game-prop pistol, 22 cm, barrel -Y. Origin at the base (grip butt on a table). Grip empty on the handle. V.attach(char, pistol, bone=\"hand.R\")",
+  "size_m": [
+   0.032,
+   0.224,
+   0.103
+  ]
+ },
+ {
+  "name": "Revolver",
+  "category": "prop",
+  "note": "game-prop revolver, 20 cm, barrel -Y, wood grip. Origin at the base. Grip empty on the handle",
+  "size_m": [
+   0.042,
+   0.216,
+   0.113
+  ]
+ },
+ {
+  "name": "Shotgun",
+  "category": "prop",
+  "note": "game-prop pump shotgun, 70 cm, barrel -Y, wood stock. Origin at the base. Grip empty at the wrist of the stock",
+  "size_m": [
+   0.03,
+   0.785,
+   0.11
+  ]
+ },
+ {
+  "name": "Rifle",
+  "category": "prop",
+  "note": "game-prop rifle, 85 cm, barrel -Y, wood furniture. Origin at the base. Grip empty at the pistol grip",
+  "size_m": [
+   0.035,
+   1.021,
+   0.146
+  ]
+ },
+ {
+  "name": "Baseball_Bat",
+  "category": "prop",
+  "note": "wood baseball bat, 84 cm, stands on the knob. Grip empty low on the handle. Swing with the barrel up +Z, or rotate to hold along the arm",
+  "size_m": [
+   0.072,
+   0.068,
+   0.84
+  ]
+ },
+ {
+  "name": "Crowbar",
+  "category": "prop",
+  "note": "red crowbar, 62 cm, hook at the top opening -Y. Origin at the chisel. Grip empty mid-shaft",
+  "size_m": [
+   0.021,
+   0.113,
+   0.63
+  ]
+ },
+ {
+  "name": "Flashlight",
+  "category": "prop",
+  "note": "flashlight, 22 cm, beam +Z (stand it up). For a handheld beam along -Y, rotate 90\u00b0 around X. Grip empty mid-body. Lens is slightly emissive",
+  "size_m": [
+   0.053,
+   0.056,
+   0.21
+  ]
+ },
+ {
+  "name": "Duffel_Cash",
+  "category": "prop",
+  "note": "duffel bag stuffed with cash, 55 cm, strap on top. Origin at the base. Grip empty on the strap (use align=\"upright\" in V.attach, or pose carry_duffel)",
+  "size_m": [
+   0.64,
+   0.344,
+   0.452
+  ]
+ },
+ {
+  "name": "Cash_Stack",
+  "category": "prop",
+  "note": "stack of stylized (not real-currency) bills, 14 cm",
+  "size_m": [
+   0.144,
+   0.07,
+   0.16
+  ]
+ },
+ {
+  "name": "Cash_Register",
+  "category": "prop",
+  "note": "cash register, 40 cm, screen and keys face -Y, drawer toward -Y. Counter-top z=0",
+  "size_m": [
+   0.4,
+   0.36,
+   0.37
+  ]
+ },
+ {
+  "name": "Safe_Closed",
+  "category": "prop",
+  "note": "closed green safe, 50 cm, dial and handle face -Y",
+  "size_m": [
+   0.52,
+   0.535,
+   0.6
+  ]
+ },
+ {
+  "name": "Safe_Open",
+  "category": "prop",
+  "note": "open green safe, door swung to -X, cash on the shelves, 50 cm",
+  "size_m": [
+   0.55,
+   0.9,
+   0.6
+  ]
+ },
+ {
+  "name": "Dynamite_Bundle",
+  "category": "prop",
+  "note": "bundle of 5 TNT sticks, 22 cm, tape around the middle, fuse up. Game-prop, fictional",
+  "size_m": [
+   0.082,
+   0.08,
+   0.311
+  ]
+ },
+ {
+  "name": "Timer_Bomb",
+  "category": "prop",
+  "note": "game-prop timer bomb, 22 cm, red LED reads 00:10, face -Y. Fictional movie prop",
+  "size_m": [
+   0.29,
+   0.15,
+   0.182
+  ]
+ },
+ {
+  "name": "Grenade",
+  "category": "prop",
+  "note": "game-prop grenade, 14 cm, pin up, sits on the base. Fictional",
+  "size_m": [
+   0.07,
+   0.088,
+   0.16
+  ]
+ },
+ {
+  "name": "Walkie_Talkie",
+  "category": "prop",
+  "note": "walkie-talkie, 19 cm with antenna, face -Y. Origin at the base. Grip empty mid-body",
+  "size_m": [
+   0.06,
+   0.038,
+   0.22
+  ]
+ },
+ {
+  "name": "Handcuffs",
+  "category": "prop",
+  "note": "open handcuffs, ~14 cm, lie on the floor (rings standing). Origin at the base",
+  "size_m": [
+   0.186,
+   0.039,
+   0.092
+  ]
+ }
+]

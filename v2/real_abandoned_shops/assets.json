@@ -1,0 +1,222 @@
+[
+ {
+  "name": "Shop_Floor_Dirty",
+  "category": "structure",
+  "note": "6 x 6 m dirty vinyl tile, top z=0",
+  "size_m": [
+   6.0,
+   6.0,
+   0.05
+  ]
+ },
+ {
+  "name": "Shop_Wall",
+  "category": "structure",
+  "note": "6 m dirty store wall, 3 m, front -Y",
+  "size_m": [
+   6.0,
+   0.155,
+   3.0
+  ]
+ },
+ {
+  "name": "Shop_Wall_BrokenWindow",
+  "category": "structure",
+  "note": "6 m wall with a 2 m broken window (frame + hanging shards, no full pane), sill at 0.9 m, front -Y",
+  "size_m": [
+   6.0,
+   0.243,
+   3.0
+  ]
+ },
+ {
+  "name": "Shelf_Looted",
+  "category": "furniture",
+  "note": "1.2 m looted gondola, mostly empty shelves with a few leftover packages, front -Y, 1.8 m",
+  "size_m": [
+   1.2,
+   0.45,
+   1.75
+  ]
+ },
+ {
+  "name": "Shelf_Looted_Tipped",
+  "category": "furniture",
+  "note": "knocked-over looted gondola, grounded at z=0",
+  "size_m": [
+   1.2,
+   1.75,
+   0.45
+  ]
+ },
+ {
+  "name": "Cooler_Empty",
+  "category": "furniture",
+  "note": "1.6 m drinks cooler, mostly empty, right door hanging open, front -Y",
+  "size_m": [
+   1.6,
+   1.41,
+   2.0
+  ]
+ },
+ {
+  "name": "Sign_QuickMart",
+  "category": "decor",
+  "note": "QUICK MART 24/7 fascia sign, 2.4 m, faces -Y. Place on a shop front at ~2.6 m",
+  "size_m": [
+   2.5,
+   0.12,
+   0.6
+  ]
+ },
+ {
+  "name": "Pawn_Counter",
+  "category": "furniture",
+  "note": "1.8 m pawn / jewelry counter, velvet tray with a few pieces, glass display case, front -Y. Counter top z=0.99",
+  "size_m": [
+   1.9,
+   0.7,
+   1.365
+  ]
+ },
+ {
+  "name": "Sign_Pawn",
+  "category": "decor",
+  "note": "PAWN & GOLD fascia sign, 2.6 m, faces -Y",
+  "size_m": [
+   2.7,
+   0.1,
+   0.585
+  ]
+ },
+ {
+  "name": "Pawn_Wall_Display",
+  "category": "decor",
+  "note": "1.8 m pawn-shop wall display (hang so the bottom is at ~0.8 m), front -Y",
+  "size_m": [
+   1.8,
+   0.143,
+   1.1
+  ]
+ },
+ {
+  "name": "Bank_Floor",
+  "category": "structure",
+  "note": "8 x 8 m marble-tile bank floor, top z=0",
+  "size_m": [
+   8.0,
+   8.0,
+   0.06
+  ]
+ },
+ {
+  "name": "Bank_Wall",
+  "category": "structure",
+  "note": "8 m bank wall, 3.4 m, marble wainscot, front -Y",
+  "size_m": [
+   8.0,
+   0.195,
+   3.4
+  ]
+ },
+ {
+  "name": "Sign_Bank",
+  "category": "decor",
+  "note": "FIRST CITY BANK sign, 3.2 m, faces -Y",
+  "size_m": [
+   3.3,
+   0.1,
+   0.545
+  ]
+ },
+ {
+  "name": "Bank_Teller",
+  "category": "furniture",
+  "note": "3.2 m teller counter, marble top z=1.14, glass divider, customer side -Y",
+  "size_m": [
+   3.3,
+   0.8,
+   1.68
+  ]
+ },
+ {
+  "name": "Vault_Door",
+  "category": "structure",
+  "note": "bank vault door (closed) in a 3.2 m concrete surround, opening ~1.7 x 2.2 m, spin wheel and rim bolts, front -Y",
+  "size_m": [
+   3.2,
+   0.495,
+   3.05
+  ]
+ },
+ {
+  "name": "Vault_Door_Open",
+  "category": "structure",
+  "note": "same vault surround with the door swung open to +X (the opening is clear). Front of the surround still faces -Y",
+  "size_m": [
+   3.2,
+   2.1,
+   3.05
+  ]
+ },
+ {
+  "name": "Gas_Asphalt",
+  "category": "structure",
+  "note": "10 x 10 m asphalt pad, top z=0",
+  "size_m": [
+   10.0,
+   10.0,
+   0.08
+  ]
+ },
+ {
+  "name": "Gas_Sidewalk",
+  "category": "structure",
+  "note": "4 x 1.2 m sidewalk slab, top z=0.08",
+  "size_m": [
+   4.0,
+   1.2,
+   0.08
+  ]
+ },
+ {
+  "name": "Gas_Canopy",
+  "category": "structure",
+  "note": "6 x 4 m gas-station canopy, 3.2 m clearance, GAS stripe on the underside. Origin on the ground at the centre",
+  "size_m": [
+   6.2,
+   4.2,
+   3.43
+  ]
+ },
+ {
+  "name": "Gas_Pump",
+  "category": "prop",
+  "note": "gas pump, 40 cm wide, hose and nozzle on the +X side, display faces -Y. 1.46 m tall",
+  "size_m": [
+   0.495,
+   0.5,
+   1.46
+  ]
+ },
+ {
+  "name": "Gas_Price_Sign",
+  "category": "decor",
+  "note": "roadside gas price sign, 3.2 m pole, faces -Y",
+  "size_m": [
+   0.74,
+   0.21,
+   3.2
+  ]
+ },
+ {
+  "name": "Oil_Drum",
+  "category": "prop",
+  "note": "55-gallon drum, 85 cm tall",
+  "size_m": [
+   0.58,
+   0.58,
+   0.89
+  ]
+ }
+]

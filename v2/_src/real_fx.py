@@ -12,12 +12,12 @@ dust_t = T('FX_Dust', 'v4_dust', 0.6, emit=0.08)
 deb_t = T('FX_Deb', 'v4_debris', 0.4)
 glass_t = T('FX_Glass', 'v4_glass_shard', 0.3)
 # extra emissive colours (matte-ish, no gloss)
-ember = emit_mat('FX_Ember', (1.0, 0.45, 0.08), 8.0)
-flash = emit_mat('FX_Flash', (1.0, 0.92, 0.55), 16.0)
-spark_m = emit_mat('FX_Spark', (1.0, 0.8, 0.35), 12.0)
-red_e = emit_mat('FX_Red', (1.0, 0.05, 0.02), 7.0)
-orange = emit_mat('FX_Orange', (1.0, 0.4, 0.05), 6.0)
-white_e = emit_mat('FX_White', (1.0, 0.98, 0.9), 10.0)
+ember = emit_mat('FX_Ember', (1.0, 0.35, 0.05), 3.5)
+flash = emit_mat('FX_Flash', (1.0, 0.75, 0.25), 4.0)
+spark_m = emit_mat('FX_Spark', (1.0, 0.7, 0.2), 5.0)
+red_e = emit_mat('FX_Red', (0.85, 0.04, 0.02), 3.0)
+orange = emit_mat('FX_Orange', (1.0, 0.3, 0.04), 3.0)
+white_e = emit_mat('FX_White', (1.0, 0.85, 0.45), 3.5)
 
 def key_scale(o, keys):
     """keys: [(frame, scale_xyz or float)]"""
@@ -64,12 +64,12 @@ def hide_after(o, frame):
 rr = random.Random(1)
 parts = []; core = ico(0.15, (0, 0, 0.2), ember, 0)
 key_scale(core, [(1, 0.15), (3, 1.6), (8, 2.4), (16, 1.2), (26, 0.2)])
-key_emit(ember, [(1, 12), (4, 16), (12, 6), (26, 0)])
+key_emit(ember, [(1, 4), (4, 5), (12, 2.5), (26, 0)])
 hide_after(core, 26); parts.append(core)
 # fireball shells
 for i in range(8):
     a = 2 * math.pi * i / 8; z = 0.15 + (i % 3) * 0.12
-    m = emit_mat(f'FX_Ball{i}', (1.0, 0.55 - i * 0.04, 0.08), 7.0)
+    m = emit_mat(f'FX_Ball{i}', (1.0, 0.35 - i * 0.03, 0.04), 3.0)
     o = ico(rr.uniform(0.18, 0.32), (math.cos(a) * 0.05, math.sin(a) * 0.05, z), m, 0,
             scale=(1, 1, rr.uniform(0.7, 1.1)))
     d = Vector((math.cos(a) * rr.uniform(0.4, 0.9), math.sin(a) * rr.uniform(0.4, 0.9), rr.uniform(0.3, 0.8)))
@@ -122,7 +122,7 @@ for i, (r, z, s, col) in enumerate((
     (0.09, 0.46, 0.65, (1.0, 0.85, 0.4)), (0.11, 0.22, 0.7, (1.0, 0.35, 0.05)),
     (0.08, 0.38, 0.55, (1.0, 0.55, 0.15))
 )):
-    m = emit_mat(f'FX_Flame{i}', col, 6.0)
+    m = emit_mat(f'FX_Flame{i}', col, 2.8)
     o = ico(r, ((i - 2) * 0.05, (i % 2 - 0.5) * 0.04, z), m, 0, scale=(1, 1, 1.4 * s))
     # flicker scale
     for f, k in ((1, 1.0), (5, 1.15), (9, 0.85), (14, 1.2), (19, 0.9), (24, 1.0)):
@@ -149,7 +149,7 @@ for o, s1, s2 in ((disc, 0.2, 1.3), (cone, 0.2, 1.0), (star, 0.3, 1.4)):
     o.scale = (s2, s2, s2); o.keyframe_insert('scale', frame=3)
     o.scale = (0.01, 0.01, 0.01); o.keyframe_insert('scale', frame=5)
     hide_after(o, 5); parts.append(o)
-key_emit(flash, [(1, 18), (3, 12), (5, 0)])
+key_emit(flash, [(1, 5), (3, 3.5), (5, 0)])
 root = bpy.data.objects.new('Muzzle_Flash', None); bpy.context.scene.collection.objects.link(root)
 root.empty_display_type = 'SPHERE'; root.empty_display_size = 0.04
 for o in parts:
@@ -256,7 +256,7 @@ dome = ball(0.09, (0, 0, 0.08), red_e, 10, 6, half=True)
 # Place as a ceiling-mount: origin at the mount, dome hanging down. Currently I put base at z=0.14 and dome at 0.08, so it's a floor/shelf unit standing up. Good. Also usable under a ceiling if placed at ceiling and rotated 180.
 parts.append(dome)
 # rotating beam: a thin red wedge / cone spinning around Z
-beam = cyl(0.25, 0.02, (0.18, 0, 0.08), (0, R(90), 0), emit_mat('FX_Beam', (1.0, 0.1, 0.05), 5.0), 8, r2=0.02, scale=(1, 0.35, 1))
+beam = cyl(0.12, 0.02, (0.16, 0, 0.08), (0, R(90), 0), emit_mat('FX_Beam', (0.95, 0.08, 0.04), 2.5), 8, r2=0.015, scale=(1, 0.25, 1))
 # keyframe Z rotation 0-360 over 48 frames
 beam.rotation_euler = (0, 0, 0); beam.keyframe_insert('rotation_euler', frame=1)
 beam.rotation_euler = (0, 0, R(360)); beam.keyframe_insert('rotation_euler', frame=49)

@@ -1,0 +1,62 @@
+{
+ "all": [
+  [
+   "Bank_Floor",
+   "Vault_Door",
+   4
+  ],
+  [
+   "Bank_Floor",
+   "Bank_Teller",
+   4
+  ],
+  [
+   "Bank_Floor",
+   "Timer_Bomb",
+   16
+  ],
+  [
+   "Bank_Floor",
+   "Duffel_Cash",
+   8
+  ],
+  [
+   "Bank_Floor",
+   "Cash_Stack",
+   4
+  ],
+  [
+   "Bank_Floor",
+   "Safe_Open",
+   12
+  ],
+  [
+   "Bank_Wall",
+   "Sign_Bank",
+   6
+  ],
+  [
+   "Vault_Door",
+   "Sign_Bank",
+   7
+  ],
+  [
+   "Robber_SkiMask",
+   "Pistol",
+   258
+  ],
+  [
+   "Robber_Stripes",
+   "Duffel_Cash",
+   434
+  ]
+ ],
+ "non_floor": [
+  [
+   "Vault_Door",
+   "Sign_Bank",
+   7
+  ]
+ ],
+ "frame": 16
+}
