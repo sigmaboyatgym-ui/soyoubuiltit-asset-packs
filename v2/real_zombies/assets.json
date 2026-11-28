@@ -1,0 +1,62 @@
+[
+ {
+  "name": "Zombie_Office",
+  "category": "character",
+  "note": "1.78 m office worker: torn white shirt + loose red tie, grey slacks, black shoes, messy hair",
+  "size_m": [
+   0.533,
+   0.321,
+   1.806
+  ]
+ },
+ {
+  "name": "Zombie_MallCop",
+  "category": "character",
+  "note": "1.82 m mall security guard: torn blue-grey uniform, MALL SECURITY patch, duty belt, cap",
+  "size_m": [
+   0.598,
+   0.384,
+   1.849
+  ]
+ },
+ {
+  "name": "Zombie_Teen",
+  "category": "character",
+  "note": "1.66 m teen: torn red hoodie (hood down), ripped jeans, dirty sneakers",
+  "size_m": [
+   0.445,
+   0.3,
+   1.683
+  ]
+ },
+ {
+  "name": "Zombie_Construction",
+  "category": "character",
+  "note": "1.85 m construction worker: yellow hard hat, torn hi-vis orange vest, work jeans, boots",
+  "size_m": [
+   0.606,
+   0.384,
+   1.891
+  ]
+ },
+ {
+  "name": "Zombie_Crawler",
+  "category": "character",
+  "note": "1.74 m crawler: torn green tee, ripped jeans. Extra poses crawl_a / crawl_b (V.walk alternates them), crawl_reach",
+  "size_m": [
+   0.51,
+   0.324,
+   1.756
+  ]
+ },
+ {
+  "name": "Zombie_Shopper",
+  "category": "character",
+  "note": "1.64 m shopper: torn mustard cardigan, plum slacks, messy grey-blond ponytail",
+  "size_m": [
+   0.436,
+   0.354,
+   1.654
+  ]
+ }
+]

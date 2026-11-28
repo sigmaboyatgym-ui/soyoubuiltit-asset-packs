@@ -22,6 +22,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PACKS = ['real_characters', 'real_characters2', 'real_animals', 'real_kitchen', 'real_bathroom', 'real_backyard', 'real_garage', 'real_office',
          'real_livingroom', 'real_kidsbedroom', 'real_porch', 'real_store', 'real_street_night',
          'toon_characters', 'toon_classroom', 'toon_grocery', 'toon_desert', 'toon_vehicles']
+PACKS_V4 = ['real_zombies', 'real_robbers', 'real_weapons_props', 'real_fx', 'real_abandoned_mall', 'real_abandoned_shops', 'real_bunker']
+PACKS += [p for p in PACKS_V4 if os.path.isdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), p))]
 CAPTION_FONT = '/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf'
 
 def list_assets(pack=None):
@@ -92,6 +94,9 @@ def walk(top, start=1, cycles=4, base='stand', speed=1.0):
     """Keyframe the cat walk cycle (24 f per cycle at speed 1) and move the cat forward along its facing (-Y local).
     Humans: simple arm/leg swing walk with the same call."""
     W = json.loads(top.get('walk', '{}') or '{}') or {'frames': 30, 'stride_m': 1.3, 'amp': 22, 'phase': {'L': 0, 'R': 0.5}, 'bob': 0.02}
+    if W.get('cycle'):   # v4: alternating pose cycle (e.g. zombie crawler)
+        return pose_cycle(top, W['cycle'], start=start, cycles=cycles, frames=W.get('frames', 28) / speed, stride_m=W.get('stride_m', 0.4))
+    if base == 'stand' and W.get('base') in presets(top): base = W['base']   # v4: e.g. zombie 'shamble'
     F = W['frames'] / speed; amp = W['amp']; kind = top.get('rp_kind', 'cat')
     fwd = top.rotation_euler.to_matrix() @ Vector((0, -1, 0)); fwd.z = 0; fwd.normalize()
     p0 = top.location.copy()
@@ -362,3 +367,77 @@ def hold(top, prop, bones=('hand.L', 'hand.R'), offset=(0, 0, 0.02), parent_bone
     wm = prop.matrix_world.copy(); prop.parent = top; prop.parent_type = 'BONE'; prop.parent_bone = parent_bone
     bpy.context.view_layer.update(); prop.matrix_world = wm
     return prop
+
+
+# ---------------- v4: action packs (zombies, robbers, weapons, fx) ----------------
+def pose_cycle(top, poses, start=1, cycles=3, frames=28, stride_m=0.4):
+    """Keyframe a list of pose presets in a loop (e.g. ['crawl_a', 'crawl_b'] or ['run', 'run_b']) and move the
+    character forward along its facing (-Y local) by stride_m per full cycle. frames = frames per full cycle."""
+    fwd = top.rotation_euler.to_matrix() @ Vector((0, -1, 0)); fwd.z = 0; fwd.normalize(); p0 = top.location.copy(); n = len(poses)
+    for c in range(cycles):
+        for i, pn in enumerate(poses):
+            fr = int(round(start + (c + i / n) * frames)); pose(top, pn); key_pose(top, fr)
+            top.location = p0 + fwd * stride_m * (c + i / n); top.keyframe_insert('location', frame=fr)
+    fr = int(round(start + cycles * frames)); pose(top, poses[0]); key_pose(top, fr)
+    top.location = p0 + fwd * stride_m * cycles; top.keyframe_insert('location', frame=fr)
+    if top.animation_data and top.animation_data.action:
+        for fc in top.animation_data.action.fcurves:
+            if fc.data_path == 'location':
+                for k in fc.keyframe_points: k.interpolation = 'LINEAR'
+
+def attach(top, prop, bone='hand.R', align='bone', along=0.55, offset=(0, 0, 0), roll=0.0):
+    """Put a real_weapons_props prop in a character's hand and parent it to the bone (pose the character first,
+    e.g. V.pose(robber, 'aiming')). The prop's grip point (custom prop 'grip', also the <Name>_Grip empty) lands
+    on the hand. align='bone': prop front (-Y) points along the hand (guns, bat, crowbar, flashlight);
+    align='upright': keep the prop upright, only turned with the character (duffel bag, cash sack, walkie)."""
+    bpy.context.view_layer.update()
+    pb = top.pose.bones[bone]; mw = top.matrix_world
+    hp = mw @ pb.head.lerp(pb.tail, along); d = (mw.to_3x3() @ (pb.tail - pb.head)).normalized()
+    if align == 'bone':
+        up = Vector((0, 0, 1)); up = (up - d * up.dot(d)); up = up.normalized() if up.length > 1e-3 else (mw.to_3x3() @ Vector((0, -1, 0))).normalized()
+        y = -d; x = y.cross(up).normalized(); z = x.cross(y)
+        rm = Matrix((x, y, z)).transposed() @ Matrix.Rotation(math.radians(roll), 3, 'Y')
+    else:
+        rm = Matrix.Rotation(top.rotation_euler.z + math.radians(roll), 3, 'Z')
+    g = Vector(prop.get('grip', (0, 0, 0)))
+    prop.matrix_world = Matrix.Translation(hp + Vector(offset) - rm @ (g * prop.scale.x)) @ rm.to_4x4() @ Matrix.Diagonal((*prop.scale, 1))
+    bpy.context.view_layer.update()
+    wm = prop.matrix_world.copy(); prop.parent = top; prop.parent_type = 'BONE'; prop.parent_bone = bone
+    bpy.context.view_layer.update(); prop.matrix_world = wm
+    return prop
+
+def _fx_objs(top):
+    return [top] + list(top.children_recursive)
+
+def fx_play(top, start=1, speed=1.0):
+    """Shift a real_fx effect's baked keyframes (they start at frame 1) so it plays from `start`. Looping fx (fire, smoke,
+    alarm light, flicker) already cycle forever; this only changes the phase. Call once per placed copy."""
+    for o in _fx_objs(top):
+        for idb in (o, getattr(o, 'data', None)):
+            ad = getattr(idb, 'animation_data', None) if idb is not None else None
+            if not ad or not ad.action: continue
+            if ad.action.users > 1: ad.action = ad.action.copy()
+            for fc in ad.action.fcurves:
+                for k in fc.keyframe_points:
+                    k.co.x = 1 + (k.co.x - 1) / speed + (start - 1); k.handle_left.x = 1 + (k.handle_left.x - 1) / speed + (start - 1); k.handle_right.x = 1 + (k.handle_right.x - 1) / speed + (start - 1)
+
+def debris_physics(top, start=1, ground=True, mass=0.6, burst=3.5):
+    """Turn real_fx Debris_Chunks into rigid bodies: clears the baked burst keys, each chunk starts where it is at `start`
+    and is kicked outward/upward (kinematic for 2 frames, then simulated). ground=True adds a passive floor at z=0."""
+    s = bpy.context.scene
+    if s.rigidbody_world is None: bpy.ops.rigidbody.world_add()
+    s.rigidbody_world.point_cache.frame_start = start
+    c = top.matrix_world.translation.copy()
+    for o in top.children:
+        if o.type != 'MESH': continue
+        if o.animation_data: o.animation_data_clear()
+        bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.rigidbody.object_add(); o.select_set(False)
+        rb = o.rigid_body; rb.mass = mass; rb.collision_shape = 'CONVEX_HULL'; rb.friction = 0.8; rb.restitution = 0.2
+        p = o.location.copy(); d = (o.matrix_world.translation - c); d.z = 0
+        d = (d.normalized() if d.length > 1e-4 else Vector((0.3, 0, 0))) * burst / 24 + Vector((0, 0, burst / 30))
+        rb.kinematic = True; rb.keyframe_insert('kinematic', frame=start); o.keyframe_insert('location', frame=start)
+        o.location = p + top.matrix_world.to_3x3().inverted() @ d * 2; o.keyframe_insert('location', frame=start + 2)
+        rb.kinematic = False; rb.keyframe_insert('kinematic', frame=start + 3); o.location = p
+    if ground and not bpy.data.objects.get('FX_Ground'):
+        bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, 0)); gp = bpy.context.active_object; gp.name = 'FX_Ground'; gp.hide_render = True
+        bpy.ops.rigidbody.object_add(); gp.rigid_body.type = 'PASSIVE'

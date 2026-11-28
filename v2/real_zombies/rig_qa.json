@@ -1,0 +1,32 @@
+{
+ "Zombie_Office": {
+  "max_edge_stretch": 2.5,
+  "min_edge_stretch": 0.12,
+  "poses": 28
+ },
+ "Zombie_MallCop": {
+  "max_edge_stretch": 2.5,
+  "min_edge_stretch": 0.1,
+  "poses": 28
+ },
+ "Zombie_Teen": {
+  "max_edge_stretch": 2.46,
+  "min_edge_stretch": 0.11,
+  "poses": 28
+ },
+ "Zombie_Construction": {
+  "max_edge_stretch": 2.57,
+  "min_edge_stretch": 0.12,
+  "poses": 28
+ },
+ "Zombie_Crawler": {
+  "max_edge_stretch": 2.5,
+  "min_edge_stretch": 0.12,
+  "poses": 31
+ },
+ "Zombie_Shopper": {
+  "max_edge_stretch": 2.43,
+  "min_edge_stretch": 0.11,
+  "poses": 28
+ }
+}

@@ -1,0 +1,302 @@
+[
+ {
+  "name": "Mall_Floor",
+  "category": "structure",
+  "note": "8 x 8 m dirty mall tile floor, top z=0",
+  "size_m": [
+   8.0,
+   8.0,
+   0.08
+  ]
+ },
+ {
+  "name": "Mall_Wall",
+  "category": "structure",
+  "note": "8 m dirty stucco wall, 4.4 m (first floor), front -Y",
+  "size_m": [
+   8.0,
+   0.175,
+   4.4
+  ]
+ },
+ {
+  "name": "Mall_Upper_Floor",
+  "category": "structure",
+  "note": "8 x 2.2 m upper walkway slab; place at z=4.4 so the walking surface is at 4.4 m. Top of slab at local z=0",
+  "size_m": [
+   8.0,
+   2.2,
+   0.2
+  ]
+ },
+ {
+  "name": "Mall_Railing",
+  "category": "structure",
+  "note": "8 m walkway railing 1.0 m tall, front edge at y=0. Place on the -Y edge of Mall_Upper_Floor",
+  "size_m": [
+   8.0,
+   0.05,
+   1.019
+  ]
+ },
+ {
+  "name": "Mall_Column",
+  "category": "structure",
+  "note": "4.4 m square column (first floor), base at z=0",
+  "size_m": [
+   0.55,
+   0.55,
+   4.4
+  ]
+ },
+ {
+  "name": "Mall_Column_Tall",
+  "category": "structure",
+  "note": "8.6 m atrium column from ground to skylight",
+  "size_m": [
+   0.55,
+   0.55,
+   8.6
+  ]
+ },
+ {
+  "name": "Storefront_Shoes",
+  "category": "structure",
+  "note": "6 m shuttered storefront, SHOE PALACE sign, 4.4 m wall, front -Y",
+  "size_m": [
+   6.0,
+   0.19,
+   4.4
+  ]
+ },
+ {
+  "name": "Storefront_Games",
+  "category": "structure",
+  "note": "6 m shuttered storefront, GAME ZONE sign, 4.4 m wall, front -Y",
+  "size_m": [
+   6.0,
+   0.19,
+   4.4
+  ]
+ },
+ {
+  "name": "Storefront_Candy",
+  "category": "structure",
+  "note": "6 m shuttered storefront, CANDY CO. sign, 4.4 m wall, front -Y",
+  "size_m": [
+   6.0,
+   0.19,
+   4.4
+  ]
+ },
+ {
+  "name": "Storefront_Tech",
+  "category": "structure",
+  "note": "6 m shuttered storefront, TECH HUB sign, 4.4 m wall, front -Y",
+  "size_m": [
+   6.0,
+   0.19,
+   4.4
+  ]
+ },
+ {
+  "name": "Sign_FoodCourt",
+  "category": "decor",
+  "note": "hanging FOOD COURT sign; wires top out at z=0.95",
+  "size_m": [
+   2.4,
+   0.06,
+   0.95
+  ]
+ },
+ {
+  "name": "Sign_Cinema",
+  "category": "decor",
+  "note": "hanging CINEMA 6 sign; wires top out at z=0.95",
+  "size_m": [
+   2.0,
+   0.06,
+   0.95
+  ]
+ },
+ {
+  "name": "Mall_Directory",
+  "category": "decor",
+  "note": "standing mall map / directory, 1.75 m",
+  "size_m": [
+   0.95,
+   0.13,
+   1.745
+  ]
+ },
+ {
+  "name": "Escalator_Broken",
+  "category": "structure",
+  "note": "broken escalator, 1.25 m wide, rises 4.4 m over 7.8 m toward +Y (top landing at y=7.8, z=4.4). Mid-flight steps missing, one handrail hanging",
+  "size_m": [
+   1.444,
+   8.8,
+   5.564
+  ]
+ },
+ {
+  "name": "Fountain_Dead",
+  "category": "decor",
+  "note": "dry courtyard fountain, 2.8 m across, dark scum in the basin, no water",
+  "size_m": [
+   2.8,
+   2.8,
+   1.47
+  ]
+ },
+ {
+  "name": "Mall_Bench",
+  "category": "furniture",
+  "note": "1.6 m wood-slat mall bench, seat z=0.47, front -Y",
+  "size_m": [
+   1.6,
+   0.42,
+   0.91
+  ]
+ },
+ {
+  "name": "Mall_Bench_Overturned",
+  "category": "furniture",
+  "note": "same bench lying on its back (grounded at z=0)",
+  "size_m": [
+   1.6,
+   0.91,
+   0.42
+  ]
+ },
+ {
+  "name": "Dead_Plant",
+  "category": "decor",
+  "note": "dead potted plant, drooping brown leaves, 18 cm pot",
+  "size_m": [
+   0.427,
+   0.421,
+   0.43
+  ]
+ },
+ {
+  "name": "Trash_Bag",
+  "category": "prop",
+  "note": "tied black trash bag, ~50 cm",
+  "size_m": [
+   0.34,
+   0.34,
+   0.51
+  ]
+ },
+ {
+  "name": "Cardboard_Scatter",
+  "category": "prop",
+  "note": "open cardboard box on its side",
+  "size_m": [
+   0.534,
+   0.588,
+   0.28
+  ]
+ },
+ {
+  "name": "Paper_Scatter",
+  "category": "prop",
+  "note": "loose paper sheets on the floor (~50 cm spread)",
+  "size_m": [
+   0.593,
+   0.503,
+   0.012
+  ]
+ },
+ {
+  "name": "Debris_Pile",
+  "category": "prop",
+  "note": "concrete / tile rubble pile, ~60 cm across",
+  "size_m": [
+   0.709,
+   0.636,
+   0.322
+  ]
+ },
+ {
+  "name": "Ceiling_Tile_Panel",
+  "category": "structure",
+  "note": "1.2 m ceiling tile in a metal grid (grid face +Z). Place at ceiling height",
+  "size_m": [
+   1.24,
+   1.24,
+   0.05
+  ]
+ },
+ {
+  "name": "Ceiling_Tile_Hanging",
+  "category": "structure",
+  "note": "dislodged ceiling tile hanging on two wires; anchor the wire tops at z=0",
+  "size_m": [
+   1.345,
+   1.28,
+   0.642
+  ]
+ },
+ {
+  "name": "Skylight_Broken",
+  "category": "structure",
+  "note": "3.2 m square skylight, one pane missing, one hanging. Frame sits in the ceiling (frame centre at z=0, glass below)",
+  "size_m": [
+   3.32,
+   3.2,
+   0.943
+  ]
+ },
+ {
+  "name": "Flicker_Light",
+  "category": "lighting",
+  "note": "1.2 m fluorescent with a baked irregular flicker (loops every 40 frames). Housing sits against the ceiling (tube faces -Z). Add a point/area light and key it if you want the scene to pulse too",
+  "size_m": [
+   1.28,
+   0.18,
+   0.105
+  ]
+ },
+ {
+  "name": "Graffiti_DeadMall",
+  "category": "decor",
+  "note": "DEAD MALL spray decal, 2.4 x 1.2 m, faces -Y, origin at the bottom centre. Place 2 mm off a wall",
+  "size_m": [
+   2.4,
+   0.012,
+   1.2
+  ]
+ },
+ {
+  "name": "Graffiti_Run",
+  "category": "decor",
+  "note": "RUN spray decal, 1.4 x 0.7 m, faces -Y, origin at the bottom centre",
+  "size_m": [
+   1.4,
+   0.012,
+   0.7
+  ]
+ },
+ {
+  "name": "Graffiti_NoExit",
+  "category": "decor",
+  "note": "NO EXIT spray decal, 1.8 x 0.9 m, faces -Y, origin at the bottom centre",
+  "size_m": [
+   1.8,
+   0.012,
+   0.9
+  ]
+ },
+ {
+  "name": "Mall_Directory_Fallen",
+  "category": "decor",
+  "note": "knocked-over mall directory, grounded",
+  "size_m": [
+   1.005,
+   0.41,
+   1.026
+  ]
+ }
+]

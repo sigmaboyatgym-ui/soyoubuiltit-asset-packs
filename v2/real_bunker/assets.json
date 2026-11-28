@@ -1,0 +1,222 @@
+[
+ {
+  "name": "Bunker_Floor",
+  "category": "structure",
+  "note": "8 x 8 m stained concrete floor, top z=0",
+  "size_m": [
+   8.0,
+   8.0,
+   0.1
+  ]
+ },
+ {
+  "name": "Bunker_Wall",
+  "category": "structure",
+  "note": "8 m concrete wall, 3.0 m, 24 cm thick, front -Y",
+  "size_m": [
+   8.0,
+   0.255,
+   3.0
+  ]
+ },
+ {
+  "name": "Bunker_Ceiling",
+  "category": "structure",
+  "note": "8 x 8 m concrete ceiling slab (bottom face at local z=0). Place at z=3.0",
+  "size_m": [
+   8.0,
+   8.0,
+   0.265
+  ]
+ },
+ {
+  "name": "Blast_Door",
+  "category": "structure",
+  "note": "thick blast-door frame 2.6 m, opening 1.6 x 2.3 m, front -Y. Door closed with a wheel lock.",
+  "size_m": [
+   2.6,
+   0.57,
+   2.8
+  ]
+ },
+ {
+  "name": "Blast_Door_Open",
+  "category": "structure",
+  "note": "thick blast-door frame 2.6 m, opening 1.6 x 2.3 m, front -Y. Door slid open to the left (standing in the opening).",
+  "size_m": [
+   3.53,
+   0.515,
+   2.8
+  ]
+ },
+ {
+  "name": "Bunk_Beds",
+  "category": "furniture",
+  "note": "2.05 x 0.9 m metal bunk beds, ladder on -X, pillows toward +Y. Upper mattress top z=1.44",
+  "size_m": [
+   2.062,
+   0.935,
+   1.85
+  ]
+ },
+ {
+  "name": "Supply_Shelf",
+  "category": "furniture",
+  "note": "1.6 m metal shelf: canned beans/rations on the lower shelves, water jugs on the upper. 1.85 m tall",
+  "size_m": [
+   1.6,
+   0.4,
+   1.86
+  ]
+ },
+ {
+  "name": "Can_Beans",
+  "category": "prop",
+  "note": "11 cm baked-beans can, readable label",
+  "size_m": [
+   0.068,
+   0.072,
+   0.11
+  ]
+ },
+ {
+  "name": "Can_Ration",
+  "category": "prop",
+  "note": "11 cm ration can, readable label",
+  "size_m": [
+   0.068,
+   0.072,
+   0.11
+  ]
+ },
+ {
+  "name": "Water_Jug",
+  "category": "prop",
+  "note": "blue 8-litre water jug",
+  "size_m": [
+   0.186,
+   0.18,
+   0.37
+  ]
+ },
+ {
+  "name": "Jerrycan",
+  "category": "prop",
+  "note": "red 20 L jerrycan",
+  "size_m": [
+   0.22,
+   0.12,
+   0.4
+  ]
+ },
+ {
+  "name": "Radio_Desk",
+  "category": "furniture",
+  "note": "1.4 m steel desk with a radio set (front -Y), antenna, headset. Desk top z=0.77",
+  "size_m": [
+   1.4,
+   0.65,
+   1.24
+  ]
+ },
+ {
+  "name": "CRT_Monitor",
+  "category": "prop",
+  "note": "green-phosphor CRT (SYS ONLINE), screen faces -Y, 42 cm wide",
+  "size_m": [
+   0.42,
+   0.365,
+   0.49
+  ]
+ },
+ {
+  "name": "CRT_Map",
+  "category": "prop",
+  "note": "map CRT (SECTOR 7), screen faces -Y, 42 cm wide",
+  "size_m": [
+   0.42,
+   0.365,
+   0.49
+  ]
+ },
+ {
+  "name": "Hatch_Ladder",
+  "category": "structure",
+  "note": "floor hatch 0.9 x 1.15 m (frame top at z=0) with the lid open toward +Y and a 2.4 m ladder going down. Sit the frame in a hole in Bunker_Floor (or leave it on top)",
+  "size_m": [
+   0.9,
+   1.456,
+   3.405
+  ]
+ },
+ {
+  "name": "Generator",
+  "category": "prop",
+  "note": "diesel generator 1.1 x 0.7 x 0.9 m, exhaust up, cables on the right, front -Y",
+  "size_m": [
+   1.504,
+   0.8,
+   1.108
+  ]
+ },
+ {
+  "name": "Caged_Light",
+  "category": "lighting",
+  "note": "caged bulb, mount at the top (z=0.21). Place against the ceiling (or hang). Emissive bulb already set; add a point light at the bulb",
+  "size_m": [
+   0.192,
+   0.191,
+   0.24
+  ]
+ },
+ {
+  "name": "Sandbag_Stack",
+  "category": "prop",
+  "note": "stack of 8 sandbags, ~1.2 m wide, 0.54 m tall",
+  "size_m": [
+   1.302,
+   0.339,
+   0.52
+  ]
+ },
+ {
+  "name": "Supply_Crate",
+  "category": "prop",
+  "note": "0.7 m wooden supply crate, SUPPLIES stencil, front -Y",
+  "size_m": [
+   0.72,
+   0.54,
+   0.4
+  ]
+ },
+ {
+  "name": "First_Aid_Box",
+  "category": "prop",
+  "note": "wall-mounted first-aid box, 32 cm. Hang so the top is at ~1.5 m, front -Y",
+  "size_m": [
+   0.32,
+   0.12,
+   0.24
+  ]
+ },
+ {
+  "name": "Wall_Map",
+  "category": "decor",
+  "note": "EVACUATION ROUTES wall map, 0.9 x 0.65 m, origin at the bottom centre, faces -Y",
+  "size_m": [
+   0.94,
+   0.025,
+   0.7
+  ]
+ },
+ {
+  "name": "Metal_Chair",
+  "category": "furniture",
+  "note": "simple metal chair, seat z=0.48, faces -Y",
+  "size_m": [
+   0.4,
+   0.426,
+   0.871
+  ]
+ }
+]
