@@ -22,7 +22,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PACKS = ['real_characters', 'real_characters2', 'real_animals', 'real_kitchen', 'real_bathroom', 'real_backyard', 'real_garage', 'real_office',
          'real_livingroom', 'real_kidsbedroom', 'real_porch', 'real_store', 'real_street_night',
          'toon_characters', 'toon_classroom', 'toon_grocery', 'toon_desert', 'toon_vehicles']
-PACKS_V4 = ['real_zombies', 'real_robbers', 'real_weapons_props', 'real_fx', 'real_abandoned_mall', 'real_abandoned_shops', 'real_bunker']
+PACKS_V4 = ['real_zombies', 'real_robbers', 'real_weapons_props', 'real_fx', 'real_abandoned_mall', 'real_abandoned_shops', 'real_bunker', 'real_anatomy', 'real_pets_gear', 'real_nature', 'real_weather_fx', 'real_hospital', 'real_school', 'real_body_science', 'real_space', 'real_apocalypse_extras']
 PACKS += [p for p in PACKS_V4 if os.path.isdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), p))]
 CAPTION_FONT = '/usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf'
 

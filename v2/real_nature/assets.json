@@ -1,0 +1,172 @@
+[
+ {
+  "name": "Tree",
+  "category": "nature",
+  "note": "deciduous tree, ~2.0 m canopy, trunk 20 cm. Origin at the base. Scale 1.4 for a large tree.",
+  "size_m": [
+   0.936,
+   0.692,
+   1.86
+  ]
+ },
+ {
+  "name": "Pine_Tree",
+  "category": "nature",
+  "note": "pine tree, 2.4 m, needle textures. Origin at the base.",
+  "size_m": [
+   1.1,
+   1.1,
+   2.387
+  ]
+ },
+ {
+  "name": "Sapling",
+  "category": "nature",
+  "note": "young tree, 0.65 m. Origin at the base.",
+  "size_m": [
+   0.315,
+   0.272,
+   0.628
+  ]
+ },
+ {
+  "name": "Bush",
+  "category": "nature",
+  "note": "leafy bush, 45 cm tall, 50 cm across. Origin at the base.",
+  "size_m": [
+   0.519,
+   0.449,
+   0.374
+  ]
+ },
+ {
+  "name": "Grass_Tuft",
+  "category": "nature",
+  "note": "clump of grass, 13 cm. Scatter and rotate for a lawn or field.",
+  "size_m": [
+   0.093,
+   0.097,
+   0.157
+  ]
+ },
+ {
+  "name": "Rock",
+  "category": "nature",
+  "note": "mid-size boulder, ~30 cm. Origin at the base. Scale and rotate for variety.",
+  "size_m": [
+   0.383,
+   0.278,
+   0.23
+  ]
+ },
+ {
+  "name": "Pebbles",
+  "category": "nature",
+  "note": "cluster of four pebbles, ~12 cm spread. Origin at the base.",
+  "size_m": [
+   0.161,
+   0.125,
+   0.049
+  ]
+ },
+ {
+  "name": "Fallen_Log",
+  "category": "nature",
+  "note": "fallen log, 90 cm along X, 18 cm thick, moss patches. Origin at the base.",
+  "size_m": [
+   0.924,
+   0.363,
+   0.2
+  ]
+ },
+ {
+  "name": "Tree_Stump",
+  "category": "nature",
+  "note": "tree stump, 30 cm tall, 28 cm across, cut face on top. Origin at the base.",
+  "size_m": [
+   0.346,
+   0.28,
+   0.305
+  ]
+ },
+ {
+  "name": "Dirt_Mound",
+  "category": "nature",
+  "note": "dirt mound, 16 cm tall, 60 cm across. Origin at the base.",
+  "size_m": [
+   0.551,
+   0.449,
+   0.242
+  ]
+ },
+ {
+  "name": "Grass_Patch",
+  "category": "set",
+  "note": "1 x 1 m grass ground tile, top at z=0. Tile and rotate for a lawn or park.",
+  "size_m": [
+   1.0,
+   1.0,
+   0.04
+  ]
+ },
+ {
+  "name": "Dirt_Patch",
+  "category": "set",
+  "note": "1 x 1 m dirt ground tile, top at z=0.",
+  "size_m": [
+   1.0,
+   1.0,
+   0.04
+  ]
+ },
+ {
+  "name": "Sand_Patch",
+  "category": "set",
+  "note": "1 x 1 m sand ground tile, top at z=0. Tile for a beach.",
+  "size_m": [
+   1.0,
+   1.0,
+   0.04
+  ]
+ },
+ {
+  "name": "Water_Plane",
+  "category": "set",
+  "note": "1.2 x 1.2 m water surface, slightly transparent-looking blue, top at z=0. Tile for a pond, pool or ocean.",
+  "size_m": [
+   1.2,
+   1.2,
+   0.02
+  ]
+ },
+ {
+  "name": "Wave_Foam",
+  "category": "fx",
+  "note": "1 m strip of sea foam, use on a Water_Plane edge. Origin at the base, length along X.",
+  "size_m": [
+   1.0,
+   0.18,
+   0.02
+  ]
+ },
+ {
+  "name": "Beach_Umbrella",
+  "category": "prop",
+  "note": "beach umbrella, 1.45 m, red canopy. Origin at the base of the pole.",
+  "size_m": [
+   1.1,
+   1.1,
+   1.45
+  ]
+ },
+ {
+  "name": "Driftwood",
+  "category": "nature",
+  "note": "bleached branch, 50 cm along X. Origin at the base.",
+  "size_m": [
+   0.5,
+   0.231,
+   0.169
+  ]
+ }
+]

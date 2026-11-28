@@ -148,11 +148,11 @@ for i in range(5):
     o.keyframe_insert('scale', frame=28); o.keyframe_insert('location', frame=28)
     hide_after(o, 28); parts.append(o)
 
-# crunchy fire cards through the mid fireball
-for i, tex in enumerate(('v4_fire_card', 'v4_fire_card2')):
+# crunchy fire cards through the mid fireball (smaller, several angles so they don't slash flat)
+for i, (tex, rx, rz) in enumerate((('v4_fire_card', 75, 20), ('v4_fire_card2', 105, -55), ('v4_fire_card3', 90, 110))):
     m = emit_tex(f'FX_ExCard{i}', tex, 2.4)
-    o = plane(0.7, 0.9, loc=(0, 0, 0.38), rot=(R(90), 0, R(55 * i)), m=m)
-    key_scale(o, [(1, 0.1), (4, 1.05), (8, 1.35), (18, 0.85), (26, 0.05)])
+    o = plane(0.38, 0.48, loc=(0.02 * (i - 1), 0.02 * (i % 2), 0.34), rot=(R(rx), R(12 * (i - 1)), R(rz)), m=m)
+    key_scale(o, [(1, 0.1), (4, 1.05), (8, 1.2), (18, 0.8), (26, 0.05)])
     key_emit(m, [(1, 2.6), (6, 2.8), (18, 0.8), (26, 0)])
     hide_after(o, 26); parts.append(o)
 
@@ -198,12 +198,16 @@ for i, (x, z) in enumerate(((-0.07, 0.20), (0.08, 0.24))):
     for f, k in ((1, 1.0), (6, 0.82), (12, 1.15), (18, 0.9), (24, 1.0)):
         o.scale = (k * 0.9, k * 0.6, k * 1.4); o.keyframe_insert('scale', frame=f)
     cycle_obj(o, 24); parts.append(o)
-# crunchy fire cards
-for i, (tex, yaw) in enumerate((('v4_fire_card', 20), ('v4_fire_card2', -50), ('v4_fire_card3', 80))):
+# crunchy fire cards — smaller, mixed tilts so a side view isn't a flat orange slash
+for i, (tex, rx, ry, rz) in enumerate((
+        ('v4_fire_card', 78, 8, 20),
+        ('v4_fire_card2', 102, -10, -50),
+        ('v4_fire_card3', 90, 0, 80),
+        ('v4_fire_card', 70, 18, 140))):
     m = emit_tex(f'FX_FCard{i}', tex, 2.2)
-    o = plane(0.28, 0.42, loc=(0.0, 0.0, 0.26), rot=(R(90), 0, R(yaw)), m=m)
-    for f, k in ((1, 1.0), (5 + i, 1.12), (11, 0.88), (17, 1.15), (24, 1.0)):
-        o.scale = (k, 1, k); o.keyframe_insert('scale', frame=f)
+    o = plane(0.16, 0.26, loc=(0.02 * (i % 2 - 0.5), 0.015 * (i - 1.5), 0.24 + 0.02 * i), rot=(R(rx), R(ry), R(rz)), m=m)
+    for fr, k in ((1, 1.0), (5 + i, 1.10), (11, 0.90), (17, 1.12), (24, 1.0)):
+        o.scale = (k, 1, k); o.keyframe_insert('scale', frame=fr)
     key_emit(m, [(1, 2.0), (8, 2.5), (16, 1.7), (24, 2.0)], cycle=True)
     cycle_obj(o, 24); parts.append(o)
 # a little smoke at the top
@@ -342,9 +346,9 @@ for o in parts_static:
 rotor = bpy.data.objects.new('Alarm_Rotor', None); bpy.context.scene.collection.objects.link(rotor)
 rotor.empty_display_type = 'PLAIN_AXES'; rotor.empty_display_size = 0.04
 rotor.parent = root; rotor.location = (0, 0, 0.08)
-# cone beam along +X, 0.5 m long, wide end out (reads as a beacon cone, not a giant blade)
-beam_m = pure_emit('FX_Beam', (0.95, 0.05, 0.02), 1.8, alpha=0.4)
-beam = cyl(0.02, 0.50, (0.30, 0, 0), (0, R(90), 0), beam_m, 8, r2=0.10)
+# cone beam along +X, short so it doesn't dominate the 17 cm lamp in previews
+beam_m = pure_emit('FX_Beam', (0.95, 0.05, 0.02), 1.6, alpha=0.32)
+beam = cyl(0.015, 0.22, (0.14, 0, 0), (0, R(90), 0), beam_m, 8, r2=0.05)
 mw = beam.matrix_world.copy(); beam.parent = rotor; beam.matrix_world = mw
 # spin the rotor around Z, 360 deg / 48 frames, linear, looping
 rotor.rotation_euler = (0, 0, 0); rotor.keyframe_insert('rotation_euler', frame=1)
@@ -355,7 +359,7 @@ if rotor.animation_data and rotor.animation_data.action:
         m = fc.modifiers.new(type='CYCLES'); m.mode_after = 'REPEAT'; m.mode_before = 'REPEAT'
 root['lp_measure_frame'] = 16
 register('Alarm_Light', root, 'fx',
-         'rotating red beacon, looping 48-frame spin + pulse, with a conical beam (~0.5 m). Origin at the base, ~17 cm tall. Sit it on a wall bracket or a ceiling (rotate 180). Add a red point light if you want the room to strobe.')
+         'rotating red beacon, looping 48-frame spin + pulse, with a short conical beam (~22 cm). Origin at the base, ~17 cm tall. Sit it on a wall bracket or a ceiling (rotate 180). Add a red point light if you want the room to strobe.')
 
 # preview items: show explosion mid-burst, fire lit, etc.
 def fx_item(label, top, frame, view=(0.7, -1, 0.4)):
@@ -377,7 +381,7 @@ items = [
     dict(label='Glass_Shards', tops=[A['Glass_Shards']], view=(0.6, -1, 0.5)),
     dict(label='Bullet_Hole', tops=[A['Bullet_Hole']], view=(0.2, -1, 0.8)),
     dict(label='Scorch_Mark', tops=[A['Scorch_Mark']], view=(0.6, -1, 0.8)),
-    fx_item('Alarm_Light (f16)', A['Alarm_Light'], 16, (0.6, -1, 0.25)),
+    fx_item('Alarm_Light (f16)', A['Alarm_Light'], 16, (0.9, -1.4, 0.55)),
 ]
 
 # patch save_export to allow animations (v2lib default is export_animations=False)

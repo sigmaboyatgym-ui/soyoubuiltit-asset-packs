@@ -48,6 +48,19 @@ HUMAN_POSES = {
              'forearm.L': (-10, 0, 0), 'forearm.R': (-24, 0, 0)},
     'look_left': {'neck': (0, 0, 14), 'head': (0, 0, 22)}, 'look_right': {'neck': (0, 0, -14), 'head': (0, 0, -22)},
     'look_up': {'neck': (-10, 0, 0), 'head': (-18, 0, 0)}, 'look_down': {'neck': (12, 0, 0), 'head': (20, 0, 0)},
+    'talk': {'upperarm.R': (-36, 22, 0), 'forearm.R': (-72, 0, 18), 'hand.R': (0, 0, 12), 'upperarm.L': (-8, -8, 0),
+             'head': (2, 0, -4), 'spine': (2, 0, 3)},
+    'celebrate': {'upperarm.L': (0, -128, 0), 'forearm.L': (0, -24, 0), 'upperarm.R': (0, 128, 0), 'forearm.R': (0, 24, 0),
+                  'head': (-10, 0, 0), 'spine': (-6, 0, 0), 'chest': (-4, 0, 0)},
+    'fall': {'root': {'rot': (-55, 0, 18)}, 'spine': (-8, 0, 0), 'head': (-16, 0, 8),
+             'upperarm.L': (0, -86, 0), 'forearm.L': (-20, 0, 0), 'upperarm.R': (0, 90, 0), 'forearm.R': (-16, 0, 0),
+             'thigh.L': (-48, 0, -8), 'shin.L': (20, 0, 0), 'thigh.R': (16, 0, 8), 'shin.R': (36, 0, 0)},
+    'run': {'spine': (12, 0, 0), 'neck': (-6, 0, 0), 'head': (-6, 0, 0), 'thigh.L': (-58, 0, 0), 'shin.L': (78, 0, 0), 'foot.L': (-10, 0, 0),
+            'thigh.R': (30, 0, 0), 'shin.R': (62, 0, 0), 'foot.R': (10, 0, 0), 'upperarm.L': (40, -6, 0), 'forearm.L': (-80, 0, 0),
+            'upperarm.R': (-52, 6, 0), 'forearm.R': (-74, 0, 0)},
+    'scared': {'spine': (8, 0, 0), 'chest': (6, 0, 0), 'neck': (6, 0, 0), 'head': (8, 0, 0),
+               'upperarm.L': (-20, -50, 0), 'forearm.L': (-70, 0, -20), 'upperarm.R': (-20, 50, 0), 'forearm.R': (-70, 0, 20),
+               'thigh.L': (0, 0, -6), 'thigh.R': (0, 0, 6)},
 }
 
 def human(name, P):
@@ -153,11 +166,14 @@ def human(name, P):
             rf = [(shh * 0.98, sw * 0.82), (shh * 1.1, sw), (shh * 0.95, sw * 1.04), (shh * 0.72, sw * 0.96), (shh * 0.5, sw * 0.7)]
             pf = [p + Vector((0, 0, 0.0015)) for p in ptsf]
             A(tube(pf, rf, [shoe], sides=10, up=(0, 0, 1), vg=f'foot.{k}', cap=('dome', 'dome'), uv_tile=0.3))
-            if P.get('feet') == 'boot':   # work boot: tall shaft + collar, short sock above
-                A(tube([Vector((fx, 0.03, shh * 1.3)), Vector((fx, 0.028, Z(0.068))), Vector((fx, 0.028, Z(0.075)))], [sw * 1.12, sw * 1.06, sw * 1.1], [shoe], sides=10,
+            if P.get('feet') == 'boot':   # mid-calf work boot: lower shaft on the foot bone, upper shaft + collar on the shin
+                A(tube([Vector((fx, 0.03, shh * 1.3)), Vector((fx, 0.028, Z(0.10)))], [sw * 1.14, sw * 1.10], [shoe], sides=10,
                        up=(0, -1, 0), vg=f'foot.{k}', cap=('flat', 'flat'), uv_tile=0.3))
-                A(tube([Vector((fx, 0.028, Z(0.074))), Vector((fx, 0.028, Z(0.096)))], [sw * 0.98, sw * 0.92], [M.get('sock', shoe)], sides=10,
-                       up=(0, -1, 0), vg=f'foot.{k}', cap=('flat', 'flat'), uv_tile=0.2))
+                A(tube([Vector((fx, 0.028, Z(0.098))), Vector((fx, 0.026, Z(0.16))), Vector((fx, 0.026, Z(0.175)))], [sw * 1.10, sw * 1.16, sw * 1.22], [shoe], sides=10,
+                       up=(0, -1, 0), vg=f'shin.{k}', cap=('flat', 'flat'), uv_tile=0.3))
+                # collar
+                A(tube([Vector((fx, 0.026, Z(0.172))), Vector((fx, 0.026, Z(0.185)))], [sw * 1.24, sw * 1.18], [shoe], sides=10,
+                       up=(0, -1, 0), vg=f'shin.{k}', cap=('flat', 'flat'), uv_tile=0.2))
             else:
                 A(tube([Vector((fx, 0.03, shh * 1.4)), Vector((fx, 0.03, Z(0.085)))], [sw * 0.78, sw * 0.74], [M.get('sock', shoe)], sides=10,
                        up=(0, -1, 0), vg=f'foot.{k}', cap=('flat', 'flat'), uv_tile=0.2))
@@ -587,10 +603,24 @@ CAT_POSES = {
             'leg.FL': (-84, 0, 0), 'leg.FR': (-84, 0, 0), 'lower.FL': (6, 0, 0), 'lower.FR': (6, 0, 0), 'paw.FL': (38, 0, 0), 'paw.FR': (38, 0, 0),
             'leg.BL': (-59, 0, -10), 'leg.BR': (-59, 0, 10), 'lower.BL': (94, 0, 0), 'lower.BR': (94, 0, 0), 'paw.BL': (-101, 0, 0), 'paw.BR': (-101, 0, 0),
             'tail1': (50, 0, 30), 'tail2': (0, 0, 35), 'tail3': (0, 0, 30), 'tail4': (0, 0, 25)},
-    'lie_side': {'root': {'rot': (0, -85, 0)}, 'hips': (-16, 0, 0), 'spine': (6, 0, 0), 'chest': (12, 0, 0), 'neck': (-6, 18, 0), 'head': (-4, 14, 0),
-                 'leg.FL': (-55, 0, 0), 'lower.FL': (55, 0, 0), 'paw.FL': (25, 0, 0), 'leg.FR': (-35, 0, 0), 'lower.FR': (40, 0, 0), 'paw.FR': (20, 0, 0),
-                 'leg.BL': (-50, 0, 0), 'lower.BL': (70, 0, 0), 'paw.BL': (-40, 0, 0), 'leg.BR': (-30, 0, 0), 'lower.BR': (55, 0, 0), 'paw.BR': (-35, 0, 0),
-                 'tail1': (-30, 0, -20), 'tail2': (-12, 0, -14), 'tail3': (-8, 0, -12), 'tail4': (-6, 0, -10)},
+    'lie_side': {'root': {'rot': (0, -85, 0)}, 'hips': (-10, 0, 0), 'spine': (8, 0, 0), 'chest': (14, 0, 0), 'neck': (-8, 22, 0), 'head': (-6, 16, 0),
+                 'leg.FL': (-75, 0, 16), 'lower.FL': (105, 0, 0), 'paw.FL': (32, 0, 0),
+                 'leg.FR': (-18, 0, -10), 'lower.FR': (28, 0, 0), 'paw.FR': (16, 0, 0),
+                 'leg.BL': (-88, 0, 14), 'lower.BL': (118, 0, 0), 'paw.BL': (-55, 0, 0),
+                 'leg.BR': (-22, 0, -8), 'lower.BR': (48, 0, 0), 'paw.BR': (-22, 0, 0),
+                 'tail1': (-24, 0, -18), 'tail2': (-10, 0, -12), 'tail3': (-8, 0, -10), 'tail4': (-6, 0, -8)},
+    'pounce': {'root': {'loc': (0, 0.04, 0.02)}, 'hips': (22, 0, 0), 'spine': (-8, 0, 0), 'chest': (-16, 0, 0), 'neck': (-12, 0, 0), 'head': (8, 0, 0),
+               'leg.FL': (-70, 0, 0), 'leg.FR': (-66, 0, 0), 'lower.FL': (-8, 0, 0), 'lower.FR': (-8, 0, 0), 'paw.FL': (16, 0, 0), 'paw.FR': (16, 0, 0),
+               'leg.BL': (28, 0, -6), 'leg.BR': (28, 0, 6), 'lower.BL': (70, 0, 0), 'lower.BR': (70, 0, 0), 'paw.BL': (-40, 0, 0), 'paw.BR': (-40, 0, 0),
+               'tail1': (-20, 0, 0), 'tail2': (-8, 0, 0)},
+    'knead': {'neck': (-8, 0, 0), 'head': (6, 0, 0),
+              'leg.FL': (40, 0, -8), 'leg.FR': (48, 0, 8), 'lower.FL': (-100, 0, 0), 'lower.FR': (-80, 0, 0), 'paw.FL': (30, 0, 0), 'paw.FR': (20, 0, 0),
+              'leg.BL': (-50, 0, -6), 'leg.BR': (-50, 0, 6), 'lower.BL': (90, 0, 0), 'lower.BR': (90, 0, 0), 'paw.BL': (-90, 0, 0), 'paw.BR': (-90, 0, 0),
+              'tail1': (20, 0, 16), 'tail2': (8, 0, 12)},
+    'run': {'hips': (-8, 0, 0), 'spine': (4, 0, 0), 'chest': (6, 0, 0), 'neck': (-8, 0, 0),
+            'leg.FL': (-48, 0, 0), 'lower.FL': (10, 0, 0), 'leg.FR': (30, 0, 0), 'lower.FR': (40, 0, 0),
+            'leg.BL': (24, 0, 0), 'lower.BL': (30, 0, 0), 'leg.BR': (-40, 0, 0), 'lower.BR': (20, 0, 0),
+            'tail1': (-16, 0, 0), 'tail2': (-8, 0, 0)},
     'stretch': {'root': {'loc': (0, 0.02, 0)}, 'hips': (12, 0, 0), 'spine': (6, 0, 0), 'chest': (6, 0, 0), 'neck': (-16, 0, 0), 'head': (-12, 0, 0),
                 'leg.FL': (-62, 0, 0), 'leg.FR': (-58, 0, 0), 'lower.FL': (-6, 0, 0), 'lower.FR': (-6, 0, 0), 'paw.FL': (20, 0, 0), 'paw.FR': (20, 0, 0),
                 'leg.BL': (-10, 0, 0), 'leg.BR': (-10, 0, 0), 'lower.BL': (4, 0, 0), 'tail1': (-40, 0, 0), 'tail2': (-12, 0, 0), 'tail3': (8, 0, 0)},

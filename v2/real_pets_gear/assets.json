@@ -1,0 +1,162 @@
+[
+ {
+  "name": "Litter_Box",
+  "category": "pet",
+  "note": "open litter box, 42 x 32 cm, litter surface at ~5 cm. Origin at the base.",
+  "size_m": [
+   0.42,
+   0.32,
+   0.16
+  ]
+ },
+ {
+  "name": "Litter_Scoop",
+  "category": "pet",
+  "note": "litter scoop, 22 cm, scoop faces -Y. Origin at the base.",
+  "size_m": [
+   0.08,
+   0.3,
+   0.022
+  ]
+ },
+ {
+  "name": "Scratching_Post",
+  "category": "pet",
+  "note": "sisal scratching post, 70 cm, 28 cm base. Origin at the base.",
+  "size_m": [
+   0.28,
+   0.28,
+   0.69
+  ]
+ },
+ {
+  "name": "Cat_Tree",
+  "category": "pet",
+  "note": "two-level cat tree with a hidey-cube and dangly toy, 1.04 m. Origin at the base, front -Y.",
+  "size_m": [
+   0.55,
+   0.45,
+   1.025
+  ]
+ },
+ {
+  "name": "Cat_Bed",
+  "category": "pet",
+  "note": "plush round cat bed, 44 cm across, cushion at 3.5 cm. Origin at the base.",
+  "size_m": [
+   0.44,
+   0.44,
+   0.12
+  ]
+ },
+ {
+  "name": "Laser_Pointer",
+  "category": "pet",
+  "note": "hand-held laser pointer, 13 cm, beam end toward -Y (yellow lens). Origin at the base. V.attach to hand.R.",
+  "size_m": [
+   0.018,
+   0.13,
+   0.018
+  ]
+ },
+ {
+  "name": "Yarn_Ball",
+  "category": "pet",
+  "note": "ball of yarn, 11 cm, with loose strands. Origin at the base.",
+  "size_m": [
+   0.105,
+   0.11,
+   0.11
+  ]
+ },
+ {
+  "name": "Cat_Box",
+  "category": "pet",
+  "note": "open cardboard box a cat can sit in, 36 x 30 cm, 22 cm walls, flaps up. Origin at the base, opening up.",
+  "size_m": [
+   0.36,
+   0.551,
+   0.258
+  ]
+ },
+ {
+  "name": "Toy_Mouse",
+  "category": "pet",
+  "note": "plush toy mouse, 8 cm, faces -Y, yarn tail. Origin at the base.",
+  "size_m": [
+   0.046,
+   0.146,
+   0.05
+  ]
+ },
+ {
+  "name": "Cat_Carrier",
+  "category": "pet",
+  "note": "hard-sided cat carrier, 48 x 32 x 34 cm, door grate faces -Y. Origin at the base.",
+  "size_m": [
+   0.48,
+   0.375,
+   0.346
+  ]
+ },
+ {
+  "name": "Leash",
+  "category": "pet",
+  "note": "coiled dog leash with a metal clip, 18 cm coil. Origin at the base.",
+  "size_m": [
+   0.225,
+   0.164,
+   0.067
+  ]
+ },
+ {
+  "name": "Dog_Bed",
+  "category": "pet",
+  "note": "bolster dog bed, 70 x 50 cm, mattress at 5 cm. Origin at the base, opening along the long sides.",
+  "size_m": [
+   0.7,
+   0.5,
+   0.13
+  ]
+ },
+ {
+  "name": "Dog_Bowl",
+  "category": "pet",
+  "note": "steel dog food bowl with kibble, 18 cm. Origin at the base. Pair with backyard Dog_Water_Bowl.",
+  "size_m": [
+   0.18,
+   0.18,
+   0.05
+  ]
+ },
+ {
+  "name": "Cone_Collar",
+  "category": "pet",
+  "note": "vet Elizabethan collar (cone of shame), 22 cm, sits around a pet neck (slide onto the neck, origin at the small end / base).",
+  "size_m": [
+   0.342,
+   0.36,
+   0.245
+  ]
+ },
+ {
+  "name": "Treat_Bag",
+  "category": "pet",
+  "note": "standup treat bag, 14 cm, label faces -Y. Origin at the base.",
+  "size_m": [
+   0.1,
+   0.042,
+   0.14
+  ]
+ },
+ {
+  "name": "Vet_Scale",
+  "category": "pet",
+  "note": "vet platform scale, 50 x 30 cm, display at the +X,-Y corner. Top at 4 cm. Origin at the base.",
+  "size_m": [
+   0.5,
+   0.3,
+   0.08
+  ]
+ }
+]
