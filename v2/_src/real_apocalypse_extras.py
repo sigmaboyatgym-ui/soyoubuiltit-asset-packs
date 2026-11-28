@@ -1,7 +1,7 @@
 # Survivors, soldier, barricade, burning car, tent, camp — extras for zombie / collapse stories.
 import sys, math; sys.path.insert(0, '/workspace/assets_v2/_src')
 from kit_v4 import *
-from rc_cast import human_mats, tile, x_tatters, x_belt
+from rc_cast import human_mats, tile, x_belt
 reset(); PACK = 'real_apocalypse_extras'; chars = []
 
 def person(name, k, note, P, top, pants, shoe, hair, brow, eye, sock=None, **mx):

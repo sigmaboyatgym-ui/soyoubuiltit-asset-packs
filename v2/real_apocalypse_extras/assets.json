@@ -1,0 +1,112 @@
+[
+ {
+  "name": "Survivor_Man",
+  "category": "character",
+  "note": "1.82 m, heavyset survivor; dirty grey hoodie, dark jeans, work boots, beanie, short beard. Same face as Marcus in a collapse outfit. All human poses plus run, crouch_sneak, aiming, carry_duffel.",
+  "size_m": [
+   0.634,
+   0.391,
+   1.853
+  ]
+ },
+ {
+  "name": "Survivor_Woman",
+  "category": "character",
+  "note": "1.74 m, athletic survivor; worn olive jacket, black jeans, boots, hood up. Same face as Tasha in a collapse outfit. All human poses plus run and crouch_sneak.",
+  "size_m": [
+   0.484,
+   0.339,
+   1.812
+  ]
+ },
+ {
+  "name": "Soldier",
+  "category": "character",
+  "note": "1.80 m; olive fatigues, cargo pants, combat boots, helmet. Same face as Police_Officer in military gear. All human poses plus run, crouch_sneak and aiming.",
+  "size_m": [
+   0.583,
+   0.354,
+   1.84
+  ]
+ },
+ {
+  "name": "Barricade",
+  "category": "set",
+  "note": "wood plank barricade, 1.6 m wide, 1.2 m tall, a pallet leaning on the +Y side. Origin at the base, faces -Y. Line these across a mall corridor or a street.",
+  "size_m": [
+   1.603,
+   0.986,
+   1.2
+  ]
+ },
+ {
+  "name": "Burning_Car",
+  "category": "vehicle",
+  "note": "burned sedan on fire, ~4.2 m, nose toward -Y, flames on the hood and cabin. Origin at the base (wheel contact). Drop extra real_fx Fire or Smoke_Plume on the hood for a bigger blaze.",
+  "size_m": [
+   2.017,
+   3.3,
+   1.828
+  ]
+ },
+ {
+  "name": "Tent",
+  "category": "set",
+  "note": "two-person ridge tent, 2.0 x 1.4 m, 1.0 m tall, door flap at the -X end. Origin at the base.",
+  "size_m": [
+   2.185,
+   1.4,
+   1.027
+  ]
+ },
+ {
+  "name": "Gas_Mask",
+  "category": "prop",
+  "note": "gas mask, 16 cm, visor and filter face -Y. Origin at the base. Place it on a table, or parent it to a character head and hide the face.",
+  "size_m": [
+   0.161,
+   0.215,
+   0.153
+  ]
+ },
+ {
+  "name": "Ammo_Crate",
+  "category": "prop",
+  "note": "olive military crate, 80 x 50 x 40 cm, stencil faces -Y. Origin at the base. Stack or use as a cover prop.",
+  "size_m": [
+   0.84,
+   0.502,
+   0.46
+  ]
+ },
+ {
+  "name": "Campfire",
+  "category": "fx",
+  "note": "rock-ring campfire, 40 cm across, flames to ~25 cm. Origin at the base. Add real_fx Fire or Smoke_Plume on top for a bigger fire.",
+  "size_m": [
+   0.414,
+   0.393,
+   0.302
+  ]
+ },
+ {
+  "name": "Sleeping_Bag",
+  "category": "prop",
+  "note": "sleeping bag, ~80 cm long along Y, hood at -Y, 12 cm thick. Origin at the base. Park it in the Tent.",
+  "size_m": [
+   0.329,
+   0.783,
+   0.144
+  ]
+ },
+ {
+  "name": "Road_Barrier",
+  "category": "set",
+  "note": "striped road barrier, 1.4 m wide, 0.9 m tall. Origin at the base, faces -Y. Line these across a street.",
+  "size_m": [
+   1.4,
+   0.445,
+   0.89
+  ]
+ }
+]
