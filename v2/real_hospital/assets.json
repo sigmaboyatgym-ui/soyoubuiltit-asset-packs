@@ -1,0 +1,152 @@
+[
+ {
+  "name": "Hosp_Floor",
+  "category": "set",
+  "note": "2 x 2 m hospital tile floor, top at z=0. Tile for a ward or clinic.",
+  "size_m": [
+   2.0,
+   2.0,
+   0.02
+  ]
+ },
+ {
+  "name": "Hosp_Wall",
+  "category": "set",
+  "note": "2 m wide, 2.4 m hospital wall, cream wainscot to 0.85 m, faces -Y.",
+  "size_m": [
+   2.0,
+   0.08,
+   2.4
+  ]
+ },
+ {
+  "name": "Hospital_Bed",
+  "category": "furniture",
+  "note": "hospital bed, 2.05 x 0.92 m, mattress top at 0.57 m, pillow at the -X end. Origin at the base. Pose a character lie_back on the mattress.",
+  "size_m": [
+   2.095,
+   0.96,
+   0.84
+  ]
+ },
+ {
+  "name": "IV_Stand",
+  "category": "prop",
+  "note": "IV pole, 1.70 m, bag on the +X side, tube hanging down. Origin at the base. Park it beside Hospital_Bed at the pillow end.",
+  "size_m": [
+   0.32,
+   0.28,
+   1.7
+  ]
+ },
+ {
+  "name": "Gurney",
+  "category": "furniture",
+  "note": "wheeled gurney, 1.85 x 0.62 m, pad top at 0.82 m. Origin at the base.",
+  "size_m": [
+   1.85,
+   0.62,
+   0.82
+  ]
+ },
+ {
+  "name": "Exam_Table",
+  "category": "furniture",
+  "note": "clinic exam table, pad 1.50 x 0.58 m, top at 0.80 m, headrest at +X. Origin at the base.",
+  "size_m": [
+   1.5,
+   0.58,
+   0.96
+  ]
+ },
+ {
+  "name": "Heart_Monitor",
+  "category": "electronics",
+  "note": "bedside heart monitor on a short stand, 0.36 m tall, screen faces -Y. Origin at the base. Sit it on a nightstand or the floor.",
+  "size_m": [
+   0.32,
+   0.195,
+   0.41
+  ]
+ },
+ {
+  "name": "Waiting_Chair",
+  "category": "furniture",
+  "note": "clinic waiting-room chair, seat at 0.42 m, faces -Y. Origin at the base.",
+  "size_m": [
+   0.5,
+   0.49,
+   0.91
+  ]
+ },
+ {
+  "name": "Privacy_Curtain",
+  "category": "furniture",
+  "note": "privacy curtain on a ceiling-height pole, 2.0 m tall, drape 1.16 m along +X. Origin at the pole base.",
+  "size_m": [
+   1.21,
+   0.04,
+   2.0
+  ]
+ },
+ {
+  "name": "Stethoscope",
+  "category": "prop",
+  "note": "stethoscope lying flat, 20 cm, chest piece toward -Y. Origin at the base. V.attach to a hand or drape on a neck.",
+  "size_m": [
+   0.243,
+   0.17,
+   0.036
+  ]
+ },
+ {
+  "name": "Syringe",
+  "category": "prop",
+  "note": "syringe, 16 cm along X, needle toward -X. Origin at the base. V.attach to hand.R.",
+  "size_m": [
+   0.175,
+   0.022,
+   0.022
+  ]
+ },
+ {
+  "name": "Pill_Bottle",
+  "category": "prop",
+  "note": "amber pill bottle, 9 cm, label faces -Y. Origin at the base.",
+  "size_m": [
+   0.049,
+   0.053,
+   0.096
+  ]
+ },
+ {
+  "name": "Clipboard",
+  "category": "prop",
+  "note": "clipboard with paper, 22 x 32 cm, clip at +Y. Origin at the base. V.attach to a hand.",
+  "size_m": [
+   0.22,
+   0.32,
+   0.02
+  ]
+ },
+ {
+  "name": "Wheelchair",
+  "category": "furniture",
+  "note": "manual wheelchair, seat at 0.46 m, faces -Y, big wheels on X. Origin at the base. Pose a character sit in it and hide or drop the chair legs.",
+  "size_m": [
+   0.6,
+   0.64,
+   0.89
+  ]
+ },
+ {
+  "name": "Crash_Cart",
+  "category": "furniture",
+  "note": "red crash cart, 0.55 x 0.40 x 0.94 m. Origin at the base, drawers face -Y.",
+  "size_m": [
+   0.55,
+   0.4,
+   1.0
+  ]
+ }
+]

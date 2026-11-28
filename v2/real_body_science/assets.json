@@ -1,0 +1,112 @@
+[
+ {
+  "name": "Lungs",
+  "category": "anatomy",
+  "note": "pair of lungs with trachea, ~32 cm tall, ~28 cm across. Origin at the base of the lower lobes, trachea up +Z. Faces -Y.",
+  "size_m": [
+   0.385,
+   0.155,
+   0.442
+  ]
+ },
+ {
+  "name": "Stomach",
+  "category": "anatomy",
+  "note": "stomach, ~22 cm, J-shape, cardia up and slightly -X, pylorus toward +X. Origin at the base.",
+  "size_m": [
+   0.227,
+   0.123,
+   0.231
+  ]
+ },
+ {
+  "name": "Eye",
+  "category": "anatomy",
+  "note": "eyeball, 24 mm, looks toward -Y. Origin at the base. Scale 8-12 for a hero close-up.",
+  "size_m": [
+   0.046,
+   0.051,
+   0.048
+  ]
+ },
+ {
+  "name": "Eye_Cutaway",
+  "category": "anatomy",
+  "note": "eyeball with a cut face toward +X showing iris, pupil and inner humor, 24 mm. Looks toward -Y. Scale 8-12 for a close-up. Origin at the base.",
+  "size_m": [
+   0.046,
+   0.049,
+   0.048
+  ]
+ },
+ {
+  "name": "Cell",
+  "category": "science",
+  "note": "animal cell with nucleus and mitochondria, 10 cm (schematic, not to scale). Origin at the base. Scale down for a microscopic field of many cells.",
+  "size_m": [
+   0.109,
+   0.1,
+   0.09
+  ]
+ },
+ {
+  "name": "Virus",
+  "category": "science",
+  "note": "spiky virus particle, 10 cm schematic. Origin at the base. Duplicate and tint for a outbreak field.",
+  "size_m": [
+   0.079,
+   0.078,
+   0.1
+  ]
+ },
+ {
+  "name": "Bacterium",
+  "category": "science",
+  "note": "rod-shaped bacterium with a flagellum, 12 cm schematic, long axis along X. Origin at the base.",
+  "size_m": [
+   0.173,
+   0.061,
+   0.045
+  ]
+ },
+ {
+  "name": "DNA",
+  "category": "science",
+  "note": "DNA double helix, 26 cm tall schematic. Origin at the base, helix up +Z. Scale 2-4 for a hero shot.",
+  "size_m": [
+   0.07,
+   0.069,
+   0.25
+  ]
+ },
+ {
+  "name": "Blood_Cell",
+  "category": "science",
+  "note": "red blood cell (biconcave disc), 7 cm schematic. Origin at the base. Scatter many for a bloodstream shot.",
+  "size_m": [
+   0.082,
+   0.082,
+   0.019
+  ]
+ },
+ {
+  "name": "Thermometer",
+  "category": "prop",
+  "note": "oral/medical thermometer, 16 cm, bulb at the base, standing up +Z. Rotate 90 for a held shot. Origin at the base.",
+  "size_m": [
+   0.022,
+   0.02,
+   0.156
+  ]
+ },
+ {
+  "name": "Microscope",
+  "category": "prop",
+  "note": "student microscope, 36 cm, eyepiece up, stage toward -Y. Origin at the base. Pair with Cell / Virus on the stage (scaled down).",
+  "size_m": [
+   0.16,
+   0.2,
+   0.365
+  ]
+ }
+]

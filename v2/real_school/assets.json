@@ -1,0 +1,142 @@
+[
+ {
+  "name": "Class_Floor",
+  "category": "set",
+  "note": "2 x 2 m classroom floor, top at z=0.",
+  "size_m": [
+   2.0,
+   2.0,
+   0.02
+  ]
+ },
+ {
+  "name": "Class_Wall",
+  "category": "set",
+  "note": "2.4 m wide, 2.6 m classroom wall, faces -Y.",
+  "size_m": [
+   2.4,
+   0.08,
+   2.6
+  ]
+ },
+ {
+  "name": "School_Desk",
+  "category": "furniture",
+  "note": "student desk, 70 x 50 cm, top at 0.72 m, faces -Y. Origin at the base.",
+  "size_m": [
+   0.7,
+   0.5,
+   0.735
+  ]
+ },
+ {
+  "name": "School_Chair",
+  "category": "furniture",
+  "note": "student chair, seat at 0.44 m, faces -Y. Origin at the base.",
+  "size_m": [
+   0.38,
+   0.38,
+   0.81
+  ]
+ },
+ {
+  "name": "Chalkboard",
+  "category": "set",
+  "note": "chalkboard, 1.80 x 1.10 m, tray at 0.62 m, board centre at 1.20 m. Origin at the floor under the board, faces -Y. Put it against Class_Wall.",
+  "size_m": [
+   1.89,
+   0.115,
+   1.185
+  ]
+ },
+ {
+  "name": "Backpack",
+  "category": "prop",
+  "note": "school backpack, 38 cm tall, front pocket faces -Y, straps toward +Y (the back). Origin at the base. Hang it on a chair or set it on the floor.",
+  "size_m": [
+   0.28,
+   0.254,
+   0.41
+  ]
+ },
+ {
+  "name": "Notebook",
+  "category": "prop",
+  "note": "spiral-less notebook, 16 x 22 cm, cover blue, faces up. Origin at the base. Sit it on School_Desk.",
+  "size_m": [
+   0.16,
+   0.22,
+   0.014
+  ]
+ },
+ {
+  "name": "Pencil",
+  "category": "prop",
+  "note": "pencil, 19 cm along X, tip toward -X. Origin at the base.",
+  "size_m": [
+   0.207,
+   0.009,
+   0.008
+  ]
+ },
+ {
+  "name": "Globe",
+  "category": "prop",
+  "note": "desktop globe, 22 cm tall, 24 cm diameter. Origin at the base.",
+  "size_m": [
+   0.27,
+   0.24,
+   0.333
+  ]
+ },
+ {
+  "name": "Locker",
+  "category": "furniture",
+  "note": "school locker, 0.36 x 0.40 x 1.72 m, door faces -Y. Origin at the base. Duplicate in a row along X.",
+  "size_m": [
+   0.36,
+   0.43,
+   1.73
+  ]
+ },
+ {
+  "name": "Lunch_Tray",
+  "category": "prop",
+  "note": "cafeteria lunch tray with a sandwich and an apple, 36 x 26 cm. Origin at the base.",
+  "size_m": [
+   0.36,
+   0.26,
+   0.063
+  ]
+ },
+ {
+  "name": "Textbook",
+  "category": "prop",
+  "note": "hardcover textbook, 20 x 26 cm, red cover. Origin at the base.",
+  "size_m": [
+   0.2,
+   0.26,
+   0.028
+  ]
+ },
+ {
+  "name": "Bulletin_Board",
+  "category": "set",
+  "note": "cork bulletin board, 1.00 x 0.70 m, centre at 1.20 m. Origin at the floor under the board, faces -Y.",
+  "size_m": [
+   1.06,
+   0.042,
+   0.76
+  ]
+ },
+ {
+  "name": "Teacher_Desk",
+  "category": "furniture",
+  "note": "teacher's desk, 1.40 x 0.70 m, top at 0.74 m, front faces -Y. Origin at the base.",
+  "size_m": [
+   1.4,
+   0.7,
+   0.76
+  ]
+ }
+]

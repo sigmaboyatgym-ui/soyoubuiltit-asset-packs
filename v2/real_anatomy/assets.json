@@ -1,0 +1,63 @@
+[
+ {
+  "name": "Skull",
+  "category": "prop",
+  "note": "stylized low-poly human skull, hollow ~22 cm, faces -Y, origin at the base (foramen). Ivory bone texture, dark recessed sockets. Pair with Brain (sits in the cavity).",
+  "size_m": [
+   0.237,
+   0.271,
+   0.244
+  ]
+ },
+ {
+  "name": "Skull_Cutaway",
+  "category": "prop",
+  "note": "hollow skull with the right-front quarter of the vault removed so a Brain reads from a 3/4 front-right camera. Origin at the base, faces -Y. Dark eye sockets.",
+  "size_m": [
+   0.215,
+   0.271,
+   0.244
+  ]
+ },
+ {
+  "name": "Brain",
+  "category": "prop",
+  "note": "low-poly brain with visible gyri, cerebellum, brainstem, a glowing left amygdala (child mesh Amygdala + empty Amygdala_Target) and a child plane Amygdala_Label. ~16 cm. Origin at the base. Sit it inside Skull, centre near z=0.10 of the skull.",
+  "size_m": [
+   0.171,
+   0.159,
+   0.151
+  ]
+ },
+ {
+  "name": "Heart",
+  "category": "prop",
+  "note": "low-poly anatomical heart (~14 cm) with a clear aorta arch, atria, ventricles and a baked lub-dub beat (24-frame cycle at 30 fps, ~75 bpm). Scale the action or change fps to go faster. Origin at the base. Apex points down and slightly to the character's right. Custom prop flow_path is the aorta centreline in root-local metres (for blood-particle shots).",
+  "size_m": [
+   0.114,
+   0.155,
+   0.22
+  ],
+  "measure_frame": 10
+ },
+ {
+  "name": "Body_Xray",
+  "category": "prop",
+  "note": "semi-transparent 1.79 m standing human silhouette (victim proportions) with glowing vessels, a chest heart (child Xray_Heart) and yellow spinal nerves. Hands are Xray_Hand.L / Xray_Hand.R (jitter these for a tremor). Faces -Y, origin at the feet. Key emission colour from red to blue to show the stress response calming.",
+  "size_m": [
+   0.848,
+   0.252,
+   1.795
+  ]
+ },
+ {
+  "name": "Coin",
+  "category": "prop",
+  "note": "stylized gold coin (not real currency), 28 mm, star emblem, origin at the centre. Spin on local X or Y for a falling-coin shot.",
+  "size_m": [
+   0.028,
+   0.028,
+   0.003
+  ]
+ }
+]
