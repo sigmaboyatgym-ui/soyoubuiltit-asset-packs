@@ -4,8 +4,8 @@
   "category": "fx",
   "note": "one-shot explosion, frames 1-28: layered fireball (hot yellow core, orange mid, dark-red shell, then rising dark smoke). Place the empty at the blast centre. V.fx_play(fx, start=N) shifts object and emission keys. After frame 28 the meshes hide. assets.json size is measured at frame 8 (peak).",
   "size_m": [
-   1.739,
-   1.602,
+   1.228,
+   1.016,
    0.773
   ],
   "measure_frame": 8
@@ -26,8 +26,8 @@
   "category": "fx",
   "note": "looping 24-frame fire: hot core, orange tongues, dark-red outer licks, crunchy fire cards, a little smoke. Place the empty on the floor. Add a point light if you want the scene lit by it. assets.json size is measured at frame 6.",
   "size_m": [
-   0.948,
-   0.592,
+   0.536,
+   0.562,
    1.054
   ],
   "measure_frame": 6
@@ -109,11 +109,11 @@
  {
   "name": "Alarm_Light",
   "category": "fx",
-  "note": "rotating red beacon, looping 48-frame spin + pulse, with a conical beam (~0.5 m). Origin at the base, ~17 cm tall. Sit it on a wall bracket or a ceiling (rotate 180). Add a red point light if you want the room to strobe.",
+  "note": "rotating red beacon, looping 48-frame spin + pulse, with a short conical beam (~22 cm). Origin at the base, ~17 cm tall. Sit it on a wall bracket or a ceiling (rotate 180). Add a red point light if you want the room to strobe.",
   "size_m": [
-   0.384,
-   0.631,
-   0.2
+   0.223,
+   0.335,
+   0.172
   ],
   "measure_frame": 16
  }

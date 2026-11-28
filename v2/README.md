@@ -2,18 +2,20 @@
 
 ![overview](overview.png)
 
-25 polished low-poly packs (409 assets), Blender 4.2. The v3 update (Nov 2026) added 7 realistic packs and polished the existing `real_*` models. The v4 update adds 7 realistic action / abandoned-set packs (114 assets): zombies, abandoned mall, bunker, FX, robbers, weapons/props, and abandoned shops. The style is the same as v1:
+34 polished low-poly packs (516 assets: 29 realistic / 443 assets, plus 5 cartoon / 73 assets), Blender 4.2. v3 added 7 realistic packs and polished the existing `real_*` models. v4 added 7 action / abandoned-set packs. v5 adds 8 realistic packs (101 new assets) so the library can cover everyday pet stories through zombie apocalypses: pet gear, nature, weather, hospital, school, body/science, space, and apocalypse extras, plus the anatomy pack and a pass of polish on existing characters, animals and FX. The style is the same as v1:
 
 - `real_*` packs match v1 `realistic_lowpoly`: PS1/early-Sims look, visible faceted geometry and crunchy photo-like textures with Closest (pixel) filtering.
 - `toon_*` packs match v1 `cartoon_lowpoly`: matte, flat-shaded and faceted, with the same palette. `toon_characters` is built with the v1 character builder, so Brother and Robot are the same designs.
 
 Polish here means cleaner details, fixes, more poses and expressions, and more assets. It is not a new art direction. Every material is matte (no gloss), and every showcase scene is checked for clipping between assets.
 
+A genre catalog lives in [INDEX.md](INDEX.md) — which packs to load for pet, home, body, nature, weather, city, school, office, hospital, apocalypse and space videos, plus the character pose list. A 1080×1920 genre montage is at `showcase/variety_genres.png`. `overview_real.png` is a contact sheet of every realistic pack preview.
+
 | Pack | Assets | Contents |
 |---|---|---|
-| `real_characters` | 10 | 4 cats, golden retriever, woman, man, kid, 2 POV-leg rigs (eye and lid bones, face shape keys, 14-20 poses each). v3: layered hair, retriever muzzle/ears, cat sit/lie_side + stripes, new faces |
-| `real_characters2` | 10 | teen, kid girl, toddler, grandma, delivery driver, police officer, 3 varied adults, plus a carry-box prop (same rig + poses) |
-| `real_animals` | 11 | black cat, grey cat, kitten, pug, husky, squirrel, raccoon (poses + walk), hamster, parrot + perch, goldfish bowl (rigged fish) |
+| `real_characters` | 10 | 4 cats, golden retriever, woman, man, kid, 2 POV-leg rigs (eye and lid bones, face shape keys). Human poses include walk, run, talk, celebrate, fall, scared, hold_phone, sit, sleep. Cats also have pounce, knead, run (zoomies) and an improved lie_side |
+| `real_characters2` | 10 | teen, kid girl, toddler, grandma, delivery driver, police officer, 3 varied adults, plus a carry-box prop (same rig + poses, including run / talk / celebrate) |
+| `real_animals` | 11 | black cat, grey cat, kitten, pug, husky (shorter muzzle), squirrel, raccoon (poses + walk, including pounce / knead / run), hamster, parrot + perch, goldfish bowl |
 | `real_livingroom` | 18 | couch, armchair, TV + console, coffee table, rug, lamps, bookshelf, plant, walls with window |
 | `real_kidsbedroom` | 22 | kid bed, nightstand + lamp, desk, toys, teddy, posters, star wallpaper, night window |
 | `real_porch` | 18 | deck, steps, house front + hinged door, doorbell camera, porch light, packages, railing, roof, lawn |
@@ -36,10 +38,19 @@ Polish here means cleaner details, fixes, more poses and expressions, and more a
 | `real_robbers` | 6 | ski-mask robber, hoodie robber, striped-shirt robber, security guard, police officer (female), store clerk (run, crouch, aim, carry_duffel, hands_up, cuffed) |
 | `real_weapons_props` | 17 | game-style pistol, revolver, shotgun, rifle, bat, crowbar, flashlight, duffel of cash, cash stack, register, safe (open/closed), dynamite, timer bomb, grenade, walkie, handcuffs (each gun has a grip empty for `V.attach`) |
 | `real_abandoned_shops` | 22 | looted shop / pawn / bank / gas-station kit: dirty floors, broken window, looted shelves, empty cooler, pawn counter, vault door (open/closed), teller, gas pump and canopy, oil drum |
+| `real_anatomy` | 6 | skull, skull cutaway, brain (amygdala), anatomical heart, semi-transparent x-ray body, coin |
+| `real_pets_gear` | 16 | litter box and scoop, scratching post, cat tree, cat bed, laser, yarn, sit-in box, toy mouse, carrier, leash, dog bed and bowl, cone of shame, treats, vet scale |
+| `real_nature` | 17 | deciduous and pine trees, sapling, bush, grass tuft, rock, pebbles, fallen log, stump, dirt mound, 1 m grass/dirt/sand tiles, water plane, foam, beach umbrella, driftwood |
+| `real_weather_fx` | 11 | rain curtain, snow flakes, snow drift, lightning, sun, moon, stars, cloud, storm cloud, puddle, icicle |
+| `real_hospital` | 15 | clinic floor and wall, hospital bed, IV stand, gurney, exam table, heart monitor, waiting chair, privacy curtain, stethoscope, syringe, pill bottle, clipboard, wheelchair, crash cart |
+| `real_school` | 14 | classroom floor and wall, student desk and chair, chalkboard, backpack, notebook, pencil, globe, locker, lunch tray, textbook, bulletin board, teacher desk |
+| `real_body_science` | 11 | lungs, stomach, eye and cutaway, cell, virus, bacterium, DNA helix, red blood cell, thermometer, microscope |
+| `real_space` | 6 | Earth, Moon, rocket, static astronaut figure, satellite, backyard telescope |
+| `real_apocalypse_extras` | 11 | survivor man/woman and soldier (rigged; run, crouch, aiming), wood barricade, burning car, tent, gas mask, ammo crate, campfire, sleeping bag, road barrier |
 
 Each pack folder has a `.blend` (one collection per asset, marked as assets), a combined `.glb`, `glb/<Asset>.glb` per asset, `assets.json`, `preview_<pack>.png` and a README with sizes, rigs, poses and expressions.
 
-`showcase/` has vertical 1080x1920 scenes built only from these packs. v4 (captioned): `v4_zombies_mall` ("they never left the food court"), `v4_robbers_vault` ("the alarm is probably fine"), `v4_bunker_blast` ("that was the blast door"), `v4_fx_mall` ("everything must go" — explosion + muzzle flash). Rebuild with `_src/showcase_v4.py` + `_src/showcase_v4_post.py`. v3 (captioned, poly-shorts style): `v3_cat_cup`, `v3_doorbell` (doorbell-cam look), `v3_husky_kitten`, `v3_bedroom_night`. Earlier: `real_kitchen_cat`, `real_backyard_dog`, `toon_classroom`, `toon_desert`. The `.blend` files are included; `_src/showcase_v3.py` + `_src/showcase_v3_post.py` rebuild them, and every scene writes an `_overlaps.json` clipping report.
+`showcase/variety_genres.png` is a 1080×1920 still montage of 12 genres. `showcase/` also has vertical 1080x1920 scenes built only from these packs. v4 (captioned): `v4_zombies_mall` ("they never left the food court"), `v4_robbers_vault` ("the alarm is probably fine"), `v4_bunker_blast` ("that was the blast door"), `v4_fx_mall` ("everything must go" — explosion + muzzle flash). Rebuild with `_src/showcase_v4.py` + `_src/showcase_v4_post.py`. v3 (captioned, poly-shorts style): `v3_cat_cup`, `v3_doorbell` (doorbell-cam look), `v3_husky_kitten`, `v3_bedroom_night`. Earlier: `real_kitchen_cat`, `real_backyard_dog`, `toon_classroom`, `toon_desert`. The `.blend` files are included; `_src/showcase_v3.py` + `_src/showcase_v3_post.py` rebuild them, and every scene writes an `_overlaps.json` clipping report.
 
 ## Units and conventions
 

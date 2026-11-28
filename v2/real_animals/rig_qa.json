@@ -2,27 +2,27 @@
  "Black_Cat": {
   "max_edge_stretch": 2.15,
   "min_edge_stretch": 0.28,
-  "poses": 15
+  "poses": 18
  },
  "Grey_Cat": {
   "max_edge_stretch": 2.2,
   "min_edge_stretch": 0.37,
-  "poses": 15
+  "poses": 18
  },
  "Kitten": {
   "max_edge_stretch": 2.51,
   "min_edge_stretch": 0.24,
-  "poses": 15
+  "poses": 18
  },
  "Pug": {
   "max_edge_stretch": 3.01,
   "min_edge_stretch": 0.22,
-  "poses": 16
+  "poses": 19
  },
  "Husky": {
   "max_edge_stretch": 2.07,
   "min_edge_stretch": 0.22,
-  "poses": 16
+  "poses": 19
  },
  "Hamster": {
   "max_edge_stretch": 1.55,
@@ -37,11 +37,11 @@
  "Squirrel": {
   "max_edge_stretch": 2.16,
   "min_edge_stretch": 0.3,
-  "poses": 16
+  "poses": 19
  },
  "Raccoon": {
   "max_edge_stretch": 2.13,
   "min_edge_stretch": 0.26,
-  "poses": 16
+  "poses": 19
  }
 }
