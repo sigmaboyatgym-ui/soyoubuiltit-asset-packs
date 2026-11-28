@@ -393,9 +393,13 @@ def organize(pack, gap=0.6, row_w=None):
         for o in hier(top):
             for uc in list(o.users_collection): uc.objects.unlink(o)
             c.objects.link(o)
-    bpy.context.view_layer.update(); sizes = []
+    bpy.context.view_layer.update(); sizes = []; _fr0 = s.frame_current
     for name, top, cat, note in ASSETS:
-        top.location = (0, 0, 0); bpy.context.view_layer.update(); sizes.append(local_bounds(top))
+        top.location = (0, 0, 0)
+        fr = int(top.get('lp_measure_frame', 0) or 0)
+        if fr: s.frame_set(fr)
+        bpy.context.view_layer.update(); sizes.append(local_bounds(top))
+        if fr: s.frame_set(_fr0)
     total = sum((mx.x - mn.x) + gap for mn, mx in sizes)
     row_w = row_w or max(6.0, math.sqrt(total * max(mx.y - mn.y + gap for mn, mx in sizes)) * 1.3)
     x = y = rowd = 0
@@ -407,11 +411,16 @@ def organize(pack, gap=0.6, row_w=None):
     bpy.context.view_layer.update(); return pc
 
 def dims_table():
-    out = []
+    out = []; s = bpy.context.scene; _fr0 = s.frame_current
     for name, top, cat, note in ASSETS:
-        home = top.location.copy(); top.location = (0, 0, 0); bpy.context.view_layer.update()
+        home = top.location.copy(); top.location = (0, 0, 0)
+        fr = int(top.get('lp_measure_frame', 0) or 0)
+        if fr: s.frame_set(fr)
+        bpy.context.view_layer.update()
         mn, mx = local_bounds(top); top.location = home
-        out.append(dict(name=name, category=cat, note=note, size_m=[round(mx.x - mn.x, 3), round(mx.y - mn.y, 3), round(mx.z - mn.z, 3)]))
+        if fr: s.frame_set(_fr0)
+        out.append(dict(name=name, category=cat, note=note, size_m=[round(mx.x - mn.x, 3), round(mx.y - mn.y, 3), round(mx.z - mn.z, 3)],
+                        **({'measure_frame': fr} if fr else {})))
     bpy.context.view_layer.update(); return out
 
 def save_export(pack, per_asset=True):

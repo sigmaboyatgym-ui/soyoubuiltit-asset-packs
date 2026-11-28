@@ -2,11 +2,11 @@
  {
   "name": "Pistol",
   "category": "prop",
-  "note": "game-prop pistol, 22 cm, barrel -Y. Origin at the base (grip butt on a table). Grip empty on the handle. V.attach(char, pistol, bone=\"hand.R\")",
+  "note": "game-prop pistol, 22 cm, barrel -Y, lighter steel slide so it reads against dark clothes. Origin at the grip butt. Grip empty on the handle. V.hold(char, pistol) or V.attach(char, pistol, bone=\"hand.R\")",
   "size_m": [
    0.032,
    0.224,
-   0.103
+   0.111
   ]
  },
  {
@@ -82,11 +82,11 @@
  {
   "name": "Cash_Stack",
   "category": "prop",
-  "note": "stack of stylized (not real-currency) bills, 14 cm",
+  "note": "stack of stylized (not real-currency) bills with paper edges and a green band, 14 cm",
   "size_m": [
-   0.144,
-   0.07,
-   0.16
+   0.152,
+   0.085,
+   0.035
   ]
  },
  {

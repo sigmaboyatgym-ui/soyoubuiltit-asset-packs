@@ -10,7 +10,7 @@ Style: PS1/early-Sims realistic low-poly, matching the other `real_*` packs: fac
 
 | Asset | Category | Size W x D x H (m) | Notes |
 |---|---|---|---|
-| Pistol | prop | 0.03 x 0.22 x 0.10 | game-prop pistol, 22 cm, barrel -Y. Origin at the base (grip butt on a table). Grip empty on the handle. V.attach(char, pistol, bone="hand.R") |
+| Pistol | prop | 0.03 x 0.22 x 0.11 | game-prop pistol, 22 cm, barrel -Y, lighter steel slide so it reads against dark clothes. Origin at the grip butt. Grip empty on the handle. V.hold(char, pistol) or V.attach(char, pistol, bone="hand.R") |
 | Revolver | prop | 0.04 x 0.22 x 0.11 | game-prop revolver, 20 cm, barrel -Y, wood grip. Origin at the base. Grip empty on the handle |
 | Shotgun | prop | 0.03 x 0.79 x 0.11 | game-prop pump shotgun, 70 cm, barrel -Y, wood stock. Origin at the base. Grip empty at the wrist of the stock |
 | Rifle | prop | 0.04 x 1.02 x 0.15 | game-prop rifle, 85 cm, barrel -Y, wood furniture. Origin at the base. Grip empty at the pistol grip |
@@ -18,7 +18,7 @@ Style: PS1/early-Sims realistic low-poly, matching the other `real_*` packs: fac
 | Crowbar | prop | 0.02 x 0.11 x 0.63 | red crowbar, 62 cm, hook at the top opening -Y. Origin at the chisel. Grip empty mid-shaft |
 | Flashlight | prop | 0.05 x 0.06 x 0.21 | flashlight, 22 cm, beam +Z (stand it up). For a handheld beam along -Y, rotate 90° around X. Grip empty mid-body. Lens is slightly emissive |
 | Duffel_Cash | prop | 0.64 x 0.34 x 0.45 | duffel bag stuffed with cash, 55 cm, strap on top. Origin at the base. Grip empty on the strap (use align="upright" in V.attach, or pose carry_duffel) |
-| Cash_Stack | prop | 0.14 x 0.07 x 0.16 | stack of stylized (not real-currency) bills, 14 cm |
+| Cash_Stack | prop | 0.15 x 0.09 x 0.04 | stack of stylized (not real-currency) bills with paper edges and a green band, 14 cm |
 | Cash_Register | prop | 0.40 x 0.36 x 0.37 | cash register, 40 cm, screen and keys face -Y, drawer toward -Y. Counter-top z=0 |
 | Safe_Closed | prop | 0.52 x 0.54 x 0.60 | closed green safe, 50 cm, dial and handle face -Y |
 | Safe_Open | prop | 0.55 x 0.90 x 0.60 | open green safe, door swung to -X, cash on the shelves, 50 cm |

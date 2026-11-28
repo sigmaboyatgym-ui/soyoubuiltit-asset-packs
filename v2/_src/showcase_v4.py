@@ -55,7 +55,7 @@ if scene == 'v4_zombies_mall':
     add(M, 'Flicker_Light', (1.5, 2.0, 4.25))
     z1 = add('real_zombies', 'Zombie_Office', (-1.15, -1.55, 0), rz=16); V.pose(z1, 'shamble'); V.set_expression(z1, 'zombie_blank')
     z2 = add('real_zombies', 'Zombie_MallCop', (0.1, -0.85, 0), rz=-6); V.pose(z2, 'arms_out'); V.set_expression(z2, 'zombie_groan')
-    z3 = add('real_zombies', 'Zombie_Teen', (1.35, -1.15, 0), rz=22); V.pose(z3, 'idle_sway'); V.set_expression(z3, 'zombie_blank')
+    z3 = add('real_zombies', 'Zombie_Teen', (0.95, -1.05, 0), rz=18); V.pose(z3, 'idle_sway'); V.set_expression(z3, 'zombie_blank')
     z4 = add('real_zombies', 'Zombie_Construction', (-1.95, 0.35, 0), rz=-30); V.pose(z4, 'lunge'); V.set_expression(z4, 'zombie_snarl')
     z5 = add('real_zombies', 'Zombie_Crawler', (1.95, -0.85, 0), rz=195); V.pose(z5, 'crawl_a'); V.set_expression(z5, 'zombie_groan')
     cam((0.15, -4.55, 1.52), (0.05, 0.55, 1.15), lens=26)
@@ -83,24 +83,24 @@ elif scene == 'v4_robbers_vault':
     al = add('real_fx', 'Alarm_Light', (-1.15, 3.7, 2.55)); FRAME = 16
     bomb = add('real_weapons_props', 'Timer_Bomb', (0.55, 2.55, 0), rz=-20)
     add('real_weapons_props', 'Duffel_Cash', (-0.85, 1.55, 0), rz=30)
-    add('real_weapons_props', 'Cash_Stack', (0.25, 2.15, 0), rz=15)
     add('real_weapons_props', 'Safe_Open', (2.1, 2.6, 0), rz=-20)
-    r1 = add('real_robbers', 'Robber_SkiMask', (-0.35, 1.7, 0), rz=8); V.pose(r1, 'aiming'); V.set_expression(r1, 'determined')
-    gun = add('real_weapons_props', 'Pistol', (0, 0, 0)); V.attach(r1, gun, bone='hand.R')
-    r2 = add('real_robbers', 'Robber_Hoodie', (1.05, 1.15, 0), rz=-15); V.pose(r2, 'crouch_sneak'); V.set_expression(r2, 'suspicious')
-    r3 = add('real_robbers', 'Robber_Stripes', (-1.05, 0.95, 0), rz=20); V.pose(r3, 'carry_duffel'); V.set_expression(r3, 'smug')
-    bag = add('real_weapons_props', 'Duffel_Cash', (0, 0, 0)); V.attach(r3, bag, bone='hand.R', align='upright')
-    g = add('real_robbers', 'Security_Guard', (1.7, -0.15, 0), rz=-125); V.pose(g, 'hands_up'); V.set_expression(g, 'scared')
-    cam((0.05, -2.85, 1.48), (0.0, 2.05, 1.05), lens=30)
+    add('real_weapons_props', 'Cash_Stack', (0.95, 2.55, 0), rz=15)
+    r1 = add('real_robbers', 'Robber_SkiMask', (0.25, 2.15, 0), rz=205); V.pose(r1, 'aiming'); V.set_expression(r1, 'determined')
+    gun = add('real_weapons_props', 'Pistol', (0, 0, 0)); V.hold(r1, gun)
+    r2 = add('real_robbers', 'Robber_Hoodie', (1.25, 1.95, 0), rz=170); V.pose(r2, 'crouch_sneak'); V.set_expression(r2, 'suspicious')
+    r3 = add('real_robbers', 'Robber_Stripes', (-1.2, 1.05, 0), rz=25); V.pose(r3, 'carry_duffel'); V.set_expression(r3, 'smug')
+    bag = add('real_weapons_props', 'Duffel_Cash', (0, 0, 0)); V.hold(r3, bag, bones=('hand.R',), align='upright')
+    g = add('real_robbers', 'Security_Guard', (0.85, 0.2, 0), rz=-160); V.pose(g, 'hands_up'); V.set_expression(g, 'scared')
+    cam((-1.65, -1.45, 1.52), (0.15, 2.1, 1.25), lens=26)
     bpy.context.view_layer.update()
-    V.gaze(r1, Vector((0, 3.9, 1.3))); V.gaze(r2, head_pt(r1)); V.gaze(r3, S.camera.location); V.gaze(g, head_pt(r1))
+    V.gaze(r1, Vector((0, 3.9, 1.3))); V.gaze(r2, Vector((0, 3.9, 1.2))); V.gaze(r3, S.camera.location); V.gaze(g, head_pt(r1))
     world((0.25, 0.22, 0.22), 0.4)
     sun((55, 0, 140), 0.5, (1.0, 0.85, 0.7), 10)
     area((0, 0, 3.2), (0, 1.5, 1.0), 200, 3.0, (1.0, 0.9, 0.75))
     point((-1.15, 3.7, 2.6), 60, (1.0, 0.15, 0.08), 0.15)  # alarm glow
     point((0.55, 2.55, 0.2), 25, (1.0, 0.2, 0.1), 0.05)
     CAPTION = 'the alarm is probably fine'
-    SEATED = {('Robber_SkiMask', 'Pistol'), ('Robber_Stripes', 'Duffel_Cash'),
+    SEATED = {('Robber_SkiMask', 'Pistol'), ('Robber_Stripes', 'Duffel_Cash'), ('Security_Guard', 'Bank_Teller'),
               ('Vault_Door', 'Bank_Wall'), ('Bank_Teller', 'Bank_Wall')}
 
 elif scene == 'v4_bunker_blast':
@@ -124,7 +124,7 @@ elif scene == 'v4_bunker_blast':
     add(B, 'Wall_Map', (-4.0, 1.2, 1.2), rz=90)
     add(B, 'Jerrycan', (1.9, 2.15, 0), rz=40)
     add(B, 'First_Aid_Box', (4.0, 1.4, 1.4), rz=-90)
-    ex = add('real_fx', 'Explosion', (0.1, 2.85, 0.35)); FRAME = 6
+    ex = add('real_fx', 'Explosion', (0.1, 2.85, 0.4)); FRAME = 8
     add('real_fx', 'Debris_Chunks', (0.25, 2.55, 0))
     add('real_fx', 'Dust_Cloud', (0.15, 2.5, 0))
     # a figure reacting, not a fight
@@ -143,6 +143,46 @@ elif scene == 'v4_bunker_blast':
               ('Explosion', 'Fire'), ('Fire', 'Dust_Cloud'), ('Fire', 'Debris_Chunks'),
               ('Bunker_Floor', 'Blast_Door')}
 
+elif scene == 'v4_fx_mall':
+    M = 'real_abandoned_mall'
+    add(M, 'Mall_Floor', (0, 0, 0)); add(M, 'Mall_Floor', (0, -8, 0))
+    add(M, 'Storefront_Shoes', (0, 4.0, 0))
+    add(M, 'Storefront_Games', (-3.0, -2.0, 0), rz=90)
+    add(M, 'Mall_Wall', (3.0, 0, 0), rz=-90)
+    add(M, 'Mall_Column_Tall', (-2.2, 2.2, 0)); add(M, 'Mall_Column', (2.2, 2.2, 0))
+    add(M, 'Mall_Upper_Floor', (0, 2.9, 4.4))
+    add(M, 'Mall_Railing', (0, 1.8, 4.4))
+    add(M, 'Fountain_Dead', (0.0, 2.35, 0))
+    add(M, 'Escalator_Broken', (2.5, -3.2, 0))
+    add(M, 'Debris_Pile', (1.9, -1.5, 0))
+    add(M, 'Mall_Bench', (-2.1, -1.3, 0), rz=18)
+    add(M, 'Flicker_Light', (0, -1.2, 4.25))
+    # explosion at the fountain, muzzle flash from a robber in the foreground
+    ex = add('real_fx', 'Explosion', (0.15, 2.15, 0.25)); FRAME = 8
+    add('real_fx', 'Dust_Cloud', (0.15, 2.0, 0))
+    add('real_fx', 'Debris_Chunks', (0.3, 2.05, 0))
+    r = add('real_robbers', 'Robber_SkiMask', (-0.55, -0.85, 0), rz=15); V.pose(r, 'aiming'); V.set_expression(r, 'determined')
+    gun = add('real_weapons_props', 'Pistol', (0, 0, 0)); V.hold(r, gun)
+    muz = add('real_fx', 'Muzzle_Flash', (0, 0, 0))
+    # place muzzle at the barrel tip: slightly in front of the pistol along -Y of the gun
+    bpy.context.view_layer.update()
+    # parent flash to the pistol, offset along barrel (-Y)
+    muz.matrix_world = gun.matrix_world @ __import__('mathutils').Matrix.Translation((0, -0.18, 0.09))
+    wm = muz.matrix_world.copy(); muz.parent = gun; muz.matrix_world = wm
+    cam((0.35, -3.6, 1.52), (0.1, 0.9, 1.15), lens=28)
+    bpy.context.view_layer.update(); V.gaze(r, Vector((0.15, 2.15, 1.0)))
+    world((0.35, 0.32, 0.28), 0.3)
+    sun((50, 0, 160), 0.35, (1.0, 0.85, 0.65), 12)
+    area((0, -1, 4.0), (0, 0, 1.0), 90, 3.0, (1.0, 0.9, 0.75))
+    point((0.15, 2.15, 1.0), 220, (1.0, 0.4, 0.1), 0.35)
+    point((-0.4, -0.6, 1.4), 40, (1.0, 0.7, 0.3), 0.05)
+    CAPTION = 'everything must go'
+    SEATED = {('Robber_SkiMask', 'Pistol'), ('Pistol', 'Muzzle_Flash'), ('Robber_SkiMask', 'Muzzle_Flash'),
+              ('Explosion', 'Dust_Cloud'), ('Explosion', 'Debris_Chunks'), ('Debris_Chunks', 'Dust_Cloud'),
+              ('Mall_Upper_Floor', 'Mall_Railing'), ('Mall_Upper_Floor', 'Mall_Column'),
+              ('Mall_Upper_Floor', 'Mall_Column_Tall')}
+
+
 S.frame_set(FRAME)
 bpy.context.view_layer.update()
 ov = asset_overlaps(TOPS)
@@ -152,10 +192,6 @@ real = [o for o in ov if not (any(k in o[0] for k in ignore) or any(k in o[1] fo
 json.dump({'all': ov, 'non_floor': real, 'frame': FRAME}, open(f'{OUT}/{scene}_overlaps.json', 'w'), indent=1)
 print('OVERLAPS', scene, real)
 V.render_setup(S, res=(1080, 1920), scale=25 if PREVIEW else 50, samples=8 if PREVIEW else 24, threads=3)
-if scene == 'v4_bunker_blast':
-    S.view_settings.view_transform = 'Standard'
-    S.view_settings.look = 'Medium High Contrast'
-    S.view_settings.exposure = -0.3
 S.render.film_transparent = False
 try: S.eevee.use_gtao = True; S.eevee.use_shadows = True
 except Exception: pass

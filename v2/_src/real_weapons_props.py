@@ -32,14 +32,17 @@ def weapon(name, parts, grip_loc, note, cat='prop'):
 
 # -------- pistol (barrel -Y, sits on the grip butt) --------
 # overall ~ 0.22 m, grip at the back
-P = [cube((0.032, 0.16, 0.028), (0, -0.04, 0.095), m=gun, bevel=0.003),  # slide
-     cube((0.028, 0.07, 0.018), (0, 0.02, 0.075), m=metal),              # frame
-     cube((0.024, 0.028, 0.075), (0, 0.055, 0.045), rot=(R(-8), 0, 0), m=gun, bevel=0.003),  # grip
-     cube((0.01, 0.03, 0.01), (0, -0.005, 0.068), m=blk),                 # trigger
-     cube((0.006, 0.022, 0.018), (0, 0.01, 0.06), m=gun),                 # guard
-     cyl(0.007, 0.04, (0, -0.13, 0.09), (R(90), 0, 0), metal, 8)]         # muzzle
+# slightly lighter slide + steel rib so the gun reads against black clothes
+P = [cube((0.032, 0.16, 0.028), (0, -0.04, 0.095), m=steeld, bevel=0.003),  # slide (lighter steel)
+     cube((0.018, 0.14, 0.004), (0, -0.04, 0.111), m=metal),                # top rib / highlight
+     cube((0.028, 0.07, 0.018), (0, 0.02, 0.075), m=metal),                 # frame
+     cube((0.024, 0.028, 0.075), (0, 0.055, 0.045), rot=(R(-8), 0, 0), m=gun, bevel=0.003),  # dark grip
+     cube((0.01, 0.03, 0.01), (0, -0.005, 0.068), m=blk),                    # trigger
+     cube((0.006, 0.022, 0.018), (0, 0.01, 0.06), m=gun),                    # guard
+     cube((0.008, 0.012, 0.01), (0, -0.11, 0.112), m=blk),                   # front sight
+     cyl(0.007, 0.04, (0, -0.13, 0.09), (R(90), 0, 0), metal, 8)]            # muzzle
 weapon('Pistol', P, (0, 0.055, 0.05),
-       'game-prop pistol, 22 cm, barrel -Y. Origin at the base (grip butt on a table). Grip empty on the handle. V.attach(char, pistol, bone="hand.R")')
+       'game-prop pistol, 22 cm, barrel -Y, lighter steel slide so it reads against dark clothes. Origin at the grip butt. Grip empty on the handle. V.hold(char, pistol) or V.attach(char, pistol, bone="hand.R")')
 
 # revolver
 P = [cube((0.03, 0.12, 0.026), (0, -0.03, 0.1), m=metal, bevel=0.003),
@@ -112,9 +115,18 @@ for i, x in enumerate((-0.1, 0, 0.1)):
 weapon('Duffel_Cash', P, (0, 0, 0.34),
        'duffel bag stuffed with cash, 55 cm, strap on top. Origin at the base. Grip empty on the strap (use align="upright" in V.attach, or pose carry_duffel)')
 
-# cash brick / loose stack
-P = [cube((0.14, 0.06, 0.02), (0, 0, 0.02 + i * 0.02), rot=(0, 0, R((i % 3 - 1) * 4)), m=bill) for i in range(8)]
-simple('Cash_Stack', P, 'prop', 'stack of stylized (not real-currency) bills, 14 cm')
+# banded bill stack: paper-edge sides, a couple of fanned bills, green-tinted band
+band = mat('W_Band', (0.22, 0.48, 0.22))
+P = [cube((0.14, 0.065, 0.028), (0, 0, 0.018), m=cashs, bevel=0.001)]          # body, paper edges
+P.append(fit_uv(cube((0.14, 0.065, 0.0012), (0, 0, 0.033), m=bill), 'xy'))     # top face
+P.append(fit_uv(cube((0.14, 0.065, 0.0012), (0, 0, 0.003), m=bill), 'xy'))     # bottom face
+# slightly fanned extra bills on top
+for i, (off, rz) in enumerate(((-0.004, -6), (0.003, 5), (0.0, 2))):
+    P.append(fit_uv(cube((0.14, 0.065, 0.001), (0, off, 0.034 + i * 0.0012), rot=(0, 0, R(rz)), m=bill), 'xy'))
+# wrapping band
+P += [cube((0.152, 0.016, 0.014), (0, 0, 0.018), m=band),
+      cube((0.016, 0.076, 0.014), (0, 0, 0.018), m=band)]
+simple('Cash_Stack', P, 'prop', 'stack of stylized (not real-currency) bills with paper edges and a green band, 14 cm')
 
 # cash register
 P = [cube((0.4, 0.36, 0.22), (0, 0, 0.13), m=regm, bevel=0.008),

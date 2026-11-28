@@ -67,8 +67,8 @@ person('Police_Officer_F', 'cop2',
 
 # store clerk
 person('Store_Clerk', 'clerk',
-       '1.72 m; red polo, green apron, HI I\'M SAM nametag, curly dark hair, black sneakers',
-       dict(h=1.72, sex='m', top='polo', bottom='jeans', hair='curly', seed=46, width_k=0.96),
+       '1.72 m; red polo, green apron, HI I\'M SAM nametag, short curly dark hair, black sneakers',
+       dict(h=1.72, sex='m', top='polo', bottom='jeans', hair='curls', seed=46, width_k=0.96),
        ('v4_polo_red', 0.35), ('v2_jeans', 0.35), 'v3_sneaker_black', 'v4_hair_clerk',
        'v4_face_clerk', (0.08, 0.05, 0.04), 'v2_eye_brown',
        extras=[x_apron(tmat('Apron', 'v4_apron_green', 0.3)),
@@ -93,12 +93,61 @@ for n, ex in (('Robber_SkiMask', 'determined'), ('Robber_Hoodie', 'angry'), ('Ro
               ('Security_Guard', 'suspicious'), ('Police_Officer_F', 'determined'), ('Store_Clerk', 'scared')):
     items.append(face_tile(f'{n} face ({ex})', A[n], ex))
 
+# attach weapons so the aiming / carry / cuffed tiles show the props (removed before .blend export)
+sys.path.insert(0, '/workspace/assets_v2')
+import v2_assets as V
+EXTRAS = []
+def _try_prop(name, loc=(0, 0, -8)):
+    try:
+        o = V.append_asset('real_weapons_props', name, loc); EXTRAS.append(o); return o
+    except Exception as e:
+        print('PROP SKIP', name, e); return None
+pistol = _try_prop('Pistol')
+duffel = _try_prop('Duffel_Cash')
+cuffs = _try_prop('Handcuffs')
+
+def prop_tile(label, char, pose_name, prop, view, expr=None, how='hold', **kw):
+    def prep():
+        V.pose(char, pose_name)
+        if expr: V.set_expression(char, expr)
+        if not prop: return
+        prop.parent = None
+        if how == 'hold':
+            V.hold(char, prop, **kw)
+        else:
+            V.attach(char, prop, **kw)
+    def post():
+        if prop:
+            prop.parent = None; prop.location = (0, 0, -8)
+        V.pose(char, 'stand')
+    tops = [char] + ([prop] if prop else [])
+    return dict(label=label, tops=tops, prep=prep, post=post, view=view)
+
+items += [
+    prop_tile('SkiMask aiming + pistol', A['Robber_SkiMask'], 'aiming', pistol, (0.9, -1.0, 0.15), 'determined', how='hold'),
+    prop_tile('Stripes carry_duffel', A['Robber_Stripes'], 'carry_duffel', duffel, (0.7, -1.0, 0.1), 'smug',
+              how='hold', bones=('hand.R',), align='upright'),
+    prop_tile('Hoodie cuffed', A['Robber_Hoodie'], 'cuffed', cuffs, (0.7, -1.0, 0.15), 'angry',
+              how='hold', parent_bone='hips', align='upright'),
+]
+_old_save = v2lib.save_export
+def _save(pack, per_asset=True):
+    for o in list(EXTRAS):
+        try:
+            for x in list(v2lib.hier(o)):
+                bpy.data.objects.remove(x, do_unlink=True)
+        except Exception as e:
+            print('EXTRA RM', e)
+    EXTRAS.clear()
+    return _old_save(pack, per_asset)
+v2lib.save_export = _save
+
 finish_pack(PACK, items, 'Realistic low-poly: Robbers',
             'Six rigged people on the v2 human rig: Robber_SkiMask (black ski mask, beanie, gloves), Robber_Hoodie (grey hoodie, bandana, leather gloves), Robber_Stripes (striped shirt, domino mask), Security_Guard (SECURITY cap and patch, duty belt), Police_Officer_F (navy uniform, peaked cap — a second cop, distinct from real_characters2 Police_Officer), and Store_Clerk (red polo, green apron, nametag). '
-            'Extra poses: run / run_b (V.walk on the three robbers uses this cycle), crouch_sneak, hands_up, aiming, aim_one_hand, carry_duffel, carry_duffel_run, peek, cuffed. Combine with real_weapons_props and V.attach() to put a pistol, duffel or flashlight in a hand.',
+            'Extra poses: run / run_b (V.walk on the three robbers uses this cycle), crouch_sneak, hands_up, aiming, aim_one_hand, carry_duffel, carry_duffel_run, peek, cuffed. Combine with real_weapons_props and V.hold() (two-handed aim, duffel in one hand, cuffs behind the back) or V.attach() to put a prop in a hand.',
             rig=RIG,
             usage=["r = V.append_asset('real_robbers', 'Robber_SkiMask', (0, 0, 0)); V.pose(r, 'aiming'); V.set_expression(r, 'determined')",
-                   "g = V.append_asset('real_weapons_props', 'Pistol'); V.attach(r, g, bone='hand.R')",
+                   "g = V.append_asset('real_weapons_props', 'Pistol'); V.hold(r, g)   # two-handed aim",
                    "V.walk(r, start=1, cycles=4)   # run cycle",
                    "c = V.append_asset('real_robbers', 'Store_Clerk', (1.2, 0, 0)); V.pose(c, 'hands_up'); V.set_expression(c, 'scared')"],
             cols=6)

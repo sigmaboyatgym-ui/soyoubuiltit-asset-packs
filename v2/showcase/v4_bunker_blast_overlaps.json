@@ -71,9 +71,14 @@
    42
   ],
   [
+   "Supply_Crate",
+   "Dust_Cloud",
+   15
+  ],
+  [
    "Explosion",
    "Debris_Chunks",
-   50
+   33
   ]
  ],
  "non_floor": [
@@ -81,7 +86,12 @@
    "Supply_Shelf",
    "Supply_Crate",
    12
+  ],
+  [
+   "Supply_Crate",
+   "Dust_Cloud",
+   15
   ]
  ],
- "frame": 6
+ "frame": 8
 }

@@ -138,10 +138,16 @@ simple('Can_Ration', can(ration, (0, 0, 0)), 'prop', '11 cm ration can, readable
 P = [cyl(0.09, 0.32, (0, 0, 0.16), m=jug, seg=10, r2=0.08), cyl(0.03, 0.05, (0, 0, 0.345), m=jug, seg=8),
      cube((0.04, 0.06, 0.08), (0.08, 0, 0.26), m=jug, bevel=0.008)]
 simple('Water_Jug', P, 'prop', 'blue 8-litre water jug')
-P = [cube((0.22, 0.12, 0.32), (0, 0, 0.16), m=jerry, bevel=0.01),
-     cube((0.08, 0.05, 0.08), (0, 0, 0.36), m=jerry, bevel=0.006),
-     cube((0.04, 0.12, 0.03), (0.07, 0, 0.34), m=blk)]
-simple('Jerrycan', P, 'prop', 'red 20 L jerrycan')
+# slimmer 20 L can: recessed panel, pour spout, open handle
+P = [cube((0.18, 0.12, 0.34), (0, 0, 0.17), m=jerry, bevel=0.012),
+     cube((0.14, 0.01, 0.22), (0, -0.062, 0.17), m=jerry),   # recessed front
+     cube((0.05, 0.05, 0.07), (0.0, 0.0, 0.37), m=jerry, bevel=0.006),  # neck
+     cyl(0.02, 0.04, (0.0, 0.03, 0.395), (R(80), 0, 0), jerry, 8),       # spout toward -Y? slightly up/forward
+     # handle loop
+     cube((0.09, 0.03, 0.012), (0, 0, 0.40), m=blk),
+     cube((0.012, 0.03, 0.05), (-0.04, 0, 0.375), m=blk),
+     cube((0.012, 0.03, 0.05), (0.04, 0, 0.375), m=blk)]
+simple('Jerrycan', P, 'prop', 'red 20 L jerrycan, 18 x 12 x 40 cm, handle and pour spout')
 
 # radio desk
 P = [cube((1.4, 0.65, 0.06), (0, 0, 0.74), m=stl), cube((1.36, 0.61, 0.04), (0, 0, 0.14), m=stl)]
@@ -220,16 +226,18 @@ P.append(seg((0.55, 0, 0.2), (0.85, -0.15, 0.05), 0.012, m=blk, sides=5))
 P.append(seg((0.55, 0.05, 0.2), (0.9, 0.1, 0.05), 0.012, m=blk, sides=5))
 simple('Generator', P, 'prop', 'diesel generator 1.1 x 0.7 x 0.9 m, exhaust up, cables on the right, front -Y')
 
-# caged light
-P = [cyl(0.05, 0.08, (0, 0, 0.12), m=stl, seg=8),  # socket
-     ball(0.055, (0, 0, 0.02), cage_lit, 8, 6),
-     cyl(0.04, 0.05, (0, 0, 0.18), m=stl, seg=8)]  # ceiling mount, top at ~0.205
-# wire cage: meridians + rings
-for a in range(0, 180, 30):
-    # hoop in a vertical plane
-    P.append(torus(0.09, 0.006, (0, 0, 0.02), (R(90), 0, R(a)), stl, 10, 4, arc=math.pi * 1.15))
-P.append(torus(0.09, 0.006, (0, 0, 0.02), (0, 0, 0), stl, 10, 4))  # equator
-simple('Caged_Light', P, 'lighting', 'caged bulb, mount at the top (z=0.21). Place against the ceiling (or hang). Emissive bulb already set; add a point light at the bulb')
+# caged light: flat ceiling plate at the top, stem, bulb, wire cage around it
+P = [cyl(0.07, 0.02, (0, 0, 0.20), m=stl, seg=10),            # mount plate, top ~0.21
+     cyl(0.022, 0.05, (0, 0, 0.165), m=stl, seg=8),            # stem
+     cyl(0.04, 0.03, (0, 0, 0.135), m=stl, seg=8),             # socket
+     ball(0.055, (0, 0, 0.07), cage_lit, 8, 6)]                # bulb
+# meridians (full-ish hoops) + two latitude rings
+for a in range(0, 180, 45):
+    P.append(torus(0.085, 0.005, (0, 0, 0.07), (R(90), 0, R(a)), stl, 12, 4))
+P.append(torus(0.085, 0.005, (0, 0, 0.07), (0, 0, 0), stl, 12, 4))          # equator
+P.append(torus(0.07, 0.005, (0, 0, 0.02), (0, 0, 0), stl, 10, 4))           # lower ring
+P.append(torus(0.07, 0.005, (0, 0, 0.12), (0, 0, 0), stl, 10, 4))           # upper ring
+simple('Caged_Light', P, 'lighting', 'caged bulb, mount plate at the top (z=0.21). Place the plate against the ceiling. Emissive bulb already set; add a point light at the bulb')
 
 # sandbag stack
 P = []

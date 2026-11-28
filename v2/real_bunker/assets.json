@@ -102,11 +102,11 @@
  {
   "name": "Jerrycan",
   "category": "prop",
-  "note": "red 20 L jerrycan",
+  "note": "red 20 L jerrycan, 18 x 12 x 40 cm, handle and pour spout",
   "size_m": [
-   0.22,
-   0.12,
-   0.4
+   0.18,
+   0.127,
+   0.418
   ]
  },
  {
@@ -162,11 +162,11 @@
  {
   "name": "Caged_Light",
   "category": "lighting",
-  "note": "caged bulb, mount at the top (z=0.21). Place against the ceiling (or hang). Emissive bulb already set; add a point light at the bulb",
+  "note": "caged bulb, mount plate at the top (z=0.21). Place the plate against the ceiling. Emissive bulb already set; add a point light at the bulb",
   "size_m": [
-   0.192,
-   0.191,
-   0.24
+   0.18,
+   0.18,
+   0.23
   ]
  },
  {

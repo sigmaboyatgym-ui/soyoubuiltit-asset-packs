@@ -122,6 +122,33 @@ def flames(name, n=128, seed=1):
     c = lerp(lerp(np.ones((n, n, 3)) * C((255, 250, 180)), C((255, 150, 30)), np.clip((f - 0.5) * 3, 0, 1)), C((200, 50, 10)), np.clip((0.75 - f) * 3, 0, 1))
     return save(name, c)
 
+
+def can_label_front(name, bg, band_c, fg, text, w=256, h=192):
+    """Cylindrical-UV label: the word sits at u=0.25 (the -Y face) and again at u=0.75, each in a 0.38-wide panel, so it never wraps off the front."""
+    im = Image.new('RGB', (w, h), tuple(bg)); d = ImageDraw.Draw(im)
+    d.rectangle([0, int(h * 0.27), w, int(h * 0.73)], fill=tuple(band_c))
+    for y in (0.27, 0.73): d.rectangle([0, int(h * y) - 3, w, int(h * y) + 3], fill=(236, 190, 60))
+    fp = FONT_B
+    sz = int(h * 0.28)
+    f = ImageFont.truetype(fp, sz)
+    maxw = w * 0.36
+    while f.getlength(text) > maxw and f.size > 8: f = ImageFont.truetype(fp, f.size - 1)
+    for cx in (int(0.25 * w), int(0.75 * w)):
+        d.text((cx, h * 0.5), text, font=f, fill=tuple(fg), anchor='mm')
+    a = np.asarray(im).astype(np.float32) / 255
+    return save(name, a)
+
+def fire_card(name, n=64, seed=1):
+    """Crunchy low-res fire card (transparent edges) for billboard shells."""
+    u, v = _uv(n)
+    f = fbm(n, 4, 4, seed) * 0.55 + (1 - v) * 0.7
+    f = np.clip(f * (0.4 + 0.8 * (1 - np.abs(u - 0.5) * 2)), 0, 1)
+    rgb = lerp(lerp(np.ones((n, n, 3)) * C((255, 250, 180)), C((255, 120, 20)), np.clip((f - 0.45) * 3, 0, 1)),
+               C((160, 30, 8)), np.clip((0.7 - f) * 3, 0, 1))
+    a = np.clip((f - 0.22) * 3.2, 0, 1)
+    out = np.dstack([rgb, a])
+    return save(name, out)
+
 def zombies():
     S = {'office': (150, 162, 140), 'cop': (140, 154, 136), 'teen': (158, 166, 142), 'builder': (132, 146, 124), 'crawler': (146, 152, 134), 'shopper': (160, 166, 150)}
     for i, (k, rgb) in enumerate(S.items()):
@@ -215,6 +242,7 @@ def props():
 
 def fx():
     flames('v4_fire'); flames('v4_fire2', seed=2)
+    fire_card('v4_fire_card'); fire_card('v4_fire_card2', seed=3); fire_card('v4_fire_card3', seed=5)
     MT.concrete('v4_smoke', (90, 88, 86), seed=820, spread=0.2); MT.concrete('v4_dust', (176, 160, 130), seed=821, spread=0.15)
     decal('v4_decal_bullet', 'bullet_hole', seed=822); decal('v4_decal_scorch', 'scorch', n=256, seed=823)
     MT.concrete('v4_debris', (130, 126, 118), seed=824, spread=0.2, specks=0.15); MT.plastic('v4_glass_shard', (170, 196, 200), seed=825)
@@ -254,6 +282,7 @@ def shops():
     MT.granite('v4_marble', (214, 208, 200), seed=878); tiles('v4_bank_floor', (220, 214, 204), (170, 160, 150), rows=3, seed=879, gw=0.012)
     brushed('v4_vault_steel', (150, 150, 148), seed=880); MT.wood('v4_wood_dark', (80, 50, 32), seed=881, ring=8)
     panel('v4_gas_canopy', 512, 64, (230, 230, 226), [('rect', (0, 0.6, 1, 0.8), (200, 30, 30)), ('rect', (0, 0.84, 1, 0.92), (30, 60, 160)), ('text', (0.3, 0.05, 0.7, 0.55), (200, 30, 30), 'GAS')])
+    panel('v4_gas_fascia', 512, 80, (200, 30, 30), [('rect', (0, 0.0, 1, 0.12), (250, 250, 245)), ('rect', (0, 0.88, 1, 1), (250, 250, 245)), ('text', (0.15, 0.2, 0.85, 0.8), (250, 250, 245), 'GAS')])
     panel('v4_gas_pump', 128, 256, (220, 220, 216), [('rect', (0, 0, 1, 0.12), (200, 30, 30)), ('rect', (0.15, 0.2, 0.85, 0.38), (20, 30, 24)),
           ('text', (0.2, 0.22, 0.8, 0.36), (90, 255, 140), '00.00', FONT_M), ('rect', (0.2, 0.48, 0.8, 0.6), (40, 40, 44)), ('text', (0.1, 0.65, 0.9, 0.78), (30, 60, 160), 'REGULAR'), ('text', (0.1, 0.8, 0.9, 0.92), (200, 30, 30), '87')])
     grime('v4_gas_pump', 0.35, 882)
@@ -279,7 +308,7 @@ def bunker():
     stripes_tex('v4_hazard', (230, 190, 30), (24, 24, 24), n=128, k=6, horiz=False)
     a = load('v4_hazard'); n = a.shape[0]; yy, xx = np.mgrid[0:n, 0:n]; a = np.where((((xx + yy) // (n // 6)) % 2 == 0)[..., None], C((230, 190, 30)), C((24, 24, 24))); save('v4_hazard', a)
     MT.fabric('v4_mattress', (90, 100, 70), seed=908, weave=0.12); MT.fabric('v4_wool_grey', (110, 106, 100), seed=909, weave=0.15, folds=0.3)
-    can_label('v4_can_beans', (160, 40, 30), (240, 200, 60), (250, 240, 220), 'BEANS'); can_label('v4_can_ration', (70, 80, 50), (200, 190, 140), (240, 230, 200), 'RATION')
+    can_label_front('v4_can_beans', (160, 40, 30), (240, 200, 60), (250, 240, 220), 'BEANS'); can_label_front('v4_can_ration', (70, 80, 50), (200, 190, 140), (240, 230, 200), 'RATIONS')
     MT.plastic('v4_jug_blue', (90, 140, 200), seed=910)
     panel('v4_radio_face', 256, 128, (60, 66, 52), [('rect', (0.05, 0.1, 0.5, 0.45), (230, 200, 120)), ('text', (0.07, 0.15, 0.48, 0.4), (40, 30, 20), '88  96  104', FONT_M),
           ('circle', (0.58, 0.12, 0.74, 0.44), (30, 30, 30)), ('circle', (0.8, 0.12, 0.96, 0.44), (30, 30, 30)), ('circle', (0.1, 0.58, 0.22, 0.82), (200, 40, 30)),

@@ -22,7 +22,7 @@
  {
   "name": "Shop_Wall_BrokenWindow",
   "category": "structure",
-  "note": "6 m wall with a 2 m broken window (frame + hanging shards, no full pane), sill at 0.9 m, front -Y",
+  "note": "6 m wall with a 2 m broken window (jagged glass still in the frame, hanging shards, pieces on the sill), sill at 0.9 m, front -Y",
   "size_m": [
    6.0,
    0.243,
@@ -92,10 +92,10 @@
  {
   "name": "Pawn_Wall_Display",
   "category": "decor",
-  "note": "1.8 m pawn-shop wall display (hang so the bottom is at ~0.8 m), front -Y",
+  "note": "1.8 m pawn-shop wall display with a readable WE BUY GOLD plate along the bottom. Hang so the bottom is at ~0.8 m, front -Y",
   "size_m": [
    1.8,
-   0.143,
+   0.138,
    1.1
   ]
  },
@@ -152,10 +152,10 @@
  {
   "name": "Vault_Door_Open",
   "category": "structure",
-  "note": "same vault surround with the door swung open to +X (the opening is clear). Front of the surround still faces -Y",
+  "note": "same vault surround with the circular door swung 90 deg open to the right (hinged at x=1.05). The opening is a dark hole. Front of the surround still faces -Y",
   "size_m": [
    3.2,
-   2.1,
+   2.76,
    3.05
   ]
  },
@@ -182,11 +182,11 @@
  {
   "name": "Gas_Canopy",
   "category": "structure",
-  "note": "6 x 4 m gas-station canopy, 3.2 m clearance, GAS stripe on the underside. Origin on the ground at the centre",
+  "note": "6 x 4 m gas-station canopy, 3.2 m clearance, red GAS fascia on all sides, lit underside. Origin on the ground at the centre",
   "size_m": [
-   6.2,
-   4.2,
-   3.43
+   6.4,
+   4.4,
+   3.54
   ]
  },
  {

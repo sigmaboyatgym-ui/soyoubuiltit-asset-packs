@@ -357,7 +357,7 @@ def _hair(hc, axes, hshape, lats, style, hm, toonish, P):
     th = P.get('hair_th', 0.07 if not toonish else 0.1)
     def hairline(n):
         lon_f = -n.y / max(1e-6, math.sqrt(n.x ** 2 + n.y ** 2))   # 1 front, -1 back
-        if style in ('long', 'bob', 'ponytail', 'layered', 'bun', 'afro', 'curly'):
+        if style in ('long', 'bob', 'ponytail', 'layered', 'bun', 'afro', 'curly', 'curls'):
             zmin = (0.1 + 0.37 * max(0, lon_f) ** 1.6) if lon_f > 0 else (0.1 - 0.8 * (-lon_f) ** 0.8)
             if lon_f < 0.55 and style in ('long', 'bob', 'layered'): zmin = min(zmin, -0.15 - 0.6 * max(0, -lon_f))
             if style == 'layered' and lon_f > 0: zmin = max(zmin, 0.1 + 0.5 * lon_f ** 1.3)
@@ -407,6 +407,17 @@ def _hair(hc, axes, hshape, lats, style, hm, toonish, P):
             if style == 'afro' and d.y < -0.2 and el < R(60): continue
             ctr = hc + Vector((d.x * axes.x * big, d.y * axes.y * big * 0.95 + (axes.y * 0.3 if style == 'afro' else 0), d.z * axes.z * big * 0.8 + axes.z * (0.42 if style == 'afro' else 0.12)))
             parts.append(ico(axes.x * (0.2 if style == 'afro' else 0.13), ctr, hm, 1, vg='head'))
+    if style == 'curls':
+        # smooth puffy cap + a few large lobes (not the 40-ico 'curly' stipple)
+        parts.append(ico(1, hc + Vector((0, axes.y * 0.06, axes.z * 0.16)), hm, 2,
+                         (axes.x * 1.14, axes.y * 1.16, axes.z * 1.02), vg='head'))
+        rr = random.Random(P.get('seed', 9))
+        for i in range(8):
+            a = rr.uniform(0, 2 * math.pi); el = rr.uniform(R(20), R(80))
+            d = Vector((math.cos(a) * math.cos(el), math.sin(a) * math.cos(el), math.sin(el)))
+            if d.y < -0.45 and el < R(50): continue
+            ctr = hc + Vector((d.x * axes.x * 1.06, d.y * axes.y * 1.08 + axes.y * 0.04, d.z * axes.z * 1.0 + axes.z * 0.14))
+            parts.append(ico(axes.x * 0.24, ctr, hm, 1, vg='head'))
     if style in ('long', 'bob'):
         L = P.get('hair_len', 0.9 if style == 'long' else 0.55)   # in head-heights below centre
         bm = bmesh.new(); rows = []

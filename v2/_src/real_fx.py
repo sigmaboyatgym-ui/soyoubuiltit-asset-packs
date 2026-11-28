@@ -1,26 +1,54 @@
-# Realistic (PS1) VFX pack: faceted emissive meshes with baked keyframes (explosion, fire, smoke, muzzle, sparks, debris, decals, alarm).
+# Realistic (PS1) VFX pack: layered fire (hot core / orange / dark smoke), not pastel blobs.
 import sys; sys.path.insert(0, '/workspace/assets_v2/_src')
 from kit_v4 import *
 import v2lib
+from v2lib import _M, _matte, D, TEX
 reset(); PACK = 'real_fx'
 v2lib.EXPORT_ANIMS = True
 
-fire_t = T('FX_Fire', 'v4_fire', 0.5, emit=4.0)
-fire2_t = T('FX_Fire2', 'v4_fire2', 0.5, emit=3.5)
-smoke_t = T('FX_Smoke', 'v4_smoke', 0.6, emit=0.15)
-dust_t = T('FX_Dust', 'v4_dust', 0.6, emit=0.08)
+# darker tile backdrop so emissive fire stays orange under AgX
+_prev_tile = v2lib._tile_setup
+def _fx_tiles(res, toon_style=False):
+    _prev_tile(res, toon_style)
+    w = bpy.context.scene.world
+    if w and w.use_nodes:
+        w.node_tree.nodes['Background'].inputs[0].default_value = (0.06, 0.06, 0.07, 1)
+        w.node_tree.nodes['Background'].inputs[1].default_value = 0.22
+    sun, fill = D.objects.get('TILE_Sun'), D.objects.get('TILE_Fill')
+    if sun: sun.data.energy = 0.28
+    if fill: fill.data.energy = 0.10
+v2lib._tile_setup = _fx_tiles
+
+def emit_tex(name, tex, strength=2.0):
+    key = 'RP_' + name
+    if key in _M: return _M[key]
+    img = D.images.get(tex + '.png') or D.images.load(f'{TEX}/{tex}.png'); img.pack()
+    m = D.materials.new(key); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    t = nt.nodes.new('ShaderNodeTexImage'); t.image = img; t.interpolation = 'Closest'; t.location = (-400, 200)
+    b.inputs['Base Color'].default_value = (0, 0, 0, 1)
+    nt.links.new(t.outputs['Color'], b.inputs['Emission Color'])
+    b.inputs['Emission Strength'].default_value = strength
+    if 'Alpha' in t.outputs:
+        nt.links.new(t.outputs['Alpha'], b.inputs['Alpha'])
+        try: m.surface_render_method = 'DITHERED'
+        except Exception: pass
+    _matte(b, 1.0); _M[key] = m; return m
+
+smoke_t = T('FX_Smoke', 'v4_smoke', 0.6, emit=0.08)
+dust_t = T('FX_Dust', 'v4_dust', 0.6, emit=0.05)
 deb_t = T('FX_Deb', 'v4_debris', 0.4)
 glass_t = T('FX_Glass', 'v4_glass_shard', 0.3)
-# extra emissive colours (matte-ish, no gloss)
-ember = emit_mat('FX_Ember', (1.0, 0.35, 0.05), 3.5)
-flash = emit_mat('FX_Flash', (1.0, 0.75, 0.25), 4.0)
-spark_m = emit_mat('FX_Spark', (1.0, 0.7, 0.2), 5.0)
-red_e = emit_mat('FX_Red', (0.85, 0.04, 0.02), 3.0)
-orange = emit_mat('FX_Orange', (1.0, 0.3, 0.04), 3.0)
-white_e = emit_mat('FX_White', (1.0, 0.85, 0.45), 3.5)
+# emission-only colours (black base) — strengths chosen to stay orange/yellow under AgX
+core_e = pure_emit('FX_Core', (1.0, 0.78, 0.28), 3.2)
+mid_e  = pure_emit('FX_Mid',  (1.0, 0.32, 0.04), 2.4)
+out_e  = pure_emit('FX_Out',  (0.55, 0.07, 0.015), 1.6)
+spark_m = pure_emit('FX_Spark', (1.0, 0.7, 0.22), 3.5)
+red_e = pure_emit('FX_Red', (0.85, 0.04, 0.02), 2.4)
+flash = pure_emit('FX_Flash', (1.0, 0.7, 0.22), 3.0)
+white_e = pure_emit('FX_White', (1.0, 0.8, 0.35), 2.4)
+ember_tex = T('FX_EmberTex', 'v4_fire', 0.4, emit=0.8)
 
 def key_scale(o, keys):
-    """keys: [(frame, scale_xyz or float)]"""
     for f, s in keys:
         o.scale = (s, s, s) if isinstance(s, (int, float)) else s
         o.keyframe_insert('scale', frame=f)
@@ -60,41 +88,77 @@ def hide_after(o, frame):
     o.hide_render = True; o.hide_viewport = True
     o.keyframe_insert('hide_render', frame=frame + 1); o.keyframe_insert('hide_viewport', frame=frame + 1)
 
+def parent_root(name, parts, measure=None, disp='PLAIN_AXES', size=0.15):
+    root = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(root)
+    root.empty_display_type = disp; root.empty_display_size = size
+    for o in parts:
+        mw = o.matrix_world.copy(); o.parent = root; o.matrix_world = mw
+    if measure: root['lp_measure_frame'] = measure
+    return root
+
 # ---------------- Explosion (one-shot, frames 1-28) ----------------
+# Layered shells: hot yellow core, orange mid, dark-red outer, then dark smoke. Not a pile of pastel icos.
 rr = random.Random(1)
-parts = []; core = ico(0.15, (0, 0, 0.2), ember, 0)
-key_scale(core, [(1, 0.15), (3, 1.6), (8, 2.4), (16, 1.2), (26, 0.2)])
-key_emit(ember, [(1, 4), (4, 5), (12, 2.5), (26, 0)])
-hide_after(core, 26); parts.append(core)
-# fireball shells
-for i in range(8):
-    a = 2 * math.pi * i / 8; z = 0.15 + (i % 3) * 0.12
-    m = emit_mat(f'FX_Ball{i}', (1.0, 0.35 - i * 0.03, 0.04), 3.0)
-    o = ico(rr.uniform(0.18, 0.32), (math.cos(a) * 0.05, math.sin(a) * 0.05, z), m, 0,
-            scale=(1, 1, rr.uniform(0.7, 1.1)))
-    d = Vector((math.cos(a) * rr.uniform(0.4, 0.9), math.sin(a) * rr.uniform(0.4, 0.9), rr.uniform(0.3, 0.8)))
-    o.location = Vector(o.location); o.keyframe_insert('location', frame=1); o.scale = (0.1, 0.1, 0.1); o.keyframe_insert('scale', frame=1)
-    o.location = Vector(o.location) + d * 0.4; o.scale = (1, 1, 1); o.keyframe_insert('location', frame=5); o.keyframe_insert('scale', frame=5)
-    o.location = Vector(o.location) + d * 0.7; o.scale = (1.4, 1.4, 1.3); o.keyframe_insert('location', frame=12); o.keyframe_insert('scale', frame=12)
-    o.location = Vector(o.location) + d * 0.3 + Vector((0, 0, 0.3)); o.scale = (0.2, 0.2, 0.2); o.keyframe_insert('location', frame=24); o.keyframe_insert('scale', frame=24)
-    key_emit(m, [(1, 8), (6, 6), (24, 0)]); hide_after(o, 24); parts.append(o)
-# smoke puffs after the flash
-for i in range(6):
-    a = 2 * math.pi * i / 6 + 0.3
-    o = ico(0.28, (math.cos(a) * 0.2, math.sin(a) * 0.2, 0.25), smoke_t, 1, scale=(1, 1, 0.8))
-    o.scale = (0.1, 0.1, 0.1); o.keyframe_insert('scale', frame=4); o.keyframe_insert('location', frame=4)
-    o.location = Vector((math.cos(a) * 0.55, math.sin(a) * 0.55, 0.55 + i * 0.08)); o.scale = (1.6, 1.6, 1.4)
-    o.keyframe_insert('scale', frame=14); o.keyframe_insert('location', frame=14)
-    o.location = Vector((math.cos(a) * 0.7, math.sin(a) * 0.7, 1.1)); o.scale = (2.2, 2.2, 1.8)
+parts = []
+core = ico(0.11, (0, 0, 0.28), core_e, 1, scale=(1, 1, 1.05))
+key_scale(core, [(1, 0.2), (3, 1.2), (7, 1.45), (14, 0.7), (24, 0.05)])
+key_emit(core_e, [(1, 3.6), (4, 4.2), (10, 2.2), (24, 0)])
+hide_after(core, 24); parts.append(core)
+
+mid = ico(0.18, (0, 0, 0.30), mid_e, 1, scale=(1.15, 0.95, 0.9))
+key_scale(mid, [(1, 0.15), (4, 1.15), (8, 1.45), (16, 1.0), (26, 0.1)])
+m_mid = mid_e  # unique-ish; shared ok, keys describe the mid burst
+key_emit(mid_e, [(1, 2.6), (6, 2.8), (16, 1.2), (26, 0)])
+hide_after(mid, 26); parts.append(mid)
+
+outer = ico(0.24, (0, 0, 0.32), out_e, 1, scale=(1.2, 1.05, 0.85))
+key_scale(outer, [(1, 0.12), (5, 1.15), (10, 1.55), (18, 1.25), (28, 0.2)])
+# unique mat so emit keys don't fight the mid
+out2 = pure_emit('FX_Out2', (0.45, 0.05, 0.01), 1.4)
+# reassign by replacing material — easier to give outer its own mat at creation; redo:
+# (outer already has out_e; give it a dedicated mat)
+outer.data.materials[0] = out2
+key_emit(out2, [(1, 1.6), (8, 2.0), (18, 0.8), (28, 0)])
+hide_after(outer, 28); parts.append(outer)
+
+# a few irregular orange licks that expand then fade (stay in the shell, not a marshmallow scatter)
+for i in range(5):
+    a = 2 * math.pi * i / 5 + 0.2
+    col = (1.0, 0.28 - i * 0.03, 0.04)
+    m = pure_emit(f'FX_Lick{i}', col, 2.2)
+    o = ico(0.10, (math.cos(a) * 0.08, math.sin(a) * 0.08, 0.28 + (i % 2) * 0.06), m, 0,
+            scale=(1.0, 0.7, 1.3))
+    d = Vector((math.cos(a) * 0.22, math.sin(a) * 0.22, 0.18 + 0.08 * (i % 3)))
+    o.scale = (0.15, 0.15, 0.15); o.keyframe_insert('scale', frame=1); o.keyframe_insert('location', frame=1)
+    o.location = Vector(o.location) + d * 0.5; o.scale = (1.1, 0.8, 1.4)
+    o.keyframe_insert('location', frame=6); o.keyframe_insert('scale', frame=6)
+    o.location = Vector(o.location) + d * 0.4 + Vector((0, 0, 0.1)); o.scale = (0.7, 0.5, 1.0)
+    o.keyframe_insert('location', frame=14); o.keyframe_insert('scale', frame=14)
+    o.scale = (0.1, 0.1, 0.1); o.keyframe_insert('scale', frame=24)
+    key_emit(m, [(1, 2.6), (6, 2.4), (24, 0)]); hide_after(o, 24); parts.append(o)
+
+# dark smoke after the flash
+for i in range(5):
+    a = 2 * math.pi * i / 5 + 0.4
+    o = ico(0.24, (math.cos(a) * 0.12, math.sin(a) * 0.12, 0.35), smoke_t, 1, scale=(1, 1, 0.85))
+    o.scale = (0.15, 0.15, 0.15); o.keyframe_insert('scale', frame=6); o.keyframe_insert('location', frame=6)
+    o.location = Vector((math.cos(a) * 0.4, math.sin(a) * 0.4, 0.7 + i * 0.06)); o.scale = (1.5, 1.5, 1.3)
+    o.keyframe_insert('scale', frame=16); o.keyframe_insert('location', frame=16)
+    o.location = Vector((math.cos(a) * 0.55, math.sin(a) * 0.55, 1.25)); o.scale = (2.1, 2.1, 1.7)
     o.keyframe_insert('scale', frame=28); o.keyframe_insert('location', frame=28)
     hide_after(o, 28); parts.append(o)
-# parent empty at the base
-root = bpy.data.objects.new('Explosion', None); bpy.context.scene.collection.objects.link(root)
-root.empty_display_type = 'SPHERE'; root.empty_display_size = 0.15
-for o in parts:
-    mw = o.matrix_world.copy(); o.parent = root; o.matrix_world = mw
+
+# crunchy fire cards through the mid fireball
+for i, tex in enumerate(('v4_fire_card', 'v4_fire_card2')):
+    m = emit_tex(f'FX_ExCard{i}', tex, 2.4)
+    o = plane(0.7, 0.9, loc=(0, 0, 0.38), rot=(R(90), 0, R(55 * i)), m=m)
+    key_scale(o, [(1, 0.1), (4, 1.05), (8, 1.35), (18, 0.85), (26, 0.05)])
+    key_emit(m, [(1, 2.6), (6, 2.8), (18, 0.8), (26, 0)])
+    hide_after(o, 26); parts.append(o)
+
+root = parent_root('Explosion', parts, measure=8, disp='SPHERE', size=0.15)
 register('Explosion', root, 'fx',
-         'one-shot explosion, frames 1-28: growing faceted fireball + rising smoke. Place the empty at the blast centre (or on the floor). V.fx_play(fx, start=N) shifts the keys. After frame 28 the meshes hide')
+         'one-shot explosion, frames 1-28: layered fireball (hot yellow core, orange mid, dark-red shell, then rising dark smoke). Place the empty at the blast centre. V.fx_play(fx, start=N) shifts object and emission keys. After frame 28 the meshes hide. assets.json size is measured at frame 8 (peak).')
 
 # ---------------- Smoke plume (loop 48f) ----------------
 parts = []
@@ -105,57 +169,80 @@ for i in range(7):
         o.location = (0.05 * math.sin(i + off * 3), 0.04 * math.cos(i + off * 2), z0 + off)
         sc = 0.8 + 0.15 * i + 0.25 * off
         o.scale = (sc, sc, sc * 0.85); o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f)
-    # wrap: at 48 go to where frame 1 + 0.7 would be, then cycles back — better: animate 1..48 and jump visually by overlapping
     cycle_obj(o, 48); parts.append(o)
-root = bpy.data.objects.new('Smoke_Plume', None); bpy.context.scene.collection.objects.link(root)
-root.empty_display_type = 'PLAIN_AXES'; root.empty_display_size = 0.2
-for o in parts:
-    mw = o.matrix_world.copy(); o.parent = root; o.matrix_world = mw
+root = parent_root('Smoke_Plume', parts, measure=24, size=0.2)
 register('Smoke_Plume', root, 'fx', 'looping 48-frame smoke plume, ~2 m tall, rises along +Z. Place the empty on the floor or on a source')
 
 # ---------------- Fire (loop 24f flicker) ----------------
 parts = []
-# unique emit mats so we can flicker independently
-flames = []
-for i, (r, z, s, col) in enumerate((
-    (0.16, 0.18, 1.0, (1.0, 0.7, 0.2)), (0.12, 0.32, 0.85, (1.0, 0.45, 0.08)),
-    (0.09, 0.46, 0.65, (1.0, 0.85, 0.4)), (0.11, 0.22, 0.7, (1.0, 0.35, 0.05)),
-    (0.08, 0.38, 0.55, (1.0, 0.55, 0.15))
-)):
-    m = emit_mat(f'FX_Flame{i}', col, 2.8)
-    o = ico(r, ((i - 2) * 0.05, (i % 2 - 0.5) * 0.04, z), m, 0, scale=(1, 1, 1.4 * s))
-    # flicker scale
-    for f, k in ((1, 1.0), (5, 1.15), (9, 0.85), (14, 1.2), (19, 0.9), (24, 1.0)):
-        sc = k * s; o.scale = (sc * (0.9 + 0.1 * (i % 2)), sc, sc * 1.5); o.keyframe_insert('scale', frame=f)
-    key_emit(m, [(1, 5 + i), (6, 8), (11, 4), (16, 9), (21, 5), (24, 5 + i)], cycle=True)
+# glowing ember / log base
+base = ico(0.16, (0, 0, 0.05), ember_tex, 0, scale=(1.3, 1.1, 0.45)); parts.append(base)
+# inner yellow-white core
+c = ico(0.08, (0, 0, 0.16), pure_emit('FX_FireCore', (1.0, 0.82, 0.35), 3.0), 0, scale=(1, 1, 1.5))
+for f, k in ((1, 1.0), (5, 1.18), (10, 0.86), (15, 1.22), (20, 0.92), (24, 1.0)):
+    c.scale = (k, k * 0.9, k * 1.55); c.keyframe_insert('scale', frame=f)
+cycle_obj(c, 24); parts.append(c)
+key_emit(c.data.materials[0], [(1, 2.8), (6, 3.4), (12, 2.4), (18, 3.6), (24, 2.8)], cycle=True)
+# mid orange tongues
+for i, (x, y, z, sx) in enumerate(((-0.04, 0.02, 0.22, 1.0), (0.05, -0.02, 0.28, 0.85), (0.0, 0.03, 0.34, 0.7), (-0.03, -0.03, 0.26, 0.75))):
+    m = pure_emit(f'FX_Flame{i}', (1.0, 0.28 + 0.08 * (i % 2), 0.04), 2.2)
+    o = ico(0.09 * sx, (x, y, z), m, 0, scale=(0.85, 0.7, 1.6 * sx))
+    for f, k in ((1, 1.0), (4 + i, 1.2), (9 + i % 3, 0.8), (14, 1.15), (19, 0.9), (24, 1.0)):
+        sc = k * sx; o.scale = (sc * 0.85, sc * 0.7, sc * 1.7); o.keyframe_insert('scale', frame=f)
+    key_emit(m, [(1, 2.0 + i * 0.1), (7, 2.6), (13, 1.6), (19, 2.5), (24, 2.0 + i * 0.1)], cycle=True)
     cycle_obj(o, 24); parts.append(o)
-# ember base
-base = ico(0.18, (0, 0, 0.06), fire_t, 0, scale=(1.2, 1.2, 0.5)); parts.append(base)
-root = bpy.data.objects.new('Fire', None); bpy.context.scene.collection.objects.link(root)
-root.empty_display_type = 'PLAIN_AXES'; root.empty_display_size = 0.15
-for o in parts:
-    mw = o.matrix_world.copy(); o.parent = root; o.matrix_world = mw
-register('Fire', root, 'fx', 'looping 24-frame campfire / burn (faceted emissive flames). Place the empty on the floor. Add a point light if you want the scene to be lit by it')
+# dark-red outer licks
+for i, (x, z) in enumerate(((-0.07, 0.20), (0.08, 0.24))):
+    m = pure_emit(f'FX_Outer{i}', (0.5, 0.06, 0.015), 1.5)
+    o = ico(0.10, (x, 0, z), m, 0, scale=(0.9, 0.6, 1.4))
+    for f, k in ((1, 1.0), (6, 0.82), (12, 1.15), (18, 0.9), (24, 1.0)):
+        o.scale = (k * 0.9, k * 0.6, k * 1.4); o.keyframe_insert('scale', frame=f)
+    cycle_obj(o, 24); parts.append(o)
+# crunchy fire cards
+for i, (tex, yaw) in enumerate((('v4_fire_card', 20), ('v4_fire_card2', -50), ('v4_fire_card3', 80))):
+    m = emit_tex(f'FX_FCard{i}', tex, 2.2)
+    o = plane(0.28, 0.42, loc=(0.0, 0.0, 0.26), rot=(R(90), 0, R(yaw)), m=m)
+    for f, k in ((1, 1.0), (5 + i, 1.12), (11, 0.88), (17, 1.15), (24, 1.0)):
+        o.scale = (k, 1, k); o.keyframe_insert('scale', frame=f)
+    key_emit(m, [(1, 2.0), (8, 2.5), (16, 1.7), (24, 2.0)], cycle=True)
+    cycle_obj(o, 24); parts.append(o)
+# a little smoke at the top
+sm = ico(0.12, (0.02, 0, 0.55), smoke_t, 1, scale=(1, 1, 0.8))
+for f, z, sc in ((1, 0.50, 0.8), (12, 0.62, 1.1), (24, 0.50, 0.8)):
+    sm.location = (0.02, 0, z); sm.scale = (sc, sc, sc * 0.8)
+    sm.keyframe_insert('location', frame=f); sm.keyframe_insert('scale', frame=f)
+cycle_obj(sm, 24); parts.append(sm)
+root = parent_root('Fire', parts, measure=6, size=0.15)
+register('Fire', root, 'fx', 'looping 24-frame fire: hot core, orange tongues, dark-red outer licks, crunchy fire cards, a little smoke. Place the empty on the floor. Add a point light if you want the scene lit by it. assets.json size is measured at frame 6.')
 
 # ---------------- Muzzle flash (one-shot, frames 1-5) ----------------
 parts = []
-# disc + cone along -Y (gun barrel direction)
-disc = cyl(0.09, 0.01, (0, -0.02, 0), (R(90), 0, 0), flash, 8)
-cone = cyl(0.05, 0.16, (0, -0.1, 0), (R(90), 0, 0), white_e, 7, r2=0.01)
-star = ico(0.07, (0, 0, 0), flash, 0)
-for o, s1, s2 in ((disc, 0.2, 1.3), (cone, 0.2, 1.0), (star, 0.3, 1.4)):
-    o.scale = (0.01, 0.01, 0.01); o.keyframe_insert('scale', frame=1)
+# hot core
+star = ico(0.035, (0, 0, 0), white_e, 0)
+# disc facing -Y
+disc = cyl(0.07, 0.008, (0, -0.015, 0), (R(90), 0, 0), flash, 8)
+# cone along -Y
+cone = cyl(0.035, 0.14, (0, -0.09, 0), (R(90), 0, 0), mid_e if False else pure_emit('FX_MuzCone', (1.0, 0.4, 0.08), 2.6), 7, r2=0.006)
+# star spikes in the XZ plane around the barrel (and a couple vertical)
+spike_m = pure_emit('FX_MuzSpike', (1.0, 0.45, 0.08), 2.8)
+spikes = []
+for i in range(6):
+    a = i * math.pi / 3
+    # thin cone/box pointing radially in the plane perpendicular to -Y, i.e. XZ
+    o = cube((0.01, 0.01, 0.12), (math.sin(a) * 0.05, -0.01, math.cos(a) * 0.05),
+             rot=(0, a, 0), m=spike_m, bevel=0.001)
+    spikes.append(o)
+for o, s1, s2 in ((star, 0.4, 1.3), (disc, 0.3, 1.15), (cone, 0.3, 1.05), *[(sp, 0.25, 1.2) for sp in spikes]):
+    o.scale = (0.02, 0.02, 0.02); o.keyframe_insert('scale', frame=1)
     o.scale = (s1, s1, s1); o.keyframe_insert('scale', frame=2)
     o.scale = (s2, s2, s2); o.keyframe_insert('scale', frame=3)
-    o.scale = (0.01, 0.01, 0.01); o.keyframe_insert('scale', frame=5)
+    o.scale = (0.02, 0.02, 0.02); o.keyframe_insert('scale', frame=5)
     hide_after(o, 5); parts.append(o)
-key_emit(flash, [(1, 5), (3, 3.5), (5, 0)])
-root = bpy.data.objects.new('Muzzle_Flash', None); bpy.context.scene.collection.objects.link(root)
-root.empty_display_type = 'SPHERE'; root.empty_display_size = 0.04
-for o in parts:
-    mw = o.matrix_world.copy(); o.parent = root; o.matrix_world = mw
+key_emit(flash, [(1, 3.2), (3, 2.6), (5, 0)])
+key_emit(white_e, [(1, 3.4), (3, 2.8), (5, 0)])
+root = parent_root('Muzzle_Flash', parts, measure=3, disp='SPHERE', size=0.04)
 register('Muzzle_Flash', root, 'fx',
-         '3-frame muzzle flash, one-shot (hidden after frame 5). Place the empty at the barrel tip, -Y along the barrel. V.fx_play(fx, start=shot_frame). V.attach can also parent it to a gun')
+         '5-frame muzzle flash, one-shot (hidden after frame 5): hot core, orange disc, cone along -Y, star spikes. Place the empty at the barrel tip, -Y along the barrel. V.fx_play(fx, start=shot_frame). assets.json size is measured at frame 3.')
 
 # ---------------- Sparks (one-shot, frames 1-16) ----------------
 parts = []
@@ -169,10 +256,7 @@ for i in range(14):
     o.location = d * Vector((1, 1, 0.4)) + Vector((0, 0, -0.1)); o.scale = (0.3, 0.3, 0.3)
     o.keyframe_insert('location', frame=14); o.keyframe_insert('scale', frame=14)
     hide_after(o, 15); parts.append(o)
-root = bpy.data.objects.new('Sparks', None); bpy.context.scene.collection.objects.link(root)
-root.empty_display_type = 'SPHERE'; root.empty_display_size = 0.05
-for o in parts:
-    mw = o.matrix_world.copy(); o.parent = root; o.matrix_world = mw
+root = parent_root('Sparks', parts, measure=6, disp='SPHERE', size=0.05)
 register('Sparks', root, 'fx', 'one-shot spark burst, frames 1-15, sprays upward from the empty')
 
 # ---------------- Debris chunks (baked burst + physics-ready) ----------------
@@ -188,15 +272,11 @@ for i in range(10):
     o.keyframe_insert('location', frame=1); o.keyframe_insert('rotation_euler', frame=1)
     o.location = o.location + d; o.rotation_euler[0] += 1.2; o.rotation_euler[2] += 0.8
     o.keyframe_insert('location', frame=10); o.keyframe_insert('rotation_euler', frame=10)
-    # land
     land = Vector((o.location.x * 1.15, o.location.y * 1.15, sz * 0.6))
     o.location = land; o.keyframe_insert('location', frame=20)
     parts.append(o)
-root = bpy.data.objects.new('Debris_Chunks', None); bpy.context.scene.collection.objects.link(root)
-root.empty_display_type = 'PLAIN_AXES'; root.empty_display_size = 0.2
-for o in parts:
-    o['fx_chunk'] = 1
-    mw = o.matrix_world.copy(); o.parent = root; o.matrix_world = mw
+root = parent_root('Debris_Chunks', parts, measure=16, size=0.2)
+for o in parts: o['fx_chunk'] = 1
 register('Debris_Chunks', root, 'fx',
          '10 faceted concrete chunks with a baked 20-frame burst (they land on z~0). For a real rigid-body burst call V.debris_physics(fx, start=N) which clears the keys and simulates from that frame')
 
@@ -212,13 +292,10 @@ for i in range(6):
     o.location = Vector((math.cos(a) * 0.8, math.sin(a) * 0.8, 0.35)); o.scale = (2.2, 2.2, 0.9)
     o.keyframe_insert('scale', frame=28); o.keyframe_insert('location', frame=28)
     hide_after(o, 30); parts.append(o)
-root = bpy.data.objects.new('Dust_Cloud', None); bpy.context.scene.collection.objects.link(root)
-root.empty_display_type = 'PLAIN_AXES'; root.empty_display_size = 0.2
-for o in parts:
-    mw = o.matrix_world.copy(); o.parent = root; o.matrix_world = mw
+root = parent_root('Dust_Cloud', parts, measure=12, size=0.2)
 register('Dust_Cloud', root, 'fx', 'one-shot low dust / debris cloud, frames 1-30, spreads along the floor from the empty')
 
-# ---------------- Glass shards (static scatter + a small baked burst child set) ----------------
+# ---------------- Glass shards ----------------
 parts = []; rr = random.Random(5)
 for i in range(12):
     a = rr.uniform(0, 6.28); r = rr.uniform(0.05, 0.45)
@@ -229,16 +306,13 @@ for i in range(12):
     o.rotation_euler = (R(rr.uniform(-20, 20)), 0, a + rr.uniform(-1, 1))
     parts.append(o)
 root = join(parts, 'Glass_Shards', origin='base')
-# join() already registered? No, join doesn't register. simple would. Use register after join.
-# wait I used join not simple - need register
 register('Glass_Shards', root, 'prop',
-         'static scatter of 12 broken glass shards on the floor, ~1 m across. Origin at the base centre. Also usable as physics pieces (separate shard meshes are joined — use Debris_Chunks + this as dressing)')
+         'static scatter of 12 broken glass shards on the floor, ~1 m across. Origin at the base centre.')
 
 # ---------------- Decals ----------------
 def decal(name, tex, w, h, note):
     m = tmat(name, tex, 1, alpha=True, interp='Closest')
-    o = plane(w, h, loc=(0, 0, 0.001), rot=(0, 0, 0), m=m)  # lies on the floor, facing +Z
-    # also useful on walls: rotate 90 deg so it faces -Y
+    o = plane(w, h, loc=(0, 0, 0.001), rot=(0, 0, 0), m=m)
     return simple(name, [o], 'decor', note)
 
 decal('Bullet_Hole', 'v4_decal_bullet', 0.18, 0.18,
@@ -246,30 +320,42 @@ decal('Bullet_Hole', 'v4_decal_bullet', 0.18, 0.18,
 decal('Scorch_Mark', 'v4_decal_scorch', 0.8, 0.8,
       'scorch / blast-mark decal, 80 cm. Default lies on the floor (faces +Z). For a wall: rotate 90° around X')
 
-# ---------------- Alarm light (looping 48f rotation) ----------------
-parts = []
-# base / housing
-parts.append(cyl(0.08, 0.04, (0, 0, 0.14), m=mat('FX_AlarmBase', (0.15, 0.15, 0.16)), seg=10))
-# red dome
-dome = ball(0.09, (0, 0, 0.08), red_e, 10, 6, half=True)
-# half=True is the top half? Need to check - if it's +Z hemisphere, rotate or place so dome is below the mount (hanging) or above (standing).
-# Place as a ceiling-mount: origin at the mount, dome hanging down. Currently I put base at z=0.14 and dome at 0.08, so it's a floor/shelf unit standing up. Good. Also usable under a ceiling if placed at ceiling and rotated 180.
-parts.append(dome)
-# rotating beam: a thin red wedge / cone spinning around Z
-beam = cyl(0.12, 0.02, (0.16, 0, 0.08), (0, R(90), 0), emit_mat('FX_Beam', (0.95, 0.08, 0.04), 2.5), 8, r2=0.015, scale=(1, 0.25, 1))
-# keyframe Z rotation 0-360 over 48 frames
-beam.rotation_euler = (0, 0, 0); beam.keyframe_insert('rotation_euler', frame=1)
-beam.rotation_euler = (0, 0, R(360)); beam.keyframe_insert('rotation_euler', frame=49)
-if beam.animation_data and beam.animation_data.action:
-    for fc in beam.animation_data.action.fcurves:
+# ---------------- Alarm light: rotating red beacon + cone beam ----------------
+# Hierarchy (do not join): root -> housing/dome, root -> rotor -> cone
+parts_static = []
+parts_static.append(cyl(0.075, 0.035, (0, 0, 0.155), m=mat('FX_AlarmBase', (0.16, 0.16, 0.17)), seg=10))
+parts_static.append(cyl(0.04, 0.03, (0, 0, 0.12), m=mat('FX_AlarmStem', (0.12, 0.12, 0.13)), seg=8))
+dome = ball(0.085, (0, 0, 0.08), red_e, 10, 6, half=True)
+parts_static.append(dome)
+key_emit(red_e, [(1, 3.2), (12, 1.4), (24, 3.2), (36, 1.4), (48, 3.2)], cycle=True)
+
+root = bpy.data.objects.new('Alarm_Light', None); bpy.context.scene.collection.objects.link(root)
+root.empty_display_type = 'PLAIN_AXES'; root.empty_display_size = 0.08
+# lift so the empty sits at the base (housing bottom ~ z=0)
+# housing top is at 0.17; base of stand at z=0.155-0.017=0.138... the dome is at 0.08, half-ball above 0.08.
+# Add a thin foot at z=0 so origin is the base:
+foot = cyl(0.08, 0.02, (0, 0, 0.01), m=mat('FX_AlarmFoot', (0.1, 0.1, 0.11)), seg=10)
+parts_static.append(foot)
+for o in parts_static:
+    mw = o.matrix_world.copy(); o.parent = root; o.matrix_world = mw
+
+rotor = bpy.data.objects.new('Alarm_Rotor', None); bpy.context.scene.collection.objects.link(rotor)
+rotor.empty_display_type = 'PLAIN_AXES'; rotor.empty_display_size = 0.04
+rotor.parent = root; rotor.location = (0, 0, 0.08)
+# cone beam along +X, 0.5 m long, wide end out (reads as a beacon cone, not a giant blade)
+beam_m = pure_emit('FX_Beam', (0.95, 0.05, 0.02), 1.8, alpha=0.4)
+beam = cyl(0.02, 0.50, (0.30, 0, 0), (0, R(90), 0), beam_m, 8, r2=0.10)
+mw = beam.matrix_world.copy(); beam.parent = rotor; beam.matrix_world = mw
+# spin the rotor around Z, 360 deg / 48 frames, linear, looping
+rotor.rotation_euler = (0, 0, 0); rotor.keyframe_insert('rotation_euler', frame=1)
+rotor.rotation_euler = (0, 0, R(360)); rotor.keyframe_insert('rotation_euler', frame=49)
+if rotor.animation_data and rotor.animation_data.action:
+    for fc in rotor.animation_data.action.fcurves:
         for k in fc.keyframe_points: k.interpolation = 'LINEAR'
         m = fc.modifiers.new(type='CYCLES'); m.mode_after = 'REPEAT'; m.mode_before = 'REPEAT'
-parts.append(beam)
-# pulsing emit on the dome
-key_emit(red_e, [(1, 8), (12, 3), (24, 8), (36, 3), (48, 8)], cycle=True)
-root = join(parts, 'Alarm_Light', origin='base')
+root['lp_measure_frame'] = 16
 register('Alarm_Light', root, 'fx',
-         'rotating red alarm light, looping 48-frame spin + pulse. Origin at the base, 16 cm tall. Sit it on a wall bracket or a ceiling (rotate 180). Add a red point light if you want the room to strobe')
+         'rotating red beacon, looping 48-frame spin + pulse, with a conical beam (~0.5 m). Origin at the base, ~17 cm tall. Sit it on a wall bracket or a ceiling (rotate 180). Add a red point light if you want the room to strobe.')
 
 # preview items: show explosion mid-burst, fire lit, etc.
 def fx_item(label, top, frame, view=(0.7, -1, 0.4)):
@@ -281,28 +367,25 @@ def fx_item(label, top, frame, view=(0.7, -1, 0.4)):
 
 A = {n: t for n, t, c, nt in ASSETS}
 items = [
-    fx_item('Explosion (f8)', A['Explosion'], 8, (1.0, -1.0, 0.5)),
+    fx_item('Explosion (f8)', A['Explosion'], 8, (1.1, -1.0, 0.55)),
     fx_item('Smoke_Plume (f24)', A['Smoke_Plume'], 24, (0.8, -1, 0.4)),
-    fx_item('Fire (f6)', A['Fire'], 6, (0.5, -1, 0.35)),
-    fx_item('Muzzle_Flash (f3)', A['Muzzle_Flash'], 3, (0.3, -1, 0.15)),
+    fx_item('Fire (f6)', A['Fire'], 6, (0.5, -1, 0.4)),
+    fx_item('Muzzle_Flash (f3)', A['Muzzle_Flash'], 3, (0.25, -1, 0.15)),
     fx_item('Sparks (f6)', A['Sparks'], 6, (0.7, -1, 0.4)),
     fx_item('Debris_Chunks (f16)', A['Debris_Chunks'], 16, (1.0, -1, 0.4)),
     fx_item('Dust_Cloud (f12)', A['Dust_Cloud'], 12, (1.0, -1, 0.35)),
     dict(label='Glass_Shards', tops=[A['Glass_Shards']], view=(0.6, -1, 0.5)),
     dict(label='Bullet_Hole', tops=[A['Bullet_Hole']], view=(0.2, -1, 0.8)),
-    dict(label='Scorch_Mark', tops=[A['Scorch_Mark']], view=(0.3, -1, 0.8)),
-    fx_item('Alarm_Light (f16)', A['Alarm_Light'], 16, (0.4, -1, 0.3)),
+    dict(label='Scorch_Mark', tops=[A['Scorch_Mark']], view=(0.6, -1, 0.8)),
+    fx_item('Alarm_Light (f16)', A['Alarm_Light'], 16, (0.6, -1, 0.25)),
 ]
 
-# patch save_export to allow animations (v2lib.EXPORT_ANIMS)
-_orig = v2lib.save_export
+# patch save_export to allow animations (v2lib default is export_animations=False)
 def _save(pack, per_asset=True):
-    # temporarily turn animations on for this pack's glb
-    src = open(v2lib.__file__).read() if False else None
-    d = f'{ROOT}/{pack}'; os.makedirs(d + '/glb', exist_ok=True)
+    d = f'{v2lib.ROOT}/{pack}'; os.makedirs(d + '/glb', exist_ok=True)
     meta = v2lib.dims_table()
-    for o in list(D.objects):
-        if o.name.startswith('TILE') or o.name.startswith('TileCam'): D.objects.remove(o)
+    for o in list(bpy.data.objects):
+        if o.name.startswith('TILE') or o.name.startswith('TileCam'): bpy.data.objects.remove(o)
     bpy.ops.wm.save_as_mainfile(filepath=f'{d}/{pack}.blend', compress=True)
     kw = dict(export_format='GLB', export_apply=False, export_yup=True, export_skins=True, export_morph=True,
               export_lights=False, export_cameras=False, export_animations=True, export_extras=True)
@@ -320,7 +403,8 @@ def _save(pack, per_asset=True):
 v2lib.save_export = _save
 
 finish_pack(PACK, items, 'Realistic low-poly: FX',
-            'Faceted PS1 VFX: Explosion (28-frame fireball + smoke, then hides), looping Smoke_Plume and Fire, a 3-frame Muzzle_Flash, Sparks, Dust_Cloud, baked Debris_Chunks (or V.debris_physics for a rigid-body burst), a Glass_Shards scatter, Bullet_Hole and Scorch_Mark decals, and a rotating red Alarm_Light. All effects are low-poly emissive meshes with baked keyframes starting at frame 1. Shift them with V.fx_play(top, start=N). The .glb files include the animations. Fictional, cartoon/video-game style — no gore.',
+            'Faceted PS1 VFX built to read as fire under AgX: Explosion (28-frame layered fireball — hot core, orange mid, dark-red shell, then smoke), looping Smoke_Plume and Fire (core + tongues + fire cards), a 5-frame Muzzle_Flash (core, disc, cone, star spikes), Sparks, Dust_Cloud, baked Debris_Chunks (or V.debris_physics for a rigid-body burst), a Glass_Shards scatter, Bullet_Hole and Scorch_Mark decals, and a rotating red Alarm_Light with a cone beam. '
+            'Effects use emission-only materials (black base) so they stay orange/yellow instead of blowing out to pastel. One-shot scale starts near 0; assets.json sizes are measured at the peak frame (see measure_frame). Shift a copy with V.fx_play(top, start=N) — this also shifts material emission keys. The .glb files include the animations. Fictional, cartoon/video-game style — no gore.',
             usage=["ex = V.append_asset('real_fx', 'Explosion', (0, 0, 0)); V.fx_play(ex, start=40)",
                    "V.append_asset('real_fx', 'Fire', (1, 0, 0))          # already loops",
                    "flash = V.append_asset('real_fx', 'Muzzle_Flash', (0, 0, 0)); V.fx_play(flash, start=12)",

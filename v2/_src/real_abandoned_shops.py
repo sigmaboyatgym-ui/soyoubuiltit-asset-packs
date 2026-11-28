@@ -18,6 +18,7 @@ pwall = T('S_PWall', 'v4_pawn_wall', 1)
 asph = T('S_Asph', 'v3_asphalt_night', 1.5); sidew = T('S_Side', 'v3_sidewalk', 1.2)
 conc = T('S_Conc', 'v4_bunker_floor', 1.0); blk = mat('S_Blk', (0.08, 0.08, 0.09))
 gdirty = glass_mat('S_Glass', (0.5, 0.55, 0.52), 0.3)
+gshard = glass_mat('S_Shard', (0.8, 0.9, 0.92), 0.75)
 red = T('S_Red', 'v4_paint_red', 0.4); stuc = T('S_Stuc', 'v4_mall_wall', 1.4)
 bconc = T('S_VConc', 'v4_bunker_concrete', 1.0)
 
@@ -32,12 +33,35 @@ for (a, b, c, d) in ((x0, x1, z0, z0 + fw), (x0, x1, z1 - fw, z1), (x0, x0 + fw,
     P.append(cube((b - a, t * 1.05, d - c), ((a + b) / 2, 0, (c + d) / 2), m=steeld))
 P.append(cube((x1 - x0 + 0.1, 0.12, 0.04), (0, -t / 2 - 0.04, z0 - 0.02), m=steeld))  # sill
 rr = random.Random(2)
-for i in range(7):
-    x = rr.uniform(-0.85, 0.85); z = rr.uniform(1.0, 2.05)
-    w, h = rr.uniform(0.1, 0.28), rr.uniform(0.12, 0.4)
-    P.append(poly([Vector((x, -0.08, z)), Vector((x + w, -0.08, z + rr.uniform(-0.05, 0.05))),
-                   Vector((x + w * 0.3, -0.08, z + h))], [(0, 1, 2)], gdirty, solidify=0.004))
-simple('Shop_Wall_BrokenWindow', P, 'structure', '6 m wall with a 2 m broken window (frame + hanging shards, no full pane), sill at 0.9 m, front -Y')
+# jagged glass teeth still stuck to the frame
+for (side, xs) in (('top', None), ('bot', None), ('L', None), ('R', None)):
+    n = 5 if side in ('top', 'bot') else 4
+    for i in range(n):
+        if side == 'top':
+            x0 = -0.92 + i * 0.38; pts = [Vector((x0, -0.09, 2.18)), Vector((x0 + 0.32, -0.09, 2.18)),
+                                           Vector((x0 + 0.12 + rr.uniform(-0.05, 0.05), -0.09, 2.18 - rr.uniform(0.18, 0.38)))]
+        elif side == 'bot':
+            x0 = -0.92 + i * 0.38; pts = [Vector((x0, -0.09, 0.94)), Vector((x0 + 0.32, -0.09, 0.94)),
+                                           Vector((x0 + 0.16 + rr.uniform(-0.05, 0.05), -0.09, 0.94 + rr.uniform(0.16, 0.32)))]
+        elif side == 'L':
+            z0 = 1.0 + i * 0.28; pts = [Vector((-0.98, -0.09, z0)), Vector((-0.98, -0.09, z0 + 0.24)),
+                                         Vector((-0.98 + rr.uniform(0.16, 0.32), -0.09, z0 + 0.1))]
+        else:
+            z0 = 1.0 + i * 0.28; pts = [Vector((0.98, -0.09, z0)), Vector((0.98, -0.09, z0 + 0.24)),
+                                         Vector((0.98 - rr.uniform(0.16, 0.32), -0.09, z0 + 0.1))]
+        P.append(poly(pts, [(0, 1, 2)], gshard, solidify=0.008))
+# a few hanging shards from the top rail
+for i in range(4):
+    x = -0.6 + i * 0.4 + rr.uniform(-0.05, 0.05)
+    h = rr.uniform(0.28, 0.5); w = rr.uniform(0.08, 0.16)
+    P.append(poly([Vector((x, -0.10, 2.16)), Vector((x + w, -0.10, 2.16)),
+                   Vector((x + w * 0.3, -0.14, 2.16 - h))], [(0, 1, 2)], gshard, solidify=0.008))
+# shards on the sill
+for i in range(3):
+    x = -0.5 + i * 0.45
+    P.append(poly([Vector((x, -0.14, 0.92)), Vector((x + 0.14, -0.10, 0.92)),
+                   Vector((x + 0.05, -0.12, 0.92 + rr.uniform(0.08, 0.14)))], [(0, 1, 2)], gshard, solidify=0.008))
+simple('Shop_Wall_BrokenWindow', P, 'structure', '6 m wall with a 2 m broken window (jagged glass still in the frame, hanging shards, pieces on the sill), sill at 0.9 m, front -Y')
 
 def make_shelf(tipped=False):
     P = [cube((1.2, 0.08, 1.7), (0, 0.1, 0.9), m=steeld), cube((1.2, 0.45, 0.1), (0, 0, 0.05), m=steeld)]
@@ -93,12 +117,16 @@ simple('Sign_Pawn', [fit_uv(cube((2.6, 0.08, 0.55), (0, 0, 0.275), m=pawnsg)),
                      cube((2.7, 0.1, 0.05), (0, 0, 0.56), m=jewelg)],
        'decor', 'PAWN & GOLD fascia sign, 2.6 m, faces -Y')
 
+# board + a dedicated 'WE BUY GOLD' plate along the bottom (full width, nothing covering it)
 P = [cube((1.8, 0.04, 1.1), (0, 0.02, 0.55), m=woodd),
-     fit_uv(cube((1.6, 0.01, 0.7), (0, -0.01, 0.55), m=pwall)),
-     cube((0.08, 0.04, 0.55), (-0.55, -0.06, 0.5), rot=(0, 0, R(-8)), m=woodd),
-     ball(0.09, (-0.55, -0.06, 0.18), woodd, 8, 5, scale=(1, 0.5, 1.2)),
-     cube((0.3, 0.04, 0.22), (0.4, -0.05, 0.7), m=blk)]
-simple('Pawn_Wall_Display', P, 'decor', '1.8 m pawn-shop wall display (hang so the bottom is at ~0.8 m), front -Y')
+     fit_uv(cube((1.5, 0.012, 0.22), (0, -0.02, 0.18), m=T('S_WeBuy', 'v4_we_buy', 1)), 'xz'),  # text plate at the bottom
+     # hanging items above the text
+     cube((0.22, 0.03, 0.28), (-0.5, -0.04, 0.7), m=blk),                 # case
+     cube((0.2, 0.03, 0.22), (0.05, -0.04, 0.72), m=jewelg),              # gold plaque
+     cube((0.2, 0.03, 0.22), (0.5, -0.04, 0.7), m=jewels),                # silver plaque
+     cube((0.07, 0.04, 0.5), (-0.15, -0.06, 0.62), rot=(0, 0, R(-6)), m=woodd),  # guitar neck, off to the side
+     ball(0.08, (-0.15, -0.06, 0.34), woodd, 8, 5, scale=(1, 0.5, 1.15))]
+simple('Pawn_Wall_Display', P, 'decor', '1.8 m pawn-shop wall display with a readable WE BUY GOLD plate along the bottom. Hang so the bottom is at ~0.8 m, front -Y')
 
 # ---------- bank ----------
 simple('Bank_Floor', [floor_slab(8, 8, bfloor, 0.06)], 'structure', '8 x 8 m marble-tile bank floor, top z=0', origin=(0, 0, 0))
@@ -142,22 +170,43 @@ for a in range(0, 360, 30):
 simple('Vault_Door', P, 'structure', 'bank vault door (closed) in a 3.2 m concrete surround, opening ~1.7 x 2.2 m, spin wheel and rim bolts, front -Y')
 
 P = vault_frame()
-# door slab swung to the right, standing just outside the opening, facing +X
-P.append(cyl(1.05, 0.16, (1.2, -0.7, 1.1), (0, R(90), 0), vaultm, 16))
-P += vault_wheel((1.32, -0.7, 1.1), 'x')
-simple('Vault_Door_Open', P, 'structure', 'same vault surround with the door swung open to +X (the opening is clear). Front of the surround still faces -Y')
+# dark interior so the opening reads as a hole
+P.append(cube((1.6, 0.4, 2.1), (0, 0.28, 1.1), m=blk))
+# door hinged at the right of the circular slab (x=1.05, y=-0.18), swung 90 deg out toward -Y
+# disc now lives in the YZ plane (axis along +X), center at (1.05, -1.23, 1.1)
+P.append(cyl(1.05, 0.16, (1.05, -1.23, 1.1), (0, R(90), 0), vaultm, 16))
+P += vault_wheel((1.15, -1.23, 1.1), 'x')
+# rim bolts on the open door
+for a in range(0, 360, 30):
+    r = R(a)
+    P.append(cyl(0.04, 0.04, (1.15, -1.23 + math.cos(r) * 0.9, 1.1 + math.sin(r) * 0.9), (0, R(90), 0), steeld, 6))
+# hinge tube
+P.append(cyl(0.04, 0.3, (1.05, -0.18, 1.1), m=steeld, seg=8))
+simple('Vault_Door_Open', P, 'structure', 'same vault surround with the circular door swung 90 deg open to the right (hinged at x=1.05). The opening is a dark hole. Front of the surround still faces -Y')
 
 # ---------- gas station ----------
 simple('Gas_Asphalt', [floor_slab(10, 10, asph, 0.08)], 'structure', '10 x 10 m asphalt pad, top z=0', origin=(0, 0, 0))
 simple('Gas_Sidewalk', [cube((4, 1.2, 0.08), (0, 0, 0.04), m=sidew)], 'structure', '4 x 1.2 m sidewalk slab, top z=0.08')
 
-# canopy 6 x 4 m, 3.2 m clearance, origin at ground under the centre
-P = [cube((6.2, 4.2, 0.16), (0, 0, 3.35), m=steeld),
-     fit_uv(cube((6.0, 4.0, 0.04), (0, 0, 3.24), m=canopy_t), 'xy')]
+# canopy 6 x 4 m, 3.2 m clearance, branded fascia, lit underside, origin at ground under the centre
+fascia = T('S_Fascia', 'v4_gas_fascia', 1)
+light = emit_mat('S_CanopyLit', (1.0, 0.92, 0.7), 2.0)
+P = [cube((6.4, 4.4, 0.18), (0, 0, 3.45), m=steeld),                      # roof slab
+     fit_uv(cube((6.0, 4.0, 0.04), (0, 0, 3.30), m=canopy_t), 'xy')]      # underside GAS
+# hanging fascia on all four sides (visible at eye level)
+P.append(fit_uv(cube((6.4, 0.06, 0.5), (0, -2.17, 3.28), m=fascia), 'xz'))   # front -Y
+P.append(fit_uv(cube((6.4, 0.06, 0.5), (0,  2.17, 3.28), m=fascia), 'xz'))
+P.append(fit_uv(cube((0.06, 4.4, 0.5), (-3.17, 0, 3.28), m=fascia), 'yz'))
+P.append(fit_uv(cube((0.06, 4.4, 0.5), ( 3.17, 0, 3.28), m=fascia), 'yz'))
+# underside lights
+for x in (-1.8, 0, 1.8):
+    for y in (-1.1, 1.1):
+        P.append(cube((0.7, 0.18, 0.04), (x, y, 3.26), m=light))
+# pillars
 for sx in (-1, 1):
     for sy in (-1, 1):
-        P.append(cyl(0.1, 3.2, (sx * 2.7, sy * 1.7, 1.6), m=steeld, seg=8))
-simple('Gas_Canopy', P, 'structure', '6 x 4 m gas-station canopy, 3.2 m clearance, GAS stripe on the underside. Origin on the ground at the centre')
+        P.append(cyl(0.1, 3.28, (sx * 2.7, sy * 1.7, 1.64), m=steeld, seg=8))
+simple('Gas_Canopy', P, 'structure', '6 x 4 m gas-station canopy, 3.2 m clearance, red GAS fascia on all sides, lit underside. Origin on the ground at the centre')
 
 # pump
 P = [cube((0.4, 0.5, 0.2), (0, 0, 0.1), m=steeld),  # base

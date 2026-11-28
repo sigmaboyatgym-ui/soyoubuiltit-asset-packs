@@ -22,13 +22,13 @@
   ],
   [
    "Bank_Floor",
-   "Cash_Stack",
-   4
+   "Safe_Open",
+   12
   ],
   [
    "Bank_Floor",
-   "Safe_Open",
-   12
+   "Cash_Stack",
+   4
   ],
   [
    "Bank_Wall",
@@ -36,19 +36,29 @@
    6
   ],
   [
+   "Bank_Wall",
+   "Alarm_Light",
+   8
+  ],
+  [
    "Vault_Door",
    "Sign_Bank",
    7
   ],
   [
+   "Vault_Door",
+   "Alarm_Light",
+   16
+  ],
+  [
    "Robber_SkiMask",
    "Pistol",
-   258
+   160
   ],
   [
    "Robber_Stripes",
    "Duffel_Cash",
-   434
+   345
   ]
  ],
  "non_floor": [
@@ -56,6 +66,11 @@
    "Vault_Door",
    "Sign_Bank",
    7
+  ],
+  [
+   "Vault_Door",
+   "Alarm_Light",
+   16
   ]
  ],
  "frame": 16

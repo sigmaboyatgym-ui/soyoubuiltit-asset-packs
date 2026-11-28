@@ -171,15 +171,23 @@ def dead_plant():
     P = [lathe([(0, 0), (0.14, 0), (0.18, 0.22), (0.19, 0.24), (0.16, 0.24)], T('M_Pot', 'v4_debris', 0.3), 10, close_top=False)]
     P.append(cyl(0.16, 0.01, (0, 0, 0.22), m=soil, seg=10))
     rr = random.Random(11)
+    # a few drooping stems with flat, hanging leaves (not a clump of icos)
     for i in range(5):
-        a = rr.uniform(0, 6.28); el = rr.uniform(R(-40), R(-5))
-        L = rr.uniform(0.12, 0.22)
+        a = 2 * math.pi * (i + 0.15) / 5; el = R(-25 - i * 8)
+        L = 0.16 + i * 0.02
         base = Vector((0, 0, 0.23)); d = Vector((math.cos(a) * math.cos(el), math.sin(a) * math.cos(el), math.sin(el)))
-        P.append(seg(base, base + d * L, 0.007, 0.004, m=stem, sides=4))
-    for i in range(7):
-        a = rr.uniform(0, 6.28); d = rr.uniform(0.02, 0.12)
-        P.append(ico(rr.uniform(0.07, 0.12), (math.cos(a) * d, math.sin(a) * d, 0.28 + rr.uniform(-0.04, 0.06)),
-                     leaf, 0, scale=(1.1, 1.0, 0.7), rot=(rr.uniform(0, 2), 0, a)))
+        tip = base + d * L
+        P.append(seg(base, tip, 0.006, 0.003, m=stem, sides=4))
+        # flat leaf at the tip, hanging further down
+        mid = tip + d * 0.04 + Vector((0, 0, -0.03))
+        end = tip + d * 0.10 + Vector((0, 0, -0.07))
+        side = Vector((-d.y, d.x, 0)).normalized() * 0.035
+        P.append(poly([tip, mid + side, end, mid - side], [(0, 1, 2, 3)], leaf, solidify=0.004))
+    # a couple of shrivelled leftover leaves in the soil
+    for i in range(2):
+        a = rr.uniform(0, 6.28)
+        P.append(cube((0.05, 0.02, 0.01), (math.cos(a) * 0.06, math.sin(a) * 0.06, 0.235),
+                      rot=(0, 0, a), m=leaf, bevel=0.004))
     return P
 simple('Dead_Plant', dead_plant(), 'decor', 'dead potted plant, drooping brown leaves, 18 cm pot')
 

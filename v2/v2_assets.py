@@ -353,16 +353,36 @@ def doorbell_overlay(src, dst, stamp='11/21/2026  6:42 PM', label='Front Door', 
     d.text((rx + int(W * 0.04), ry - 2), 'LIVE', font=f, fill=(240, 240, 240), stroke_width=2, stroke_fill=(0, 0, 0))
     out.save(dst); return dst
 
-def hold(top, prop, bones=('hand.L', 'hand.R'), offset=(0, 0, 0.02), parent_bone='chest'):
-    """Put a prop (e.g. real_characters2 'Parcel_Box') between the character's hands after posing it (try pose 'carry'),
-    and parent it to a bone so it follows. The prop origin is its base centre, so it is lowered by half its height."""
+def hold(top, prop, bones=('hand.L', 'hand.R'), offset=(0, 0, 0.02), parent_bone='chest', align='auto'):
+    """Place a prop at the midpoint of the given bones after posing the character, and parent it so it follows.
+    If the prop has a `grip` point (guns, duffel, bat), that point lands on the midpoint; otherwise the prop origin
+    is used and the prop is lowered by half its height (boxes).
+    align='auto' (default): a gripped weapon points along the character's facing (-Y); a bag/box stays upright.
+    align='gun': force the barrel along facing. align='upright': yaw with the character only.
+    For a two-handed aim: V.pose(r, 'aiming'); V.hold(r, pistol). For a duffel: V.pose(r, 'carry_duffel'); V.hold(r, bag, bones=('hand.R',), align='upright')."""
     bpy.context.view_layer.update()
     pb = top.pose.bones; mw = top.matrix_world
     pts = [mw @ ((pb[b].head + pb[b].tail) / 2) for b in bones if b in pb]
-    mid = sum(pts, Vector()) / len(pts)
-    h = max((v.co.z for c in [prop] + list(prop.children_recursive) if c.type == 'MESH' for v in c.data.vertices), default=0.2)
-    prop.location = mid + Vector(offset) - Vector((0, 0, h * prop.scale.z / 2))
-    prop.rotation_euler = (0, 0, top.rotation_euler.z)
+    mid = sum(pts, Vector()) / len(pts) + Vector(offset)
+    facing = (mw.to_3x3() @ Vector((0, -1, 0))); facing.z = 0
+    facing = facing.normalized() if facing.length > 1e-4 else Vector((0, -1, 0))
+    has_grip = 'grip' in prop.keys() if hasattr(prop, 'keys') else False
+    if not has_grip:
+        try: has_grip = bool(prop.get('grip'))
+        except Exception: has_grip = False
+    if align == 'auto':
+        align = 'gun' if has_grip and 'Duffel' not in prop.name and 'Bag' not in prop.name and 'Cash' not in prop.name else 'upright'
+    if align == 'gun':
+        # barrel -Y in prop space points along character facing; Z up
+        y = facing; z = Vector((0, 0, 1)); x = y.cross(z).normalized(); z = x.cross(y)
+        rm = Matrix((x, y, z)).transposed()
+    else:
+        rm = Matrix.Rotation(top.rotation_euler.z, 3, 'Z')
+    g = Vector(prop.get('grip', (0, 0, 0))) if has_grip else Vector((0, 0, 0))
+    if not has_grip:
+        h = max((v.co.z for c in [prop] + list(prop.children_recursive) if c.type == 'MESH' for v in c.data.vertices), default=0.2)
+        mid = mid - Vector((0, 0, h * prop.scale.z / 2))
+    prop.matrix_world = Matrix.Translation(mid - rm @ (g * prop.scale.x)) @ rm.to_4x4() @ Matrix.Diagonal((*prop.scale, 1))
     bpy.context.view_layer.update()
     wm = prop.matrix_world.copy(); prop.parent = top; prop.parent_type = 'BONE'; prop.parent_bone = parent_bone
     bpy.context.view_layer.update(); prop.matrix_world = wm
@@ -411,15 +431,23 @@ def _fx_objs(top):
 
 def fx_play(top, start=1, speed=1.0):
     """Shift a real_fx effect's baked keyframes (they start at frame 1) so it plays from `start`. Looping fx (fire, smoke,
-    alarm light, flicker) already cycle forever; this only changes the phase. Call once per placed copy."""
+    alarm light, flicker) already cycle forever; this only changes the phase. Call once per placed copy.
+    Also shifts material emission keys, so a fireball's glow stays in sync with its scale."""
+    seen = set(); ids = []
     for o in _fx_objs(top):
-        for idb in (o, getattr(o, 'data', None)):
-            ad = getattr(idb, 'animation_data', None) if idb is not None else None
-            if not ad or not ad.action: continue
-            if ad.action.users > 1: ad.action = ad.action.copy()
-            for fc in ad.action.fcurves:
-                for k in fc.keyframe_points:
-                    k.co.x = 1 + (k.co.x - 1) / speed + (start - 1); k.handle_left.x = 1 + (k.handle_left.x - 1) / speed + (start - 1); k.handle_right.x = 1 + (k.handle_right.x - 1) / speed + (start - 1)
+        ids.extend([o, getattr(o, 'data', None)])
+        if getattr(o, 'type', None) == 'MESH':
+            for sl in o.material_slots:
+                if sl.material: ids.append(sl.material)
+    for idb in ids:
+        if idb is None or id(idb) in seen: continue
+        seen.add(id(idb))
+        ad = getattr(idb, 'animation_data', None)
+        if not ad or not ad.action: continue
+        if ad.action.users > 1: ad.action = ad.action.copy()
+        for fc in ad.action.fcurves:
+            for k in fc.keyframe_points:
+                k.co.x = 1 + (k.co.x - 1) / speed + (start - 1); k.handle_left.x = 1 + (k.handle_left.x - 1) / speed + (start - 1); k.handle_right.x = 1 + (k.handle_right.x - 1) / speed + (start - 1)
 
 def debris_physics(top, start=1, ground=True, mass=0.6, burst=3.5):
     """Turn real_fx Debris_Chunks into rigid bodies: clears the baked burst keys, each chunk starts where it is at `start`

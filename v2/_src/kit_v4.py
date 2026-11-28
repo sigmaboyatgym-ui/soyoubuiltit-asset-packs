@@ -10,6 +10,23 @@ def _tile_setup_2t(res, toon_style=False):   # keep renders at 2 threads (no con
     _orig_tile_setup(res, toon_style); bpy.context.scene.render.threads_mode = 'FIXED'; bpy.context.scene.render.threads = 3
 v2lib._tile_setup = _tile_setup_2t
 
+
+def pure_emit(name, col, strength=2.0, alpha=1.0):
+    """Emission-only look: black base colour so fire/muzzle stay saturated under AgX (no clay look)."""
+    from v2lib import _M, _matte, D
+    key = 'RP_' + name
+    if key in _M: return _M[key]
+    m = D.materials.new(key); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0, 0, 0, 1)
+    b.inputs['Emission Color'].default_value = (*col, 1)
+    b.inputs['Emission Strength'].default_value = strength
+    _matte(b, 1.0)
+    if alpha < 0.999:
+        b.inputs['Alpha'].default_value = alpha
+        try: m.surface_render_method = 'DITHERED'
+        except Exception: pass
+    m.diffuse_color = (*col, alpha); _M[key] = m; return m
+
 def cut(o, keep):
     """Delete faces of object o whose (world) centre fails keep(Vector)."""
     bm = bmesh.new(); bm.from_mesh(o.data); mw = o.matrix_world
@@ -120,14 +137,27 @@ ROBBER_POSES = {
                      'thigh.R': (-40, 0, 6), 'shin.R': (118, 0, 0), 'foot.R': (-40, 0, 0), 'upperarm.L': (-34, 0, 8), 'forearm.L': (-64, 0, 0),
                      'upperarm.R': (-20, 0, -8), 'forearm.R': (-70, 0, 0)},
     'hands_up': {'upperarm.L': (0, -104, 0), 'forearm.L': (0, -70, 0), 'upperarm.R': (0, 104, 0), 'forearm.R': (0, 70, 0), 'head': (-4, 0, 0), 'chest': (-3, 0, 0)},
-    'aiming': {'upperarm.R': (-86, 0, 14), 'forearm.R': (-4, 0, 6), 'upperarm.L': (-80, 0, -26), 'forearm.L': (-14, 0, -18), 'hand.R': (0, 0, 0),
-               'neck': (4, 0, 4), 'head': (6, 0, 6), 'spine': (2, 0, 6), 'thigh.L': (-8, 0, -4), 'thigh.R': (6, 0, 4)},
-    'aim_one_hand': {'upperarm.R': (-88, 0, 4), 'forearm.R': (-2, 0, 0), 'upperarm.L': (-6, -6, 0), 'head': (4, 0, 0), 'spine': (0, 0, 8)},
-    'carry_duffel': {'upperarm.R': (0, 14, 0), 'forearm.R': (-12, 0, 0), 'hand.R': (0, 0, 0), 'spine': (0, -7, 0), 'chest': (0, -3, 0), 'upperarm.L': (0, -14, 0), 'head': (0, 4, 0)},
-    'carry_duffel_run': {'spine': (12, -6, 0), 'thigh.L': (-58, 0, 0), 'shin.L': (78, 0, 0), 'thigh.R': (30, 0, 0), 'shin.R': (62, 0, 0), 'upperarm.R': (0, 18, 0), 'forearm.R': (-10, 0, 0),
-                         'upperarm.L': (-52, -6, 0), 'forearm.L': (-74, 0, 0), 'head': (-8, 0, 0)},
+    'aiming': {'spine': (6, 0, 0), 'chest': (8, 0, 0), 'neck': (10, 0, 0), 'head': (12, 0, 0),
+               'upperarm.R': (-96, 0, 12), 'forearm.R': (-6, 0, 6), 'hand.R': (0, 0, 4),
+               'upperarm.L': (-94, 0, -16), 'forearm.L': (-10, 0, 8), 'hand.L': (0, 0, -8),
+               'thigh.L': (-16, 0, -6), 'shin.L': (18, 0, 0), 'thigh.R': (4, 0, 6), 'shin.R': (8, 0, 0)},
+    'aim_one_hand': {'spine': (4, 0, 6), 'chest': (6, 0, 4), 'neck': (8, 0, 4), 'head': (8, 0, 6),
+                     'upperarm.R': (-96, 0, 4), 'forearm.R': (-4, 0, 0), 'hand.R': (0, 0, 0),
+                     'upperarm.L': (8, -18, 0), 'forearm.L': (-16, 0, 0),
+                     'thigh.L': (-10, 0, -4), 'thigh.R': (4, 0, 4)},
+    'carry_duffel': {'spine': (2, 0, 8), 'chest': (0, 0, 4), 'head': (4, 0, -8),
+                     'upperarm.R': (12, 22, 0), 'forearm.R': (-28, 0, 0), 'hand.R': (0, 0, 0),
+                     'upperarm.L': (0, -12, 0), 'thigh.R': (0, 0, 8)},
+    'carry_duffel_run': {'spine': (12, 0, 6), 'thigh.L': (-58, 0, 0), 'shin.L': (78, 0, 0), 'foot.L': (-10, 0, 0),
+                         'thigh.R': (30, 0, 0), 'shin.R': (62, 0, 0), 'foot.R': (10, 0, 0),
+                         'upperarm.R': (10, 24, 0), 'forearm.R': (-22, 0, 0),
+                         'upperarm.L': (-52, -6, 0), 'forearm.L': (-74, 0, 0), 'head': (-6, 0, -6)},
     'peek': {'spine': (6, 0, 14), 'chest': (0, 0, 10), 'neck': (0, -6, 10), 'head': (0, -8, 12), 'upperarm.R': (-30, 0, 0), 'forearm.R': (-80, 0, 0), 'upperarm.L': (-10, 0, 0)},
-    'cuffed': {'upperarm.L': (24, 0, -14), 'upperarm.R': (24, 0, 14), 'forearm.L': (10, 0, -60), 'forearm.R': (10, 0, 60), 'head': (14, 0, 0), 'neck': (6, 0, 0)},
+    'cuffed': {'spine': (6, 0, 0), 'chest': (10, 0, 0), 'neck': (10, 0, 0), 'head': (16, 0, 0),
+               'upperarm.L': (28, 24, -40), 'upperarm.R': (28, -24, 40),
+               'forearm.L': (18, 0, -88), 'forearm.R': (18, 0, 88),
+               'hand.L': (0, 0, -24), 'hand.R': (0, 0, 24),
+               'thigh.L': (0, 0, -4), 'thigh.R': (0, 0, 4)},
 }
 EXTRA_EXPR = {'zombie_groan': {'MouthOpen': 0.6, 'BrowsAngry': 0.45, 'Frown': 0.4, 'Blink': 0.2}, 'zombie_snarl': {'MouthOpen': 0.35, 'MouthWide': 0.7, 'BrowsAngry': 0.9, 'Frown': 0.35},
               'zombie_blank': {'Blink': 0.35, 'MouthOpen': 0.2, 'Frown': 0.2}}

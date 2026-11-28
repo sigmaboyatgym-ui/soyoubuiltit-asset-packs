@@ -20,13 +20,13 @@ Style: PS1/early-Sims realistic low-poly, matching the other `real_*` packs: fac
 | Can_Beans | prop | 0.07 x 0.07 x 0.11 | 11 cm baked-beans can, readable label |
 | Can_Ration | prop | 0.07 x 0.07 x 0.11 | 11 cm ration can, readable label |
 | Water_Jug | prop | 0.19 x 0.18 x 0.37 | blue 8-litre water jug |
-| Jerrycan | prop | 0.22 x 0.12 x 0.40 | red 20 L jerrycan |
+| Jerrycan | prop | 0.18 x 0.13 x 0.42 | red 20 L jerrycan, 18 x 12 x 40 cm, handle and pour spout |
 | Radio_Desk | furniture | 1.40 x 0.65 x 1.24 | 1.4 m steel desk with a radio set (front -Y), antenna, headset. Desk top z=0.77 |
 | CRT_Monitor | prop | 0.42 x 0.36 x 0.49 | green-phosphor CRT (SYS ONLINE), screen faces -Y, 42 cm wide |
 | CRT_Map | prop | 0.42 x 0.36 x 0.49 | map CRT (SECTOR 7), screen faces -Y, 42 cm wide |
 | Hatch_Ladder | structure | 0.90 x 1.46 x 3.40 | floor hatch 0.9 x 1.15 m (frame top at z=0) with the lid open toward +Y and a 2.4 m ladder going down. Sit the frame in a hole in Bunker_Floor (or leave it on top) |
 | Generator | prop | 1.50 x 0.80 x 1.11 | diesel generator 1.1 x 0.7 x 0.9 m, exhaust up, cables on the right, front -Y |
-| Caged_Light | lighting | 0.19 x 0.19 x 0.24 | caged bulb, mount at the top (z=0.21). Place against the ceiling (or hang). Emissive bulb already set; add a point light at the bulb |
+| Caged_Light | lighting | 0.18 x 0.18 x 0.23 | caged bulb, mount plate at the top (z=0.21). Place the plate against the ceiling. Emissive bulb already set; add a point light at the bulb |
 | Sandbag_Stack | prop | 1.30 x 0.34 x 0.52 | stack of 8 sandbags, ~1.2 m wide, 0.54 m tall |
 | Supply_Crate | prop | 0.72 x 0.54 x 0.40 | 0.7 m wooden supply crate, SUPPLIES stencil, front -Y |
 | First_Aid_Box | prop | 0.32 x 0.12 x 0.24 | wall-mounted first-aid box, 32 cm. Hang so the top is at ~1.5 m, front -Y |

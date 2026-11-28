@@ -27,7 +27,7 @@ Style: PS1/early-Sims realistic low-poly, matching the other `real_*` packs: fac
 | Fountain_Dead | decor | 2.80 x 2.80 x 1.47 | dry courtyard fountain, 2.8 m across, dark scum in the basin, no water |
 | Mall_Bench | furniture | 1.60 x 0.42 x 0.91 | 1.6 m wood-slat mall bench, seat z=0.47, front -Y |
 | Mall_Bench_Overturned | furniture | 1.60 x 0.91 x 0.42 | same bench lying on its back (grounded at z=0) |
-| Dead_Plant | decor | 0.43 x 0.42 x 0.43 | dead potted plant, drooping brown leaves, 18 cm pot |
+| Dead_Plant | decor | 0.44 x 0.41 x 0.36 | dead potted plant, drooping brown leaves, 18 cm pot |
 | Trash_Bag | prop | 0.34 x 0.34 x 0.51 | tied black trash bag, ~50 cm |
 | Cardboard_Scatter | prop | 0.53 x 0.59 x 0.28 | open cardboard box on its side |
 | Paper_Scatter | prop | 0.59 x 0.50 x 0.01 | loose paper sheets on the floor (~50 cm spread) |

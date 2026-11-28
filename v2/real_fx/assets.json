@@ -2,77 +2,84 @@
  {
   "name": "Explosion",
   "category": "fx",
-  "note": "one-shot explosion, frames 1-28: growing faceted fireball + rising smoke. Place the empty at the blast centre (or on the floor). V.fx_play(fx, start=N) shifts the keys. After frame 28 the meshes hide",
+  "note": "one-shot explosion, frames 1-28: layered fireball (hot yellow core, orange mid, dark-red shell, then rising dark smoke). Place the empty at the blast centre. V.fx_play(fx, start=N) shifts object and emission keys. After frame 28 the meshes hide. assets.json size is measured at frame 8 (peak).",
   "size_m": [
-   0.088,
-   0.087,
-   0.072
-  ]
+   1.739,
+   1.602,
+   0.773
+  ],
+  "measure_frame": 8
  },
  {
   "name": "Smoke_Plume",
   "category": "fx",
   "note": "looping 48-frame smoke plume, ~2 m tall, rises along +Z. Place the empty on the floor or on a source",
   "size_m": [
+   2.795,
    2.658,
-   2.528,
-   4.874
-  ]
+   5.039
+  ],
+  "measure_frame": 24
  },
  {
   "name": "Fire",
   "category": "fx",
-  "note": "looping 24-frame campfire / burn (faceted emissive flames). Place the empty on the floor. Add a point light if you want the scene to be lit by it",
+  "note": "looping 24-frame fire: hot core, orange tongues, dark-red outer licks, crunchy fire cards, a little smoke. Place the empty on the floor. Add a point light if you want the scene lit by it. assets.json size is measured at frame 6.",
   "size_m": [
-   0.412,
-   0.367,
-   0.672
-  ]
+   0.948,
+   0.592,
+   1.054
+  ],
+  "measure_frame": 6
  },
  {
   "name": "Muzzle_Flash",
   "category": "fx",
-  "note": "3-frame muzzle flash, one-shot (hidden after frame 5). Place the empty at the barrel tip, -Y along the barrel. V.fx_play(fx, start=shot_frame). V.attach can also parent it to a gun",
+  "note": "5-frame muzzle flash, one-shot (hidden after frame 5): hot core, orange disc, cone along -Y, star spikes. Place the empty at the barrel tip, -Y along the barrel. V.fx_play(fx, start=shot_frame). assets.json size is measured at frame 3.",
   "size_m": [
-   0.002,
-   0.002,
-   0.002
-  ]
+   0.233,
+   0.207,
+   0.264
+  ],
+  "measure_frame": 3
  },
  {
   "name": "Sparks",
   "category": "fx",
   "note": "one-shot spark burst, frames 1-15, sprays upward from the empty",
   "size_m": [
-   0.092,
-   0.09,
-   0.057
-  ]
+   1.083,
+   0.634,
+   0.479
+  ],
+  "measure_frame": 6
  },
  {
   "name": "Debris_Chunks",
   "category": "fx",
   "note": "10 faceted concrete chunks with a baked 20-frame burst (they land on z~0). For a real rigid-body burst call V.debris_physics(fx, start=N) which clears the keys and simulates from that frame",
   "size_m": [
-   0.378,
-   0.448,
-   0.35
-  ]
+   2.269,
+   2.866,
+   0.479
+  ],
+  "measure_frame": 16
  },
  {
   "name": "Dust_Cloud",
   "category": "fx",
   "note": "one-shot low dust / debris cloud, frames 1-30, spreads along the floor from the empty",
   "size_m": [
-   0.215,
-   0.201,
-   0.073
-  ]
+   3.093,
+   2.811,
+   0.407
+  ],
+  "measure_frame": 12
  },
  {
   "name": "Glass_Shards",
   "category": "prop",
-  "note": "static scatter of 12 broken glass shards on the floor, ~1 m across. Origin at the base centre. Also usable as physics pieces (separate shard meshes are joined \u2014 use Debris_Chunks + this as dressing)",
+  "note": "static scatter of 12 broken glass shards on the floor, ~1 m across. Origin at the base centre.",
   "size_m": [
    0.739,
    0.826,
@@ -102,11 +109,12 @@
  {
   "name": "Alarm_Light",
   "category": "fx",
-  "note": "rotating red alarm light, looping 48-frame spin + pulse. Origin at the base, 16 cm tall. Sit it on a wall bracket or a ceiling (rotate 180). Add a red point light if you want the room to strobe",
+  "note": "rotating red beacon, looping 48-frame spin + pulse, with a conical beam (~0.5 m). Origin at the base, ~17 cm tall. Sit it on a wall bracket or a ceiling (rotate 180). Add a red point light if you want the room to strobe.",
   "size_m": [
-   0.256,
-   0.18,
-   0.24
-  ]
+   0.384,
+   0.631,
+   0.2
+  ],
+  "measure_frame": 16
  }
 ]

@@ -39,7 +39,7 @@ Polish here means cleaner details, fixes, more poses and expressions, and more a
 
 Each pack folder has a `.blend` (one collection per asset, marked as assets), a combined `.glb`, `glb/<Asset>.glb` per asset, `assets.json`, `preview_<pack>.png` and a README with sizes, rigs, poses and expressions.
 
-`showcase/` has vertical 1080x1920 scenes built only from these packs. v4 (captioned): `v4_zombies_mall` ("they never left the food court"), `v4_robbers_vault` ("the alarm is probably fine"), `v4_bunker_blast` ("that was the blast door"). Rebuild with `_src/showcase_v4.py` + `_src/showcase_v4_post.py`. v3 (captioned, poly-shorts style): `v3_cat_cup`, `v3_doorbell` (doorbell-cam look), `v3_husky_kitten`, `v3_bedroom_night`. Earlier: `real_kitchen_cat`, `real_backyard_dog`, `toon_classroom`, `toon_desert`. The `.blend` files are included; `_src/showcase_v3.py` + `_src/showcase_v3_post.py` rebuild them, and every scene writes an `_overlaps.json` clipping report.
+`showcase/` has vertical 1080x1920 scenes built only from these packs. v4 (captioned): `v4_zombies_mall` ("they never left the food court"), `v4_robbers_vault` ("the alarm is probably fine"), `v4_bunker_blast` ("that was the blast door"), `v4_fx_mall` ("everything must go" — explosion + muzzle flash). Rebuild with `_src/showcase_v4.py` + `_src/showcase_v4_post.py`. v3 (captioned, poly-shorts style): `v3_cat_cup`, `v3_doorbell` (doorbell-cam look), `v3_husky_kitten`, `v3_bedroom_night`. Earlier: `real_kitchen_cat`, `real_backyard_dog`, `toon_classroom`, `toon_desert`. The `.blend` files are included; `_src/showcase_v3.py` + `_src/showcase_v3_post.py` rebuild them, and every scene writes an `_overlaps.json` clipping report.
 
 ## Units and conventions
 
@@ -57,7 +57,7 @@ bro = V.append_asset('toon_characters', 'Brother', (1, 0, 0)); V.pose(bro, 'wave
 V.walk(cat, start=1, cycles=3)
 car = V.append_asset('toon_vehicles', 'Toon_Car'); V.spin_wheels(car, 1, 48, metres=6)
 V.set_pixel_filter('Closest'); V.render_setup()   # realistic look: render at 50%, then V.ps1_upscale(raw, out)
-# v4: V.walk(zombie) shambles; V.attach(robber, pistol); V.fx_play(explosion, start=40); V.debris_physics(chunks)
+# v4: V.walk(zombie) shambles; V.hold(robber, pistol); V.fx_play(explosion, start=40); V.debris_physics(chunks)
 ```
 
 The API is the same as `realpoly_assets` and `lp_assets` (`pose`, `presets`, `set_expression`, `expressions`, `gaze`, `look`, `walk`, `steam`), plus `spin_wheels`, `doorbell_cam(loc, target)` (11-12 mm wide camera) and `doorbell_overlay(raw, out)` (system Python + PIL: fisheye warp, vignette, timestamp, LIVE tag). `caption(src, dst, text)` burns the yellow outlined caption.
